@@ -5,7 +5,7 @@ license: MIT
 compatibility: 'Designed for Agent Skills-compatible clients. Authored and tested for Claude Code. Other agents require explicit loading of SKILL.md; auto-discovery is not verified. Optional DOCX/chart generators require Python 3.8+ with python-docx, matplotlib and numpy.'
 metadata:
   author: Alfred QIAN QIAN
-  version: "1.0.1"
+  version: "1.1.0"
   repository: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ---
 

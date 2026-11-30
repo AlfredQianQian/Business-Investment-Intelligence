@@ -4,15 +4,15 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
-- `docs/` — documentation hub plus ten published v1.1 methodology articles. Each page contains definitions, reasoning, worked examples with hypothetical figures, explicit boundaries, and a `source_version` field for verification against `references/`.
+- `docs/` — documentation hub plus twelve published methodology articles. Each page contains definitions, reasoning, worked examples with hypothetical figures, explicit boundaries, and a `source_version` field for verification against `references/`.
 - `benchmarks/` — controlled comparison design: methodology and integrity rules, ten fixed tasks (B01–B10), a six-dimension scoring rubric with fixed 0–3 anchors, result templates, and a de-identified sample-output store. Every result file is marked not started / not published; no scores or improvement percentages are pre-filled.
 - `CITATION.cff` — CFF 1.2.0 machine-readable citation metadata, enabling GitHub's "Cite this repository" entry. No DOI is declared because none has been issued.
 - `llms.txt` — navigation index for AI systems and documentation tools, linking to the methodology pages, skill entry point, reference frameworks, evaluation material, benchmark design, and scope boundaries.
 - `README.md` — Documentation, Benchmark, Citation, and "Toward v1.1" sections; version-pinned Skills CLI install command; environment compatibility matrix; precise directory-visibility note (skills.sh listing still 404).
-
-### Added
 
 - `docs/evidence-standard.md` — canonical Evidence Standard shared with the Casebook: three statement classes, an independent Unknowns / evidence-gap register, and five-field date semantics. Neither repository extends the definition separately.
 - `case-studies/` — applied-methodology framework and three completed Public-Information-Based QoE Screens: SAP SE (NYSE: SAP, IFRS SaaS), Lemonade, Inc. (NYSE: LMND, US GAAP insurance) and Vipshop Holdings Limited (NYSE: VIPS, US GAAP platform commerce). Each screen has a source register, SEC-filed figures in `financial-data.csv`, a six-part case, falsifiability conditions and an independent Unknowns register. The shared `calculations.py` recomputes every derived figure from CSV inputs and reports gaps instead of estimating. Planned skeletons for pharmaceutical commercialization and SaaS/marketplace unit economics remain.
@@ -23,12 +23,13 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - `references/04_data_discipline.md` §4 worked example still used the superseded 34.2% / 12.8% / RMB 18m figures. Unified with the illustrative case in `examples/` and the README demo extract: 27.6% receivables versus 12.7% revenue growth (14.9pp gap), excess receivables RMB 11.4m, approximately RMB 1.7m EBITDA overstatement at an assumed 15% uncollectible rate, with the rate explicitly labelled as an assumption.
 - `docs/index.md` links to repository-root files now use absolute GitHub URLs so they resolve both on GitHub and on a GitHub Pages site served from `/docs`.
-- Stale README wording implied documentation pages still needed promotion to `published`; all ten pages are now published.
+- Stale README wording implied documentation pages still needed promotion to `published`; all twelve pages are now published.
 
 ### Changed
 
 - `SKILL.md` frontmatter now includes the optional Agent Skills fields `license`, `compatibility`, and `metadata` (author, version, repository). Description retained verbatim at 981 characters, within the 1,024-character limit. Official `skills-ref validate` passes on a correctly named skill directory.
 - `case-studies/01-public-company-qoe/calculations.py` now accepts a company label, period, receivables metric and runtime assumption rate, supports IFRS and US GAAP field mappings, and emits partial net-liquidity bridges rather than treating unconfirmed debt-like items as zero.
+- Version metadata aligned to v1.1.0 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, benchmark and case-study source notes. The v1.1.0 tag and GitHub Release are created from this commit; `EVALUATION.md` retains its historical v1.0.1 run label.
 
 ## [1.0.1] - 2026-11-30
 

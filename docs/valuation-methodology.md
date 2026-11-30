@@ -4,7 +4,7 @@ description: "How to estimate WACC, terminal growth, and cash flows independentl
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.0.1"
+source_version: "1.1.0"
 ---
 
 # Non-Circular Valuation: DCF Discipline and Cross-Checks
@@ -86,6 +86,6 @@ If the inputs required for a defensible DCF are unavailable — no reliable fund
 
 ## Sources and version
 
-Canonical implementation: `SKILL.md` § Valuation Logic; `references/03_financial_deep_dive.md` §7 (FCF modelling, three-method cross-check, back-solving prohibition); `references/05_report_outline.md` (report skeleton and fraction warning); `references/07_investment_memo_template.md` §5–8. Illustrative ranges from `examples/sample_investment_memo.md`. Methodology source version: v1.0.1.
+Canonical implementation: `SKILL.md` § Valuation Logic; `references/03_financial_deep_dive.md` §7 (FCF modelling, three-method cross-check, back-solving prohibition); `references/05_report_outline.md` (report skeleton and fraction warning); `references/07_investment_memo_template.md` §5–8. Illustrative ranges from `examples/sample_investment_memo.md`. Methodology source version: v1.1.0.
 
 Companion pages: [Quality of Earnings](quality-of-earnings.md) · [Working Capital & Net Debt](working-capital-and-net-debt.md) · [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md)

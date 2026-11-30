@@ -4,12 +4,12 @@ description: "Methodology hub for an evidence-driven agent skill covering commer
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.0.1"
+source_version: "1.1.0"
 ---
 
 # Business & Investment Intelligence — Documentation
 
-> **Status: published methodology pages.** All ten pages below are complete, self-contained articles with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version`, so a claim can be checked against the framework release that implements it. All worked figures are hypothetical.
+> **Status: published methodology pages.** All twelve pages below are complete, self-contained articles with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version`, so a claim can be checked against the framework release that implements it. All worked figures are hypothetical.
 
 ## What this knowledge base is for
 

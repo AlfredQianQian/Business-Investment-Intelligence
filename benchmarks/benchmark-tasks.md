@@ -50,4 +50,4 @@ Script execution, chart generation, and DOCX generation are tooling behaviours r
 - Where an agent asks a clarifying question, record the question and answer exactly, and provide the same exchange in both conditions.
 - Store each output in `sample-outputs/` under a neutral filename; keep the condition key separate from the scored material.
 
-Task set source version: v1.0.1. No results are recorded here.
+Task set source version: v1.1.0. No results are recorded here.

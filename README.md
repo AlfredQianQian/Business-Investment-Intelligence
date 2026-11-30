@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.0.1** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.0.1 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.0.1).
+> **Current release: v1.1.0** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.0 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.0). This is a knowledge-base release: the core methodology is unchanged; the release adds citable documentation, benchmark design, and three public-information case studies.
 >
 > **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -135,7 +135,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.0.1 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.0 \
   --skill business-investment-due-diligence
 ```
 
@@ -244,23 +244,23 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.0.1"
+version: "1.1.0"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```
 
-A Zenodo archive and DOI for permanent version citation are planned but **not yet issued**. Do not assume a DOI until it is recorded in the release notes. For a specific methodological claim, cite the relevant [`docs/`](docs/index.md) page; all ten pages currently carry `status: published`.
+A Zenodo archive and DOI for permanent version citation are planned but **not yet issued**. Do not assume a DOI until it is recorded in the release notes. For a specific methodological claim, cite the relevant [`docs/`](docs/index.md) page; all twelve pages currently carry `status: published`.
 
-## Toward v1.1 — Citation-Ready Intelligence Framework
+## v1.1 — Citation-Ready Intelligence Framework
 
-v1.1 is a knowledge-base release, not a feature release. The core methodology — six-stage workflow, depth routing, evidence standard, valuation discipline, and industry metric sets — is unchanged.
+v1.1 is a knowledge-base release, not a feature release. The core methodology — six-stage workflow, depth routing, evidence standard, valuation discipline, and industry metric sets — is unchanged. It was published on 2026-11-30; the release adds citable documentation and reproducible applied cases rather than new analytical rules.
 
 | Work item | Status in this repository |
 |---|---|
 | Public methodology pages (`docs/`, hub + 10 pages) | Published full articles with worked examples — done |
 | Machine-readable citation (`CITATION.cff`, `llms.txt`) | Done |
 | Benchmark design, task set, rubric, result templates | Done; all runs not started, no results claimed |
-| Applied case-study framework (selection criteria + QoE screening template) | Done; target not selected, no finding asserted about a real company |
+| Applied case studies (selection criteria + three real-company QoE screenings) | Done for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited; source registers, SEC-filed figures and reproducible calculations; no finding of misstatement asserted |
 | GitHub Pages config + crawler-placement guidance | Config and guidance done; Pages not enabled, domain-root robots.txt not deployed |
 | skills.sh directory badge and external installs | Listed; badge added. Install counts not published by skills.sh |
 

@@ -64,4 +64,4 @@ Record candidates below with a source and date. A candidate is not "selected" un
 
 ## Evidence boundary
 
-This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes plus an independent evidence-gap register, with distinct date semantics. Source version: BII v1.0.1.
+This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes plus an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.0.

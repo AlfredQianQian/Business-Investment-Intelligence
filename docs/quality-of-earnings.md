@@ -4,7 +4,7 @@ description: "How to identify the gap between reported EBITDA and sustainable EB
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.4"
+source_version: "1.1.5"
 ---
 
 # Quality of Earnings (QoE) in Financial Due Diligence
@@ -101,6 +101,6 @@ Conclusions that must be withheld in that situation: the EBITDA adjustment amoun
 
 ## Sources and version
 
-Canonical implementation: `references/03_financial_deep_dive.md` §1 (revenue quality), §4 (red flags and thresholds), §5 (QoE normalisation adjustments); `references/04_data_discipline.md` §4 (Evidence Output Standard). Illustrative figures from `examples/sample_financial_data.json`, `examples/sample_investment_memo.md`, and the README demo extract. Methodology source version: v1.1.4.
+Canonical implementation: `references/03_financial_deep_dive.md` §1 (revenue quality), §4 (red flags and thresholds), §5 (QoE normalisation adjustments); `references/04_data_discipline.md` §4 (Evidence Output Standard). Illustrative figures from `examples/sample_financial_data.json`, `examples/sample_investment_memo.md`, and the README demo extract. Methodology source version: v1.1.5.
 
 Companion pages: [Evidence-Based Analysis](evidence-based-analysis.md) · [Working Capital & Net Debt](working-capital-and-net-debt.md) · [Valuation Methodology](valuation-methodology.md)

@@ -4,7 +4,7 @@ description: "How an AI agent separates disclosed data, derived figures, and ass
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.4"
+source_version: "1.1.5"
 ---
 
 # Evidence-Based Analysis for AI Agents
@@ -100,6 +100,6 @@ The standard structures claims; it does not verify them. An agent following ever
 
 ## Sources and version
 
-Canonical implementation: `references/04_data_discipline.md` (data red lines §1, entity and period verification §2, narrative proportionality §3, Evidence Output Standard §4, analytical discipline §5), with routing and data-integrity rules in `SKILL.md`. All worked figures come from `examples/` and are hypothetical. Methodology source version: v1.1.4.
+Canonical implementation: `references/04_data_discipline.md` (data red lines §1, entity and period verification §2, narrative proportionality §3, Evidence Output Standard §4, analytical discipline §5), with routing and data-integrity rules in `SKILL.md`. All worked figures come from `examples/` and are hypothetical. Methodology source version: v1.1.5.
 
 Companion pages: [Six-Stage Analysis](six-stage-analysis.md) · [Quality of Earnings](quality-of-earnings.md) · [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md)

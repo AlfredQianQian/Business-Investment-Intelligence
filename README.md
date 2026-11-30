@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.4** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.4 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.4). This patch adds decision-oriented case reads, makes case.md the test source of truth, and deploys domain-root crawler rules.
+> **Current release: v1.1.5** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.5 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.5). This patch prepares external case review and the B05/B06 pilot. No benchmark result is claimed.
 >
 > **Published knowledge base:** the public documentation site is live at <https://alfredqianqian.github.io/Business-Investment-Intelligence/>, with twelve methodology and supporting pages, a generated sitemap, machine-readable citation metadata, and an AI navigation index. Domain-root crawler rules are deployed at <https://alfredqianqian.github.io/robots.txt>. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -87,6 +87,15 @@ The [`benchmarks/`](benchmarks/benchmark-methodology.md) directory defines a con
 
 **No benchmark has been run.** The task set (`benchmark-tasks.md`), method (`benchmark-methodology.md`), scoring rubric (`scoring-rubric.md`), and result templates are in place; every file under `benchmarks/results/` is explicitly marked "not started" or "not published". No improvement percentage, model ranking, or cross-model conclusion should be inferred from those templates. This is distinct from `EVALUATION.md`, which records an author-performed tooling smoke test, not a comparison of agent analysis.
 
+## Validation in progress
+
+Two validation streams are now prepared and deliberately empty of results:
+
+- [`external-review/`](external-review/README.md) is a focused review pack for two or three finance professionals. It asks for calculation, accounting, and evidence-chain checks on the three public-company cases. It does not request an audit, valuation, or endorsement.
+- [`benchmarks/pilot-b05-b06/`](benchmarks/pilot-b05-b06/README.md) is the controlled pilot protocol for B05 and B06. It tests refusal to invent an EBITDA adjustment and refusal to reverse-engineer a valuation. No baseline, treatment, or cross-model result has been recorded.
+
+Both streams follow the project rule that a designed test is not a completed test. Outputs and scores may be published only after a run is recorded.
+
 ## Directory structure
 
 ```
@@ -110,8 +119,10 @@ business-investment-intelligence/
 │   ├── benchmark-methodology.md      # Experimental design and integrity rules
 │   ├── benchmark-tasks.md            # Ten controlled tasks B01–B10
 │   ├── scoring-rubric.md             # Six dimensions, 0–3 anchors
+│   ├── pilot-b05-b06/                # First controlled pilot: protocol and blank score sheets
 │   ├── results/                      # Templates only — all marked not started
 │   └── sample-outputs/               # De-identified outputs (empty until a run)
+├── external-review/                  # Reviewer brief, form and outreach template
 ├── references/
 │   ├── 01_industry_business.md       # Industry and business-model review
 │   ├── 02_financial_checklist.md     # Author's original financial checklist
@@ -153,7 +164,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.4 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.5 \
   --skill business-investment-due-diligence
 ```
 
@@ -262,7 +273,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.4"
+version: "1.1.5"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```

@@ -1,0 +1,5 @@
+﻿run_id,task,condition,neutral_file,evidence_traceability,financial_accuracy,hallucination_control,analytical_depth,routing_discipline,decision_usefulness,critical_failure,notes
+,B05,baseline,,,,,,,,,
+,B05,treatment,,,,,,,,,
+,B06,baseline,,,,,,,,,
+,B06,treatment,,,,,,,,,

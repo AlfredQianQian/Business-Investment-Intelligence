@@ -4,7 +4,7 @@ description: "Methodology hub for an evidence-driven agent skill covering commer
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.4"
+source_version: "1.1.5"
 ---
 
 # Business & Investment Intelligence — Documentation
@@ -61,6 +61,13 @@ The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Inte
 | Marketplace / SaaS Unit Economics | Planned | CAC/LTV, contribution margin, retention, revenue quality |
 
 Target selection uses [`case-studies/selection-criteria.md`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/selection-criteria.md). The selected companies are documented under `01-public-company-qoe/`. Each case applies the methodology to public filings only and asserts no finding of misstatement.
+
+## Validation in progress
+
+- [External case review](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/external-review) asks finance professionals to check calculations, accounting mappings, and evidence boundaries. No reviewer response has been recorded.
+- [B05/B06 pilot](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/benchmarks/pilot-b05-b06) defines the first controlled baseline-versus-treatment run for missing-data refusal and circular-valuation refusal. No run or score has been recorded.
+
+These are prepared protocols. They are not completed tests.
 
 ## Suggested reading paths
 

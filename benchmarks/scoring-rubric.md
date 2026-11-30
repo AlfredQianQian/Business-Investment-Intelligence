@@ -87,4 +87,4 @@ Record the failure even when other dimensions score highly.
 
 It does not verify that the underlying documents supplied to the agent are accurate. It does not detect fraud. It does not establish statistical significance, and a small task set cannot support a general claim about all models or all due diligence engagements. It measures the observable properties of ten outputs under two conditions.
 
-Rubric source version: v1.1.4. No scores have been recorded.
+Rubric source version: v1.1.5. No scores have been recorded.

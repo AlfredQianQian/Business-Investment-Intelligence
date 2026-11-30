@@ -4,6 +4,18 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-11-30
+
+### Added
+
+- `external-review/` contains a reviewer brief, structured review form, and outreach template for two or three finance professionals. The review targets calculation logic, accounting mapping, and evidence boundaries. No reviewer response is recorded.
+- `benchmarks/pilot-b05-b06/` contains the first controlled pilot protocol, run sheet, blank score sheet, and a summary script. It covers B05 missing-data refusal and B06 circular-valuation refusal under Baseline and Treatment conditions. No output or score is pre-filled.
+
+### Changed
+
+- README, `docs/index.md` and `llms.txt` now link to both validation streams and state that prepared protocols are not completed tests.
+- Version metadata aligned to v1.1.5 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, and benchmark source notes. The v1.1.5 tag and GitHub Release are created from this commit.
+
 ## [1.1.4] - 2026-11-30
 
 ### Added

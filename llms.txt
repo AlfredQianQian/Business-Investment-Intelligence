@@ -33,12 +33,17 @@ Documentation status: ten core methodology articles plus two support pages are p
 - [Scoring rubric](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/benchmarks/scoring-rubric.md): six dimensions scored 0–3 with fixed anchors and critical-failure rules.
 - [Result templates](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/benchmarks/results): all marked not started or not published. No benchmark has been run; no improvement percentage, model ranking, or cross-model conclusion is supported.
 
+## Validation in progress (protocols only)
+
+- [B05/B06 pilot](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/benchmarks/pilot-b05-b06): controlled baseline-versus-treatment protocol for missing-data refusal and circular-valuation refusal. The score sheet is blank; no result has been recorded.
+- [External case review](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/external-review): reviewer brief, structured form, and outreach template for finance professionals. No reviewer response has been recorded.
+
 ## Applied case studies (public filings only)
 
 - [Case set home](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe): cross-market Public-Information-Based Quality of Earnings Screening for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited.
 - [SAP SE screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/sap/case.md): IFRS SaaS example; source register and SEC-filed figures included.
 - [Lemonade screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/lemonade/case.md): US GAAP insurance example; demonstrates the unquantifiable NWC branch.
-- [Vipshop screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/vipshop/case.md): US GAAP platform-commerce example; indicative NWC range and historical net liquidity.
+- [Vipshop screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/vipshop/case.md): US GAAP platform-commerce example; Selected Working-Capital Days Proxy and historical net liquidity.
 - [Selection criteria](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/selection-criteria.md): mandatory gates, scoring factors, and the completed candidate record.
 - [Reproducible calculations](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/calculations.py): all derived figures recomputed from CSV inputs; missing evidence is never estimated.
 - [Calculation tests](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/tests/test_case_calculations.py): verifies the three case outputs against the figures stated in `case.md`; runs in GitHub Actions.
@@ -57,7 +62,7 @@ Documentation status: ten core methodology articles plus two support pages are p
 ## Installation and usage
 
 - [README.md](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/README.md): Install via `npx skills add AlfredQianQian/Business-Investment-Intelligence`, manual clone, quick start, compatibility notes, and citation.
-- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.4 --skill business-investment-due-diligence`.
+- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.5 --skill business-investment-due-diligence`.
 - The skill is authored and tested as a Claude Code Agent Skill. Other agents require explicit loading of `SKILL.md`; auto-discovery is not verified. ChatGPT conversational use must not be described as automatic skill discovery.
 
 ## Evidence, examples, and citation
@@ -65,7 +70,7 @@ Documentation status: ten core methodology articles plus two support pages are p
 - [Evaluation tasks and recorded run](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md): Ten suggested prompts plus an author-performed tooling smoke test. Not an independent or cross-model evaluation of analytical quality.
 - [Reproducible illustrative case](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples): Hypothetical company brief, report specification, chart specification, and generated DOCX/PNG outputs. All figures are hypothetical.
 - [Machine-readable citation metadata](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff): CFF 1.2.0; use GitHub's "Cite this repository" entry. A Zenodo DOI is planned but not yet issued.
-- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.4.
+- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.5.
 - [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): Separate startup-stage research project on AI-native ventures, one-person companies, and small teams. It is not the applied-case layer of this listed-company skill.
 
 ## Boundaries for anyone using this material

@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+generate_charts.py — Generate key industry and financial research charts (PNG) from a JSON specification.
+
+Chart types:
+  - revenue_profit   Revenue-cost bars + net-margin line (dual axis)
+  - expense_ratios   Multi-line expense-ratio trends
+  - balance_sheet    Total assets / liabilities bars + gearing line (dual axis)
+  - waterfall        P&L waterfall bridge (revenue -> cost -> expense -> net profit)
+  - dcf_sensitivity  DCF enterprise-value sensitivity heatmap (WACC x terminal growth g, base case boxed)
+
+Usage:
+  python generate_charts.py charts.json -o charts
+  (charts.json structure is described below)
+
+Dependencies: matplotlib and numpy. Install with `pip install -r requirements.txt`.
+The script does not install anything by itself; a missing dependency raises a clear error.
+Latin text uses the default sans-serif font.
+
+Author: QIAN QIAN (Alfred)
+"""
+import argparse
+import json
+import os
+import sys
+
+try:
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    import numpy as np
+except ImportError as _exc:
+    raise SystemExit(
+        f"[Missing dependency] {_exc}\n"
+        "Install the required packages first:\n"
+        "  pip install -r requirements.txt\n"
+        "This script intentionally does not modify the Python environment by itself."
+    )
+
+# Prefer a CJK-capable font when available; otherwise fall back to the default
+for cand in ['Microsoft YaHei', 'SimHei', 'PingFang SC', 'Arial Unicode MS']:
+    try:
+        if any(cand.lower() in f.name.lower() for f in font_manager.fontManager.ttflist):
+            plt.rcParams['font.sans-serif'] = [cand]
+            break
+    except Exception:
+        continue
+plt.rcParams['axes.unicode_minus'] = False
+
+C_BLUE = '#1F4E79'
+C_ORANGE = '#E08A1E'
+C_GREEN = '#38761D'
+C_RED = '#C00000'
+C_GREY = '#9AA0A6'
+
+
+def _slug(title, idx):
+    s = ''.join(ch for ch in title if ch.isalnum() or ch in '-_')
+    return f"{idx:02d}_{s}" if s else f"{idx:02d}_chart"
+
+
+def _field(cfg, *names, default=None):
+    """Return the first present key among aliases (supports both the documented
+    field names and the native ones, so either spelling works)."""
+    for name in names:
+        if name in cfg:
+            return cfg[name]
+    if default is not None:
+        return default
+    raise KeyError(f"none of {names} found in chart config; keys present: {sorted(cfg.keys())}")
+
+
+def chart_revenue_profit(cfg, ax):
+    periods = _field(cfg, 'periods', 'years')
+    rev = _field(cfg, 'revenue')
+    cost = _field(cfg, 'cost')
+    nm = cfg.get('net_margin', cfg.get('margin'))
+    x = range(len(periods))
+    w = 0.38
+    ax.bar([i - w/2 for i in x], rev, width=w, label='Revenue', color=C_BLUE)
+    ax.bar([i + w/2 for i in x], cost, width=w, label='Cost', color=C_ORANGE)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(periods)
+    ax.set_ylabel('Amount')
+    if nm:
+        ax2 = ax.twinx()
+        ax2.plot(list(x), nm, color=C_GREEN, marker='o', label='Net margin (%)')
+        ax2.set_ylabel('Net margin (%)')
+        ax2.grid(False)
+    # One combined legend in the upper left. A separate upper-right legend on
+    # the twin axis overlaps the tallest bar (typically the latest year).
+    handles, labels = ax.get_legend_handles_labels()
+    if nm:
+        h2, l2 = ax2.get_legend_handles_labels()
+        handles += h2
+        labels += l2
+    ax.legend(handles, labels, loc='upper left')
+
+
+def chart_expense_ratios(cfg, ax):
+    periods = _field(cfg, 'periods', 'years')
+    series = _field(cfg, 'series')
+    x = range(len(periods))
+    colors = [C_BLUE, C_ORANGE, C_GREEN, C_RED, '#7B3F00', '#674EA7']
+    for i, (name, vals) in enumerate(series.items()):
+        ax.plot(list(x), vals, marker='o', label=name, color=colors[i % len(colors)])
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(periods)
+    ax.set_ylabel('Expense ratio (%)')
+    ax.legend()
+
+
+def chart_balance_sheet(cfg, ax):
+    periods = _field(cfg, 'periods', 'years')
+    assets = _field(cfg, 'assets')
+    liab = _field(cfg, 'liabilities')
+    lev = cfg.get('leverage', cfg.get('ratio'))
+    x = range(len(periods))
+    w = 0.38
+    ax.bar([i - w/2 for i in x], assets, width=w, label='Total assets', color=C_BLUE)
+    ax.bar([i + w/2 for i in x], liab, width=w, label='Total liabilities', color=C_ORANGE)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(periods)
+    ax.set_ylabel('Amount')
+    if lev:
+        ax2 = ax.twinx()
+        ax2.plot(list(x), lev, color=C_RED, marker='s', label='Gearing (%)')
+        ax2.set_ylabel('Gearing (%)')
+        ax2.grid(False)
+    # Same combined-legend treatment as revenue_profit: avoid covering tall bars.
+    handles, labels = ax.get_legend_handles_labels()
+    if lev:
+        h2, l2 = ax2.get_legend_handles_labels()
+        handles += h2
+        labels += l2
+    ax.legend(handles, labels, loc='upper left')
+
+
+def chart_waterfall(cfg, ax):
+    steps = cfg.get('steps')
+    if steps is None:
+        # Documented alternative form: parallel labels and values arrays.
+        labels = _field(cfg, 'labels')
+        values = _field(cfg, 'values')
+        steps = [{'label': label, 'value': value}
+                 for label, value in zip(labels, values)]
+    running = 0.0
+    xs = range(len(steps))
+    all_nonpos = all(float(s['value']) <= 0 for s in steps)
+    for i, s in enumerate(steps):
+        val = float(s['value'])
+        total = s.get('total', False)
+        if total:
+            bottom, top = 0.0, val
+            color = C_BLUE
+            running = val
+        else:
+            start = running
+            running = running + val
+            bottom, top = min(start, running), max(start, running)
+            color = C_GREEN if val >= 0 else C_RED
+        ax.bar(i, top - bottom, bottom=bottom, color=color, width=0.6)
+        # Connector line
+        if i < len(steps) - 1:
+            ax.plot([i + 0.3, i + 1 - 0.3], [running, running],
+                    color=C_GREY, linestyle='--', linewidth=0.8)
+        # Value label (still shown when all values are zero/negative)
+        ax.text(i, top + (top - bottom) * 0.02 + 0.5, f"{val:,.0f}",
+                ha='center', va='bottom', fontsize=8)
+    ax.set_xticks(list(xs))
+    ax.set_xticklabels([s['label'] for s in steps], rotation=20, ha='right')
+    ax.set_ylabel(cfg.get('unit', 'Amount'))
+    if all_nonpos:
+        ax.text(0.5, 0.5, 'Note: all steps are non-positive; the waterfall may not be visible',
+                transform=ax.transAxes, ha='center', va='center',
+                fontsize=10, color=C_RED, alpha=0.6)
+
+
+def chart_dcf_sensitivity(cfg, ax):
+    """DCF enterprise-value sensitivity heatmap (WACC x terminal growth g).
+    cfg: {wacc:[...], g:[...], ev:[[rows=wacc, cols=g]], unit:'B', base:[row,col]}
+    wacc and g are FRACTIONS: 0.09 means 9%, not 9.0. Values above 1 produce a
+    warning because a 900% axis almost always means a percentage was passed.
+    Cell text is centred inside each cell; the base case is boxed in blue.
+    """
+    wacc = cfg['wacc']
+    g = cfg['g']
+    for name, vals in (('wacc', wacc), ('g', g)):
+        bad = [v for v in vals if float(v) > 1]
+        if bad:
+            print(f"[WARN] dcf_sensitivity: {name} contains {bad}. Expected fractions "
+                  f"(0.09 = 9%), not percentages; axis labels will show x100 values.")
+    ev = np.array(cfg['ev'], dtype=float)
+    # Dimension check: ev must be len(wacc) x len(g)
+    if ev.ndim != 2 or ev.shape[0] != len(wacc) or ev.shape[1] != len(g):
+        raise ValueError(
+            f"dcf_sensitivity: ev shape {ev.shape} does not match wacc({len(wacc)}) x g({len(g)})")
+    unit = cfg.get('unit', 'B')
+    base = cfg.get('base')
+    im = ax.imshow(ev, cmap='YlOrRd', aspect='auto')
+    ax.set_xticks(range(len(g)))
+    ax.set_xticklabels([f"{v*100:.1f}%" for v in g])
+    ax.set_yticks(range(len(wacc)))
+    ax.set_yticklabels([f"{v*100:.1f}%" for v in wacc])
+    ax.set_xlabel('Terminal growth g')
+    ax.set_ylabel('WACC')
+    for i in range(len(wacc)):
+        for j in range(len(g)):
+            txt = f"{ev[i, j]:.1f}"
+            if base and base[0] == i and base[1] == j:
+                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1,
+                                           fill=False, edgecolor=C_BLUE, lw=2.5))
+                txt = f"{txt}*"
+            # Contrast-aware label colour: dark cells get white text,
+            # otherwise the figure is unreadable on the YlOrRd high end.
+            shade = im.norm(ev[i, j])
+            ax.text(j, i, txt, ha='center', va='center', fontsize=11,
+                    color=('#FFFFFF' if shade > 0.60 else '#222222'),
+                    fontweight='bold')
+    ax.set_title(f"{cfg.get('title', 'DCF enterprise-value sensitivity')} (EV, {unit})")
+
+
+DISPATCH = {
+    'revenue_profit': chart_revenue_profit,
+    'expense_ratios': chart_expense_ratios,
+    'balance_sheet': chart_balance_sheet,
+    'waterfall': chart_waterfall,
+    'dcf_sensitivity': chart_dcf_sensitivity,
+}
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Generate industry and financial research charts (PNG)')
+    ap.add_argument('json', help='Path to the chart-specification JSON file')
+    ap.add_argument('-o', '--output', default='charts', help='Output directory')
+    args = ap.parse_args()
+
+    with open(args.json, 'r', encoding='utf-8') as f:
+        spec = json.load(f)
+
+    out_dir = args.output
+    os.makedirs(out_dir, exist_ok=True)
+
+    charts = spec.get('charts', [])
+    written = []
+    failed = []
+    for idx, chart in enumerate(charts, 1):
+        ctype = chart.get('type')
+        if ctype not in DISPATCH:
+            print(f'[SKIP] Unknown chart type: {ctype}')
+            failed.append((idx, ctype, 'unknown type'))
+            continue
+        # Accept both the documented nested form {"type":..., "cfg": {...}}
+        # and a flat form where configuration keys sit alongside "type".
+        cfg = chart.get('cfg', chart)
+        title = chart.get('title', cfg.get('title', ctype))
+        try:
+            fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=130)
+            DISPATCH[ctype](cfg, ax)
+            existing = ax.get_title()
+            ax.set_title(existing if existing else title,
+                         fontsize=12, fontweight='bold', color=C_BLUE)
+            ax.grid(axis='y', linestyle=':', alpha=0.5)
+            fig.tight_layout()
+            path = os.path.join(out_dir, f"{_slug(title, idx)}.png")
+            fig.savefig(path, bbox_inches='tight')
+            plt.close(fig)
+            written.append(path)
+            print(f'[OK] {path}')
+        except Exception as e:
+            failed.append((idx, ctype, str(e)))
+            print(f'[FAIL] chart #{idx} ({ctype}): {e}')
+            try:
+                plt.close('all')
+            except Exception:
+                pass
+
+    print(f'\nGenerated {len(written)} charts in: {os.path.abspath(out_dir)}')
+    if failed:
+        print(f'Failed {len(failed)}: ' + '; '.join(f'#{i}({t}):{m}' for i, t, m in failed))
+
+
+if __name__ == '__main__':
+    main()

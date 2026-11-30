@@ -1,0 +1,15 @@
+# GitHub Pages configuration — project site served from /docs
+# Site URL: https://alfredqianqian.github.io/Business-Investment-Intelligence/
+title: Business & Investment Intelligence
+description: Evidence-driven methodology for business analysis, commercial and financial due diligence, quality of earnings, valuation, and investment decision support.
+theme: jekyll-theme-minimal
+baseurl: "/Business-Investment-Intelligence"
+url: "https://alfredqianqian.github.io"
+
+plugins:
+  - jekyll-sitemap
+
+# Keep the documentation as plain Markdown pages; no collection rebuild required.
+exclude:
+  - Gemfile
+  - Gemfile.lock

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated outputs (commit scripts and templates only, never real engagement data)
+*.docx
+*.xlsx
+*.pdf
+charts/
+output/
+*_report.json
+
+# Sensitive data and local configuration
+.env
+*.env
+credentials*
+*.key
+*.pem
+config.local.*
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

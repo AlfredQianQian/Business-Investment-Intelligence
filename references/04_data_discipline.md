@@ -1,0 +1,50 @@
+<!-- Author: QIAN QIAN (Alfred) -->
+
+# Data Discipline and Writing Standards
+
+## 1. Data Red Lines (Veto Power)
+
+1. **Never fabricate data**: do not invent data / events / company names / financial figures. For missing data write "not disclosed / source not covered, further verification required"; never invent a set of numbers and then label it "to be verified".
+2. **Never conflate core concepts**: net profit vs. profit attributable to the parent, YoY vs. QoQ, fiscal year vs. calendar year, parent-company vs. consolidated statements, customer vs. competitor, OEM vs. component supplier. When uncertain, prefix with "to my understanding" and ask the user to confirm.
+3. **Never contradict yourself**: data and conclusions within one report must be consistent; cross-check multiple datasets first. In a conflict, prefer the higher-tier source (articles of association / audit report / exchange announcement / annual report) and flag the divergence explicitly.
+4. **Every data point carries a source + timestamp**: statements / contracts / bank records / social-insurance bases must not appear naked; every key figure must be traceable nearby to "source + point in time (YYYY-MM-DD or YYYYQn)". Public-search fallbacks must cite the outlet and date and be flagged "secondary / to be verified".
+
+## 2. Entity and Period Verification
+
+- First verify entity identity: company name, unified social credit code / listing code, subsidiary-to-parent relationship; avoid mixing same-name companies or SPVs.
+- Period comparability: never compare a half-year report directly with a full-year report; annualise or label explicitly; align cross-market statements on calendar quarters or TTM.
+
+## 3. Narrative Writing Standards
+
+1. **Narrative first, tables as support**: each section is a set of connected paragraphs (≥ 3 paragraphs, 150–300 words each); tables / charts supplement precise data and do not replace text.
+2. **No empty statements**: wrong — "the company performed well"; right — "FY2024 revenue was RMB 1.25bn (YoY +23.4%), driven by the ramp-up of business X (YoY +41%, share 35%→42%)".
+3. **No listing without analysis**: every data point must carry attribution (why up / down), a trend judgement (sustainability), and an impact assessment (on valuation / competitiveness).
+4. **At least two comparison anchors per metric**: choose at least two of YoY / QoQ, industry average, peer level, management guidance, historical trend.
+5. **Do not ignore contradictions**: when revenue rises but profit falls, or business grows but cash flow deteriorates, dedicate analysis to decomposing the cause and assessing risk.
+6. **Quantify**: ratios / growth rates / shares to one decimal place; avoid "approximately / around".
+7. **Frameworks woven in naturally**: PESTLE / Five Forces / value chain must be integrated into industry narrative, avoiding the template feel of item-by-item enumeration.
+
+## 4. Evidence-Based Output Standard (mandatory)
+
+Every material finding — not only the final recommendation — must be written in this six-part structure. A finding without evidence or quantified impact is incomplete:
+
+1. **Finding** — what was observed.
+2. **Evidence** — the supporting data and its source, with period, currency, and unit stated.
+3. **Analysis** — why the evidence matters; the causal chain, not a restatement of the finding.
+4. **Risk Level** — High / Medium / Low, classified consistently across the report.
+5. **Financial Impact** — quantified effect on EBITDA, FCF, working capital, or valuation.
+6. **Recommendation** — the resulting investment or management action, including the relevant deal term where applicable.
+
+Worked example — weak versus compliant:
+
+- *Incomplete*: "Receivables grew faster than revenue, which is a risk."
+- *Compliant*: "Receivables grew 34.2% in FY2024 while revenue grew 12.8%, a gap of 21.4pp (source: FY2024 statements, note 12, RMB, consolidated). Post-period collections through 2025Q1 recovered only 61% of the year-end balance (bank records, 2025-03-31). This divergence suggests either aggressive recognition or collection deterioration (**Risk Level: High**). If 15% of the excess is uncollectible, EBITDA would be overstated by approximately RMB 18m and sustainable EBITDA should be adjusted downward (**Financial Impact**). Require a specific post-period collection test as a completion condition, and price with a holdback or indemnity (**Recommendation**)."
+
+Apply this structure to risk-register entries, red-flag findings, and each major section conclusion. Tables may compress the fields into columns, but no field may be omitted.
+
+## 5. Analytical Discipline
+
+- **Five-dimension deep dive**: after receiving data, run it through scale / structure / trend / driver / risk; continue if any dimension triggers a new lead.
+- **Have a view + a counter-voice**: give a clear judgement while presenting the strongest opposing view and the conditions under which it holds; do not write fence-sitting disclaimers.
+- **Calculate before writing**: complete calculations and cross-verification before writing conclusions; never set the conclusion first and then hunt for data.
+- **Single source of truth**: define key parameters (WACC / g / EV / growth rate) in one place and reference them throughout to avoid internal inconsistency.

@@ -35,7 +35,7 @@ Expected output: a validated DOCX with two embedded images at 14 cm and five PNG
 
 ## Recorded run (2026-11-30)
 
-Environment: Python 3.13 on Windows, dependencies installed from `requirements.txt`. This is a **tooling smoke test**, not an evaluation of agent-generated analysis; the ten tasks above still require manual scoring.
+Environment: Python 3.13 on Windows, dependencies installed from `requirements.txt`. Recorded by the author on 2026-11-30; **not independently reproduced by external reviewers**. This is a **tooling smoke test**, not an evaluation of agent-generated analysis; the ten tasks above still require manual scoring.
 
 | Step | Command / input | Result |
 |---|---|---|

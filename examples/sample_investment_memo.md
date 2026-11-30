@@ -10,7 +10,7 @@
 - **Mandate:** Majority acquisition, 5-year strategic hold
 - **Depth used:** Full (1 → 2 → 3 → 4 → 5 → 6)
 - **Recommendation:** Proceed with conditions; price ceiling subject to working-capital and QoE adjustments.
-- **Illustrative valuation range:** RMB 470–538m EV (WACC 9–11%, g 1–3%); base case RMB 494m at WACC 10%, g 2%.
+- **Illustrative valuation range:** RMB 470–538m EV — a preliminary triangulated range after comparable-company and asset-based cross-checks, **not** the full DCF sensitivity span. The DCF matrix alone covers RMB 433–570m across WACC 9–11% and g 1–3%; base case RMB 494m at WACC 10%, g 2%.
 
 ## 2. Industry Attractiveness
 
@@ -30,9 +30,9 @@
 ## 4. Financial Quality
 
 - Reported EBITDA rose from RMB 38.2m to RMB 52.3m over FY2022–FY2024, while operating cash flow fell to RMB 16.1m in FY2024.
-- Receivables grew 27.6% against revenue growth of 12.7% (illustrative management accounts).
+- Receivables grew 27.6% against revenue growth of 12.7%, a gap of 14.9 percentage points (illustrative management accounts).
 - **Risk Level:** High — revenue-quality flag requiring a post-period collection test.
-- **Financial Impact:** If 15% of excess receivables are uncollectible, EBITDA is overstated by approximately RMB 4.6m (illustrative).
+- **Financial Impact:** Excess receivables = FY2024 closing AR RMB 97.5m less AR implied by revenue growth (FY2023 AR RMB 76.4m x 1.127 = RMB 86.1m) = RMB 11.4m. If 15% of that excess is uncollectible, EBITDA is overstated by approximately RMB 1.7m (illustrative).
 - **Recommendation:** Make the collection test a completion condition; hold back part of consideration.
 
 ## 5. Cash Flow and Valuation
@@ -46,7 +46,7 @@
 
 | Risk | Level | Probability | Financial impact | Mitigation |
 |---|---|---|---|---|
-| Receivable collectability | High | Medium | ~RMB 4.6m EBITDA (illustrative) | Collection test + holdback |
+| Receivable collectability | High | Medium | ~RMB 1.7m EBITDA (illustrative) | Collection test + holdback |
 | Shareholder loan interest | Medium | High | ~RMB 0.84m p.a. (illustrative) | Written terms; settle at closing |
 | Pledged core equipment | Medium | Medium | Not reasonably quantifiable | Lien release undertaking |
 | Customer concentration | High | Medium | ~25–30% revenue if one lost | Retention covenant + earn-out |

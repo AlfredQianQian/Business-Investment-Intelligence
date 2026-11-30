@@ -13,7 +13,7 @@
       "probability": "Medium",
       "area": "Revenue quality / receivables",
       "observation": "Receivables grew 27.6% in FY2024 vs revenue +12.7%; OCF fell to RMB 16.1m",
-      "impact": "If 15% of the excess receivables prove uncollectible, EBITDA is overstated by approximately RMB 4.6m (illustrative)",
+      "impact": "Excess receivables = FY2024 closing AR RMB 97.5m less AR implied by revenue growth (FY2023 AR RMB 76.4m x 1.127 = RMB 86.1m) = RMB 11.4m; if 15% is uncollectible, EBITDA is overstated by approximately RMB 1.7m (illustrative)",
       "mitigation": "Post-period collection test as a completion condition; holdback or indemnity"
     },
     {
@@ -63,7 +63,7 @@
       "heading": "Earnings Quality and Manipulation Risk",
       "blocks": [
         {"type": "heading", "text": "Receivables and cash conversion", "level": 2},
-        {"type": "paragraph", "text": "Receivables grew 34.2% in FY2024 while revenue grew 12.7% (source: illustrative management accounts, RMB, consolidated). Operating cash flow declined in the same period. This divergence is a revenue-quality flag (Risk Level: High) and requires a post-period collection test before any EBITDA adjustment is finalised."},
+        {"type": "paragraph", "text": "Receivables grew 27.6% in FY2024 while revenue grew 12.7%, a gap of 14.9 percentage points (source: illustrative management accounts, RMB, consolidated). Operating cash flow declined in the same period. This divergence is a revenue-quality flag (Risk Level: High) and requires a post-period collection test before any EBITDA adjustment is finalised."},
         {"type": "risk", "level": "High", "probability": "Medium", "area": "Customer concentration", "observation": "Top-5 customers = 62% of FY2024 revenue (illustrative)", "impact": "Losing one major customer cuts revenue approximately 25–30%", "mitigation": "SPA key-customer retention covenant plus earn-out"},
         {"type": "scorecard", "headers": ["Technique", "Red flag", "Evidence", "Severity", "Overstated profit", "Recommended adjustment"], "rows": [
           ["Channel stuffing", "Year-end sales spike", "Illustrative Q4 revenue = 38% of FY", "Medium", "Not quantifiable", "Obtain order-flow and delivery records"],

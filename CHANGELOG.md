@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-11-30
+
+Consistency fixes in the illustrative case. No methodology or code changes.
+
+### Fixed
+
+- `examples/sample_financial_data.json` §3 stated receivables growth of 34.2% while the company profile, executive summary, and investment memo all use 27.6%; unified to 27.6% receivables versus 12.7% revenue growth, a 14.9 percentage-point gap.
+- The illustrative RMB 4.6m EBITDA adjustment had no stated base. Replaced with a reproducible calculation: excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m; 15% uncollectible ≈ RMB 1.7m. Updated the report JSON, investment memo, README demo extract, and regenerated the sample DOCX.
+- Clarified in `examples/sample_investment_memo.md` that RMB 470–538m is a preliminary triangulated range, distinct from the DCF-only sensitivity span of RMB 433–570m.
+- `EVALUATION.md` now states that the recorded run was performed by the author and has not been independently reproduced by external reviewers.
+
+### Notes
+
+- Verification against fresh remote raw content confirmed that the sample JSON is syntactically valid (`python -m json.tool`, exit 0), neither script auto-installs dependencies, NumPy is imported inside the guarded block, and the chart-field and narrative-proportionality documentation is current. Those items had been reported as outstanding from a stale or CDN-cached snapshot.
+- When checking published raw files, append a cache-busting query parameter; an uncached fetch of `README.md` showed v0.1.2 correctly, while the plain URL returned an older cached copy.
+
 ## [0.1.2] - 2026-11-30
 
 Documentation and reproducibility improvements following a second external review. The six issues raised in that review were checked against the published `main` branch and found to be already resolved in v0.1.1; the entries below record only the genuine remaining additions.

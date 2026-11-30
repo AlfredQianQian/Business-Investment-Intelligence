@@ -113,7 +113,7 @@ Ask at different depths — "assess the business model of company X" (light), "c
 
 The generated report is [`examples/sample_output/research_report.docx`](examples/sample_output/research_report.docx) — 27 paragraphs, 5 tables, and 2 embedded charts at 14 cm width. A representative finding from that report:
 
-> Receivables grew 27.6% in FY2024 against revenue growth of 12.7%, while operating cash flow fell to RMB 16.1m. **Risk Level: High.** **Financial Impact:** if 15% of the excess proves uncollectible, EBITDA is overstated by approximately RMB 4.6m. **Recommendation:** make a post-period collection test a completion condition, with a holdback or indemnity.
+> Receivables grew 27.6% in FY2024 against revenue growth of 12.7% (gap 14.9pp), while operating cash flow fell to RMB 16.1m. **Risk Level: High.** **Financial Impact:** excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m; at 15% uncollectible, EBITDA is overstated by approximately RMB 1.7m. **Recommendation:** make a post-period collection test a completion condition, with a holdback or indemnity.
 
 Recorded run (Python 3.13, 2026-11-30): report generation exited successfully; all five PNG charts were produced; both embedded images measured 14.0 cm; `validate_spec()` accepted the sample specification and rejected an invalid one with exit code 1. The full tooling record is in `EVALUATION.md`.
 

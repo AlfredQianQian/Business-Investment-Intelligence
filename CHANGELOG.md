@@ -13,6 +13,9 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Fixed
 
+- `docs/crawler-access.md` no longer calls the deployed crawler rules intended or proposed. It now states that the domain-root `robots.txt` is deployed and the listed rules reflect the active policy.
+- README now uses `Methodology Scope` instead of `Scope of v1.0.x`, and describes `docs/` as a hub plus 10 core articles and 2 supporting pages.
+- The SAP regression test now asserts that no calculated `Illustrative Receivables Loss Sensitivity =` line appears when the receivables deviation is negative.
 - Recorded the Zenodo DOI issued for v1.1.7: `10.5281/zenodo.24681412`. `CITATION.cff`, `README.md`, `docs/index.md`, `llms.txt` and the Wiki now cite the version DOI. The all-versions concept DOI is `10.5281/zenodo.24681411`.
 
 ## [1.1.7] - 2026-11-30

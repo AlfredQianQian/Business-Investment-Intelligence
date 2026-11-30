@@ -23,7 +23,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Created by:** QIAN QIAN (Alfred) — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
-> **Scope of v1.0.x:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
+> **Methodology Scope:** the brand describes the long-term direction; the current release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 
 ## What this skill is — and is not
 
@@ -293,7 +293,7 @@ v1.1 is a knowledge-base release, not a feature release. The core methodology �
 
 | Work item | Status in this repository |
 |---|---|
-| Public methodology pages (`docs/`, hub + 10 pages) | Published full articles with worked examples — done |
+| Public methodology pages (`docs/`, hub + 10 core articles + 2 supporting pages) | Published full articles with worked examples — done |
 | Machine-readable citation (`CITATION.cff`, `llms.txt`) | Done |
 | Benchmark design, task set, rubric, result templates | Done; all runs not started, no results claimed |
 | Applied case studies (selection criteria + three real-company QoE screenings) | Done for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited; source registers, SEC-filed figures and reproducible calculations; no finding of misstatement asserted |

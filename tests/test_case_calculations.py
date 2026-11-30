@@ -48,6 +48,8 @@ class CaseCalculationTests(unittest.TestCase):
             self.assertIn(expected, out)
         for forbidden in ["Conditional EBITDA effect", "EBITDA is overstated", "Illustrative Impairment Sensitivity"]:
             self.assertNotIn(forbidden, out)
+        # SAP has a negative receivables deviation, so no calculated loss amount may appear.
+        self.assertNotIn("Illustrative Receivables Loss Sensitivity =", out)
 
     def test_lemonade_outputs_match_case(self):
         out = run_case("Lemonade, Inc.", CASE_DIR / "lemonade" / "financial-data.csv",

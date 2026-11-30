@@ -4,7 +4,7 @@ description: "The canonical evidence standard shared by Business & Investment In
 status: published
 published: "2026-11-30"
 version: "1.2"
-source_version: "1.1.1"
+source_version: "1.1.2"
 ---
 
 # Evidence Standard — Statement Classes, Gaps, and Date Semantics
@@ -14,7 +14,7 @@ source_version: "1.1.1"
 This page is the **canonical definition** of the Evidence Standard shared by two repositories:
 
 - [Business & Investment Intelligence](https://github.com/AlfredQianQian/Business-Investment-Intelligence) — methodology and execution rules
-- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — researched company cases
+- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — AI-native startup and small-team cases
 
 Neither repository extends the definitions independently. Both link to this page. When a definition changes, it changes here first.
 
@@ -128,4 +128,4 @@ The Evidence Standard governs **how a claim is labelled**. The [six-part Evidenc
 
 ## Sources and version
 
-Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.1.
+Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.2.

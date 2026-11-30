@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.1** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.1 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.1). This patch fixes the QoE sensitivity logic, tightens evidence classification and working-capital terminology, and adds automated case tests.
+> **Current release: v1.1.2** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.2 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.2). This patch updates repository hygiene, the Wiki index, and the scope boundary between BII and the Casebook.
 >
 > **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -74,6 +74,8 @@ The [`case-studies/`](case-studies/README.md) directory applies the methodology 
 The case set demonstrates public-information-based Quality of Earnings Screening: revenue-quality indicators, cash conversion, selected working-capital days proxies, historical net liquidity, and explicit evidence gaps. Each case has a source register, machine-readable financial data in CSV, reproducible calculations, and stated analytical limits.
 
 These are screening exercises. They are not full QoE due diligence, audits, valuations, or investment recommendations. See [`case-studies/README.md`](case-studies/README.md) and the [selection criteria](case-studies/selection-criteria.md) for scope and target selection.
+
+Scope split: this directory covers listed and established companies analysed from public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) covers AI-native startups, one-person companies, and small-team ventures. It is a separate research project for startup-stage analysis, not the applied-case layer of this skill.
 
 For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries.
 
@@ -149,7 +151,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.1 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.2 \
   --skill business-investment-due-diligence
 ```
 
@@ -239,15 +241,15 @@ Install once with `python -m pip install -r requirements.txt` **inside a dedicat
 
 The full boundary statement — including verification status and agent compatibility — is in [Limitations & Risk Boundaries](docs/limitations-and-risk-boundaries.md).
 
-## Related Research
+## Companion research with a different scope
 
-### AI-Native Business Casebook
+### AI-Native Business Casebook: startup-stage cases
 
-A parallel research project on AI-native startups, AI-enabled professional services, and small-team business models — **complementary to this skill, not a database beneath it**.
+The Casebook is a separate project about AI-native startups, AI-enabled professional services, and small-team business models. It is not an application example repository for this skill.
 
-This repository focuses on established businesses, listed companies, and investment or M&A targets where sufficient financial and operating evidence exists. Its central question is *how an established business performs and creates financial value*. The Casebook focuses on emerging AI-native ventures, one-person companies and small-team experiments; its central question is *how a new business model works and whether it can scale*. Both follow the same [Evidence Standard](docs/evidence-standard.md) — verified facts, company claims, analytical hypotheses and evidence gaps are separated — with evidence requirements adapted to each information environment.
+This repository analyses established businesses, listed companies, and investment or M&A targets where filings or data-room evidence exist. Its central question is *how an established business performs and creates financial value*. The Casebook studies emerging AI-native ventures, one-person companies, and small-team experiments; its central question is *how a new business model works and whether it can scale*. Both follow the same [Evidence Standard](docs/evidence-standard.md), with evidence requirements adapted to each information environment.
 
-Each Casebook case states explicitly what would change the author's assessment. Findings in either project may inform the other, but neither is subordinate to the other.
+Each Casebook case states what would change the author's assessment. Findings may inform each other, but neither project is a module of the other.
 
 [Explore the Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook)
 
@@ -258,7 +260,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.1"
+version: "1.1.2"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```

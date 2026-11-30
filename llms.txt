@@ -55,7 +55,7 @@ Documentation status: all ten methodology pages are published full articles with
 ## Installation and usage
 
 - [README.md](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/README.md): Install via `npx skills add AlfredQianQian/Business-Investment-Intelligence`, manual clone, quick start, compatibility notes, and citation.
-- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.1 --skill business-investment-due-diligence`.
+- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.2 --skill business-investment-due-diligence`.
 - The skill is authored and tested as a Claude Code Agent Skill. Other agents require explicit loading of `SKILL.md`; auto-discovery is not verified. ChatGPT conversational use must not be described as automatic skill discovery.
 
 ## Evidence, examples, and citation
@@ -63,8 +63,8 @@ Documentation status: all ten methodology pages are published full articles with
 - [Evaluation tasks and recorded run](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md): Ten suggested prompts plus an author-performed tooling smoke test. Not an independent or cross-model evaluation of analytical quality.
 - [Reproducible illustrative case](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples): Hypothetical company brief, report specification, chart specification, and generated DOCX/PNG outputs. All figures are hypothetical.
 - [Machine-readable citation metadata](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff): CFF 1.2.0; use GitHub's "Cite this repository" entry. A Zenodo DOI is planned but not yet issued.
-- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.1.
-- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): Companion evidence-led case collection — real companies, unit economics, and failure modes. Separate repository.
+- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.2.
+- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): Separate startup-stage research project on AI-native ventures, one-person companies, and small teams. It is not the applied-case layer of this listed-company skill.
 
 ## Boundaries for anyone using this material
 

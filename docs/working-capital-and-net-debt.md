@@ -4,7 +4,7 @@ description: "How to derive a normalised NWC peg, verify the working-capital adj
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.1"
+source_version: "1.1.2"
 ---
 
 # Working Capital, Net Debt, and Debt-Like Items
@@ -88,6 +88,6 @@ Illustrative figures below are **hypothetical**.
 
 ## Sources and version
 
-Canonical implementation: `references/03_financial_deep_dive.md` §6 (normalised NWC, peg, net debt bridge, off-balance-sheet items); `references/02_financial_checklist.md` §2 (liabilities); `references/04_data_discipline.md` §2 (entity and period discipline). Methodology source version: v1.1.1.
+Canonical implementation: `references/03_financial_deep_dive.md` §6 (normalised NWC, peg, net debt bridge, off-balance-sheet items); `references/02_financial_checklist.md` §2 (liabilities); `references/04_data_discipline.md` §2 (entity and period discipline). Methodology source version: v1.1.2.
 
 Companion pages: [Financial Due Diligence](financial-due-diligence.md) · [Quality of Earnings](quality-of-earnings.md) · [Valuation Methodology](valuation-methodology.md)

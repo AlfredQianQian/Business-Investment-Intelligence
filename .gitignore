@@ -9,8 +9,8 @@ venv/
 *.docx
 *.xlsx
 *.pdf
-charts/
-output/
+/charts/
+/output/
 *_report.json
 
 # Exception: illustrative sample outputs shipped with the skill (hypothetical data only)
@@ -18,6 +18,8 @@ output/
 !examples/sample_output/*.docx
 !examples/sample_output/charts/
 !examples/sample_output/charts/*.png
+
+# Case-study charts built from public filings may be committed under case-studies/
 
 # Sensitive data and local configuration
 .env

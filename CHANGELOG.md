@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-30
+
+### Fixed
+
+- `.gitignore` now scopes `/charts/` and `/output/` to the repository root. Case-study chart assets built from public filings can be committed instead of being silently ignored. The case-study `charts/README.md` is now tracked.
+- README, `case-studies/README.md`, `docs/index.md`, `docs/evidence-standard.md` and `llms.txt` now state the scope split directly: BII studies listed and established companies from public filings; the AI-Native Business Casebook studies AI-native startups, one-person companies and small-team ventures. The Casebook is not this skill's applied-case layer.
+- GitHub Wiki index updated to v1.1.2 with links to case studies, benchmark design, calculation tests, the Evidence Standard and the documentation-site status. It no longer advertises v1.0.1 as the current release.
+
+### Changed
+
+- `case-studies/selection-criteria.md` now refers to a case set rather than a single first case.
+- Version metadata aligned to v1.1.2 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, and benchmark source notes. The v1.1.2 tag and GitHub Release are created from this commit.
+
 ## [1.1.1] - 2026-11-30
 
 ### Fixed

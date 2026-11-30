@@ -1,13 +1,13 @@
 ---
 title: "Target Selection Criteria — Public-Information QoE Screening"
-description: "How to choose a listed company for the first BII case study: disclosure completeness, data comparability, analytical teaching value, and reproducibility."
+description: "How to choose listed companies for the BII public-company case set: disclosure completeness, data comparability, analytical teaching value, and reproducibility."
 status: active
 version: "1.0"
 ---
 
 # Target Selection Criteria — Public-Information QoE Screening
 
-**Purpose:** select the first listed company for `01-public-company-qoe` so that the case is independently verifiable, reproducible, and genuinely tests the BII methodology — rather than being a narrative that happens to contain financial figures.
+**Purpose:** select listed companies for `01-public-company-qoe` so that the case is independently verifiable, reproducible, and genuinely tests the BII methodology — rather than being a narrative that happens to contain financial figures.
 
 **Naming discipline:** this case is a **Public-Information-Based Quality of Earnings Screening**, not a Full QoE Due Diligence. Public filings do not provide the general ledger, transaction-level records, customer-level receivables ageing, post-period collections, revenue cut-off testing, or the underlying contracts. Any conclusion that would require those inputs must be withheld or recorded as an Unknown.
 
@@ -64,4 +64,4 @@ Record candidates below with a source and date. A candidate is not "selected" un
 
 ## Evidence boundary
 
-This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes, separate Value Type and Statement Class fields, and an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.1.
+This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes, separate Value Type and Statement Class fields, and an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.2.

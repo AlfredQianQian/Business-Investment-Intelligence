@@ -4,7 +4,7 @@ description: "Methodology hub for an evidence-driven agent skill covering commer
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.1"
+source_version: "1.1.2"
 ---
 
 # Business & Investment Intelligence — Documentation
@@ -52,7 +52,7 @@ The two forms share one source of truth: the `references/` files in the reposito
 
 ## Applied case studies
 
-The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies) directory demonstrates the methodology on real, publicly documented situations. It is distinct from the [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): this directory shows *how the analysis runs*; the Casebook describes *what to analyse*.
+The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies) directory applies the methodology to listed and established companies using public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) is a separate project about AI-native startups, one-person companies, and small-team ventures. It is not this skill's applied-case layer.
 
 | Case | Status | Method demonstrated |
 |---|---|---|
@@ -85,4 +85,4 @@ The repository provides a machine-readable [`CITATION.cff`](https://github.com/A
 - [Reference frameworks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/references) — the seven source documents
 - [Evaluation tasks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md) — ten reproducible prompts and a recorded tooling run
 - [Reproducible examples](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples) — illustrative inputs and verified generated outputs
-- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — companion evidence-led case collection
+- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — separate startup-stage case collection

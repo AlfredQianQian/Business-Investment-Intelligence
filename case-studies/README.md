@@ -2,14 +2,14 @@
 
 This directory demonstrates the **Business & Investment Intelligence methodology applied to real, publicly documented situations**. It answers: *how does the analysis actually run, with traceable inputs, reproducible calculations, and explicit boundaries?*
 
-## Relationship to the AI-Native Business Casebook
+## Scope split with the AI-Native Business Casebook
 
-| Asset | Question it answers | What it supplies |
+| Asset | Entity type | Question it answers |
 |---|---|---|
-| **BII `case-studies/`** (this directory) | *How to analyze* with the BII method | Reproducible calculations, evidence registers, boundary statements |
-| [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) | *What to analyze* — real companies, business models, economics | Researched company cases, taxonomy, cross-case analysis |
+| **BII `case-studies/`** (this directory) | Listed and established companies analysed from public filings | How to apply the BII method to financial evidence, with reproducible calculations and explicit boundaries |
+| [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) | AI-native startups, one-person companies, and small-team ventures | How an emerging business model works and whether it can scale |
 
-The two are complementary, not duplicative. A Casebook case describes a company and its economics. A BII case study shows the **analytical procedure** applied to public evidence, with every derived number recomputable.
+The Casebook is a separate startup-stage research project. It is not this skill's applied-case layer and it is not a database beneath BII. Both projects use the same Evidence Standard, but they study different company populations and evidence environments.
 
 ## Evidence standard
 

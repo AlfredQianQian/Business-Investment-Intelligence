@@ -157,6 +157,20 @@ Install once with `python -m pip install -r requirements.txt`. The scripts delib
 - Not for secondary-market data, technical indicators, or fund/stock recommendations.
 - For research and internal decision-making only; **not investment, legal, or audit advice**.
 
+## Feedback
+
+The most useful signal is not an install count — it is a specific account of where the methodology held up and where it failed. If you tried this skill on a real or simulated engagement, please open a [GitHub Issue](https://github.com/AlfredQianQian/Business-Investment-Intelligence/issues) and include:
+
+- **Agent and environment** — Claude Code / Codex / WorkBuddy / other, and how the skill was loaded.
+- **Task and depth** — e.g. light industry scan, QoE review, full investment memo.
+- **What worked** — one finding or output that was genuinely useful.
+- **What broke** — a fabricated figure, a skipped module, an unsupported claim, a confusing instruction, or a script error.
+- **Reproduction** — the input (redacted if needed) and the exact prompt, where possible.
+
+Bug reports on the two generators in `scripts/` are equally welcome. For questions or broader discussion, open an issue and label it `question`.
+
+If the skill was useful, a **Star** is the simplest way to signal that to others; installing it with `npx skills add` also helps the project appear in the open Agent Skills directory. Neither is required for feedback — a specific, thoughtful issue is more valuable than either.
+
 ## License
 
 Released under the MIT License — see [LICENSE](LICENSE).

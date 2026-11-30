@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Feedback section in `README.md` directing users to open GitHub Issues with agent, task, what worked, what failed, and reproduction details.
+- `.github/ISSUE_TEMPLATE/skill-feedback.md` — structured template for feedback and bug reports.
+- Note in `README.md` that a Star and a CLI install help visibility, but a specific issue is more valuable than either.
+
 ## [1.0.0] - 2026-11-30
 
 First stable release. Promotes the project from the 0.1.x reliability series to a versioned public release: a documented, runnable, and evaluable Agent Skill for evidence-driven business and investment intelligence.

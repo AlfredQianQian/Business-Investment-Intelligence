@@ -1,5 +1,7 @@
 # Business & Investment Intelligence
 
+[![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
+
 > **Current release: v1.0.1** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.0.1 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.0.1).
 >
 > **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
@@ -131,7 +133,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.0.1 \
 
 Add `-g` for a global (user-level) install. The Skills CLI can install to many supported agents — including Claude Code, Codex, Cursor, and others — but **only the Claude Code installation has been tested for this skill**. For other agents, load `SKILL.md` explicitly as project instructions; see the compatibility note below.
 
-**Directory visibility.** The skills.sh directory page for this repository was still returning 404 at the time of writing; the install badge will be added once the page is indexed. Directory ranking is driven by anonymous CLI install data, so real installs — not stars — determine visibility.
+**Directory visibility.** This skill is now listed on [skills.sh](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence) (badge above). Directory ranking is driven by anonymous CLI install data, so real installs — not stars — determine visibility. The badge indicates listing only; it is not an install-count or quality endorsement.
 
 ### Manual clone
 
@@ -250,7 +252,7 @@ v1.1 is a knowledge-base release, not a feature release. The core methodology �
 | Benchmark design, task set, rubric, result templates | Done; all runs not started, no results claimed |
 | Real-company case studies with primary sources | Not started; companion casebook linked above |
 | Documentation-site domain, `robots.txt`, `sitemap.xml` | Pending domain decision |
-| skills.sh directory badge and external installs | Pending listing; installs not yet verified at scale |
+| skills.sh directory badge and external installs | Listed; badge added. Install counts not published by skills.sh |
 
 No improvement percentage, benchmark score, or cross-model validation result is reported in this README. Evidence status is stated precisely in [`EVALUATION.md`](EVALUATION.md): an author-performed tooling smoke test, not an independent evaluation of AI-generated analytical quality.
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Check that the three case CSVs still reproduce the figures in case.md."""
+"""Check case calculator output against the Reproduction checks blocks in case.md."""
 
 import csv
+import re
 import subprocess
 import sys
 import tempfile
@@ -25,19 +26,25 @@ def run_case(company, data, *extra):
     return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
 
 
+def expected_lines_from_case(company):
+    text = (CASE_DIR / company / "case.md").read_text(encoding="utf-8")
+    match = re.search(
+        r"^## Reproduction checks\s*$.*?```text\s*$(.*?)```",
+        text, re.M | re.S,
+    )
+    if not match:
+        raise AssertionError(f"No Reproduction checks block in {company}/case.md")
+    lines = [line.strip() for line in match.group(1).splitlines() if line.strip()]
+    if not lines:
+        raise AssertionError(f"Empty Reproduction checks block in {company}/case.md")
+    return lines
+
+
 class CaseCalculationTests(unittest.TestCase):
     def test_sap_outputs_match_case(self):
         out = run_case("SAP SE", CASE_DIR / "sap" / "financial-data.csv",
                        "--receivables-metric", "trade_receivables")
-        for expected in [
-            "Revenue growth       = (36800.0/34176.0) - 1 = 7.7%",
-            "Receivables growth   = (5790.0/6231.0) - 1 = -7.1%",
-            "Gap                  = -14.8 pp",
-            "No positive receivables excess under this revenue-growth proxy. Illustrative Receivables Loss Sensitivity: N/A.",
-            "OCF / net profit = 9156.0/7326.0 = 1.25",
-            "Selected Working-Capital Days Proxy (Two Annual Observations) = -21.2d to -9.8d (average-balance proxy; Receivables + Payables Proxy)",
-            "Partial historical net liquidity = 1697.00 EUR million",
-        ]:
+        for expected in expected_lines_from_case("sap"):
             self.assertIn(expected, out)
         for forbidden in ["Conditional EBITDA effect", "EBITDA is overstated", "Illustrative Impairment Sensitivity"]:
             self.assertNotIn(forbidden, out)
@@ -45,29 +52,13 @@ class CaseCalculationTests(unittest.TestCase):
     def test_lemonade_outputs_match_case(self):
         out = run_case("Lemonade, Inc.", CASE_DIR / "lemonade" / "financial-data.csv",
                        "--receivables-metric", "premiums_receivable")
-        for expected in [
-            "Revenue growth       = (737.9/526.5) - 1 = 40.2%",
-            "Receivables growth   = (402.3/301.2) - 1 = 33.6%",
-            "Gap                  = -6.6 pp",
-            "Illustrative Receivables Loss Sensitivity: N/A.",
-            "OCF / net profit = -16.5/-165.5 = 0.10",
-            "Selected Working-Capital Days Proxy (Two Annual Observations): Not Quantifiable",
-            "Partial historical net liquidity = 200.60 USD million",
-        ]:
+        for expected in expected_lines_from_case("lemonade"):
             self.assertIn(expected, out)
 
     def test_vipshop_outputs_match_case(self):
         out = run_case("Vipshop Holdings Limited", CASE_DIR / "vipshop" / "financial-data.csv",
                        "--receivables-metric", "trade_receivables")
-        for expected in [
-            "Revenue growth       = (105919.546/108420.832) - 1 = -2.3%",
-            "Receivables growth   = (889.22/915.158) - 1 = -2.8%",
-            "Gap                  = -0.5 pp",
-            "Illustrative Receivables Loss Sensitivity: N/A.",
-            "OCF / net profit = 7454.245/7242.49 = 1.03",
-            "Selected Working-Capital Days Proxy (Two Annual Observations) = -45.1d to -36.2d (average-balance proxy; Inventory-inclusive Proxy)",
-            "Partial historical net liquidity = 22318.63 CNY million",
-        ]:
+        for expected in expected_lines_from_case("vipshop"):
             self.assertIn(expected, out)
 
     def test_positive_deviation_produces_sensitivity_only_with_rate(self):
@@ -116,6 +107,7 @@ class CaseCalculationTests(unittest.TestCase):
                     self.assertEqual(row["statement_class"], "Verified Fact")
                     self.assertEqual(row["evidence_gap"], "Closed")
                 else:
+                    self.assertEqual(row["value_type"], "")
                     self.assertEqual(row["statement_class"], "")
                     self.assertIn(row["evidence_gap"], {"Open", "Not obtainable"})
 

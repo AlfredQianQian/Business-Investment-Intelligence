@@ -41,6 +41,15 @@ This case is a **screening based on public information**. Annual reports and exc
 - **Last source check:** [YYYY-MM-DD]
 - **Canonical source:** [link + accession number]
 
+## Screening read
+
+Write this before the findings. Keep it to four short parts:
+
+- **Read:** state the direction of the revenue and receivables signals, cash conversion, and the working-capital proxy in one or two sentences.
+- **Strongest counter-explanation:** name the benign explanation a competent analyst would raise, such as invoice timing, currency translation, contract-asset reclassification, or growth-related cash outflows.
+- **Decision use:** state what an investment committee may do with the screen and what it may not conclude from it.
+- **Next evidence:** name the one or two documents that would change the read.
+
 ## 1. Revenue quality screening
 
 ### Finding 1 — [e.g. receivables growth versus revenue growth]
@@ -103,6 +112,18 @@ Debt-like items that cannot be confirmed from public data — guarantees, VAM/ea
 - [Specific evidence that would strengthen the screening signal]
 - [Specific evidence that would remove it]
 - [Data that would convert a screening into a full QoE conclusion — and why it is not currently available]
+
+## Screening risk register
+
+Rank the signals raised by the case. A screening severity is a diligence priority, not a finding of misstatement.
+
+| Signal | Severity | Evidence | Financial boundary | Next check |
+|---|---|---|---|---|
+| [e.g. receivables versus revenue] | [Low / Medium / High] | [value, period, source ID] | [what cannot be concluded] | [specific document or test] |
+| [cash conversion] | [Low / Medium / High] | [value, period, source ID] | [what cannot be concluded] | [specific document or test] |
+| [working-capital scope] | [Low / Medium / High] | [proxy label and values] | [why it is not a normalised NWC] | [monthly balances or operating schedule] |
+
+State monitoring triggers separately and label them as analyst-set thresholds. They guide follow-up; they are not accounting or investment standards.
 
 ## Sources
 

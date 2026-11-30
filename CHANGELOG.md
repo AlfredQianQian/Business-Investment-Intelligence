@@ -4,6 +4,24 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-11-30
+
+### Added
+
+- Each public company case now opens with a Screening read and closes with a risk register. The read states the signal, the strongest benign explanation, the decision use, and the next document to obtain. The risk register assigns diligence severity, evidence, a financial boundary, and a named follow-up check.
+- `case-template.md` now requires the Screening read and risk register so future cases follow the same decision-oriented structure.
+
+### Fixed
+
+- README status now reflects the live documentation site, generated sitemap, and deployed domain-root robots.txt. The v1.1 status table no longer says Pages is not enabled.
+- SAP, Lemonade and Vipshop now use the same uncollectible-rate statement: no rate is supplied by default; any runtime rate is an explicit analyst assumption, and the resulting sensitivity does not establish actual uncollectibility or a QoE adjustment.
+- `tests/test_case_calculations.py` now parses a Reproduction checks block from each `case.md` instead of holding hard-coded expected strings. It also asserts that unquantified CSV rows leave `value_type` empty, alongside the existing `statement_class` and `evidence_gap` checks.
+- Domain-root `robots.txt` is deployed in the `AlfredQianQian.github.io` User Site repository and verified at <https://alfredqianqian.github.io/robots.txt>. It allows search and user-triggered crawlers and disallows training crawlers.
+
+### Changed
+
+- Version metadata aligned to v1.1.4 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, and benchmark source notes. The v1.1.4 tag and GitHub Release are created from this commit.
+
 ## [1.1.3] - 2026-11-30
 
 ### Fixed

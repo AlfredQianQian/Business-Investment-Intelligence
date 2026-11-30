@@ -2,9 +2,9 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.3** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.3 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.3). This patch closes the receivables-loss, evidence-axis and working-capital terminology loop, and publishes the documentation site.
+> **Current release: v1.1.4** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.4 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.4). This patch adds decision-oriented case reads, makes case.md the test source of truth, and deploys domain-root crawler rules.
 >
-> **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
+> **Published knowledge base:** the public documentation site is live at <https://alfredqianqian.github.io/Business-Investment-Intelligence/>, with twelve methodology and supporting pages, a generated sitemap, machine-readable citation metadata, and an AI navigation index. Domain-root crawler rules are deployed at <https://alfredqianqian.github.io/robots.txt>. See [Documentation](#documentation) and [Citation](#citation).
 
 ### Open-Source AI Agent Skill for Business Analysis, Industry Research, Investment Analysis, and Financial Due Diligence
 
@@ -153,7 +153,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.3 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.4 \
   --skill business-investment-due-diligence
 ```
 
@@ -262,7 +262,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.3"
+version: "1.1.4"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```
@@ -279,7 +279,7 @@ v1.1 is a knowledge-base release, not a feature release. The core methodology �
 | Machine-readable citation (`CITATION.cff`, `llms.txt`) | Done |
 | Benchmark design, task set, rubric, result templates | Done; all runs not started, no results claimed |
 | Applied case studies (selection criteria + three real-company QoE screenings) | Done for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited; source registers, SEC-filed figures and reproducible calculations; no finding of misstatement asserted |
-| GitHub Pages config + crawler-placement guidance | Config and guidance done; Pages not enabled, domain-root robots.txt not deployed |
+| GitHub Pages config + crawler-placement guidance | Pages enabled; sitemap generated and verified; domain-root robots.txt deployed |
 | skills.sh directory badge and external installs | Listed; badge added. Install counts not published by skills.sh |
 
 No improvement percentage, benchmark score, or cross-model validation result is reported in this README. Evidence status is stated precisely in [`EVALUATION.md`](EVALUATION.md): an author-performed tooling smoke test, not an independent evaluation of AI-generated analytical quality.

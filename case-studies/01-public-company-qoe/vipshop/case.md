@@ -27,7 +27,7 @@
 The 20-F provides consolidated balances and notes but not customer-level ageing, post-period collections, merchant-level settlement detail or cut-off testing. Therefore:
 
 - Close alignment between revenue and receivable growth is **not** proof of high revenue quality.
-- No uncollectible rate is supplied by default; impairment sensitivity is not calculated.
+- No uncollectible rate is supplied by default. Any rate passed at runtime is an explicit analyst assumption, not disclosed company data. The resulting sensitivity is illustrative and does not establish actual uncollectibility or a QoE adjustment.
 - The Selected Working-Capital Days Proxy (Two Annual Observations) is historical, **not** a transaction peg.
 - The net-liquidity bridge is historical, **not** a closing net-debt adjustment.
 - No fraud, misstatement or investment conclusion is asserted.
@@ -40,6 +40,14 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 - **Historical net liquidity:** **CNY 22,318.628m**, including short-term investments and excluding restricted cash.
 - **Last source check:** 2026-11-30.
 - **Canonical source:** [FY2025 20-F, accession 0001104659-26-044015](https://www.sec.gov/Archives/edgar/data/1529192/000110465926044015/vips-20251231x20f.htm).
+
+## Screening read
+
+Revenue and receivables moved together in FY2025: revenue fell 2.3% and net trade receivables fell 2.8%, a 0.5pp gap. Operating cash flow of CNY 7,454.245m covered net profit of CNY 7,242.490m by 1.03 times. The inventory-inclusive working-capital days proxy is −45.1d to −36.2d.
+
+Rapid platform settlement can keep receivable days low. That explanation needs merchant-level settlement evidence before it can be treated as proven.
+
+The screen supports a low priority for receivables diligence and a closer look at inventory and payables. It does not establish revenue quality or support a QoE adjustment. The next documents are merchant settlement records, inventory movements, and post-period collections.
 
 ## 1. Revenue quality screening
 
@@ -122,6 +130,31 @@ From `../`:
 ```bash
 python calculations.py --company "Vipshop Holdings Limited" --data vipshop/financial-data.csv \
   --period FY2025 --receivables-metric trade_receivables
+```
+
+
+## Screening risk register
+
+| Signal | Severity | Evidence | Financial boundary | Next check |
+|---|---|---|---|---|
+| Receivables versus revenue | Low | −0.5pp gap; C003 | Close alignment; no cut-off testing | Merchant settlement records and post-period collections |
+| Cash conversion | Low | OCF/net profit 1.03; C006 | Annual ratio only | OCF decomposition by inventory, payables and non-cash items |
+| Working-capital scope | Medium | −45.1d to −36.2d; Inventory-inclusive Proxy; C007 | Two annual observations; not normalised NWC | Monthly balances and seasonality schedule |
+
+Analyst-set monitoring triggers: DSO rising while revenue falls, DIO rising without a matching sales change, or OCF/profit falling below 1.0. These are follow-up prompts, not accounting standards.
+
+## Reproduction checks
+
+The following lines are read by `tests/test_case_calculations.py` and compared with the calculator output.
+
+```text
+Revenue growth       = (105919.546/108420.832) - 1 = -2.3%
+Receivables growth   = (889.22/915.158) - 1 = -2.8%
+Gap                  = -0.5 pp
+No positive receivables excess under this revenue-growth proxy. Illustrative Receivables Loss Sensitivity: N/A.
+OCF / net profit = 7454.245/7242.49 = 1.03
+Selected Working-Capital Days Proxy (Two Annual Observations) = -45.1d to -36.2d (average-balance proxy; Inventory-inclusive Proxy)
+Partial historical net liquidity = 22318.63 CNY million
 ```
 
 ## Sources

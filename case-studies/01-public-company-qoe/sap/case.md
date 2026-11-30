@@ -27,7 +27,7 @@
 The filing provides consolidated statements and notes, but not the general ledger, transaction-level records, customer-level receivables ageing, post-period collections, or revenue cut-off testing. Therefore:
 
 - Receivables growth below revenue growth is **not** proof of high revenue quality; it is only the absence of one common adverse signal.
-- No uncollectible rate is supplied by default. Any rate passed at runtime is an **ASSUMPTION**, not disclosed by SAP and not adopted as a finding.
+- No uncollectible rate is supplied by default. Any rate passed at runtime is an explicit analyst assumption, not disclosed company data. The resulting sensitivity is illustrative and does not establish actual uncollectibility or a QoE adjustment.
 - `Selected Working-Capital Days Proxy (Two Annual Observations)` is a historical proxy, **not** a transaction peg.
 - The net-liquidity bridge is historical, **not** a closing net-debt adjustment.
 - No fraud, misstatement or investment conclusion is asserted.
@@ -41,6 +41,14 @@ The filing provides consolidated statements and notes, but not the general ledge
 - **Historical net liquidity including leases:** **EUR 1,697m**.
 - **Last source check:** 2026-11-30.
 - **Canonical source:** [FY2025 20-F, accession 0001104659-26-020058](https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm).
+
+## Screening read
+
+FY2025 shows no adverse receivables-growth signal. Revenue grew 7.7% while current trade receivables fell 7.1%, a 14.8pp gap in the favourable direction. Operating cash flow of EUR 9,156m covered profit of EUR 7,326m by 1.25 times. The selected working-capital days proxy is −21.2d to −9.8d, based on receivables and payables only.
+
+Currency translation, earlier cash receipts, invoice timing, and contract-asset reclassification can all reduce year-end receivables. The filing cannot separate these explanations.
+
+An investment committee can use this screen to deprioritise receivables and cash-conversion diligence. It cannot use it to conclude that revenue is high quality or to record a QoE adjustment. The next documents are customer-level ageing and post-period collections.
 
 ## 1. Revenue quality screening
 
@@ -123,6 +131,31 @@ From `../`:
 ```bash
 python calculations.py --company "SAP SE" --data sap/financial-data.csv \
   --period FY2025 --receivables-metric trade_receivables
+```
+
+
+## Screening risk register
+
+| Signal | Severity | Evidence | Financial boundary | Next check |
+|---|---|---|---|---|
+| Receivables lag revenue | Low | −14.8pp gap; C003 | Favourable direction only; no quality verdict | Customer-level ageing and post-period collections |
+| Cash conversion | Low | OCF/profit 1.25; C006 | Annual ratio; no decomposition of non-cash items | Operating cash-flow reconciliation |
+| Working-capital scope | Medium | −21.2d to −9.8d; Receivables + Payables Proxy; C007 | No separate inventory balance; not normalised NWC | Monthly receivables, inventory and payables |
+
+Analyst-set monitoring triggers: a positive receivables-deviation gap above 5pp for two consecutive periods, OCF/profit below 1.0, or a material jump in DSO. These are follow-up prompts, not accounting standards.
+
+## Reproduction checks
+
+The following lines are read by `tests/test_case_calculations.py` and compared with the calculator output.
+
+```text
+Revenue growth       = (36800.0/34176.0) - 1 = 7.7%
+Receivables growth   = (5790.0/6231.0) - 1 = -7.1%
+Gap                  = -14.8 pp
+No positive receivables excess under this revenue-growth proxy. Illustrative Receivables Loss Sensitivity: N/A.
+OCF / net profit = 9156.0/7326.0 = 1.25
+Selected Working-Capital Days Proxy (Two Annual Observations) = -21.2d to -9.8d (average-balance proxy; Receivables + Payables Proxy)
+Partial historical net liquidity = 1697.00 EUR million
 ```
 
 ## Sources

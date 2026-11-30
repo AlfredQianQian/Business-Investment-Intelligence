@@ -28,7 +28,7 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 
 - Premium-receivable growth below revenue growth is **not** proof of collection quality.
 - The disclosed USD 4.1m allowance is an **accounting estimate**, not a disclosed uncollectible rate. No impairment sensitivity is calculated for the negative deviation.
-- No uncollectible rate is supplied by default. Any rate passed at runtime is an **ASSUMPTION** and is not adopted as a finding.
+- No uncollectible rate is supplied by default. Any rate passed at runtime is an explicit analyst assumption, not disclosed company data. The resulting sensitivity is illustrative and does not establish actual uncollectibility or a QoE adjustment.
 - A Selected Working-Capital Days Proxy (Two Annual Observations) is **Not reasonably quantifiable based on available evidence**.
 - No fraud, misstatement or investment conclusion is asserted.
 
@@ -41,6 +41,14 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 - **Historical net liquidity, partial:** **USD 200.6m**.
 - **Last source check:** 2026-11-30.
 - **Canonical source:** [FY2025 10-K, accession 0001691421-26-000016](https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm).
+
+## Screening read
+
+Premiums receivable grew more slowly than revenue in FY2025, 33.6% against 40.2%, a 6.6pp gap in the favourable direction. Cash conversion remains the concern: operating cash outflow was USD 16.5m against a net loss of USD 165.5m. The 0.10 figure is a net-loss magnitude ratio, not a conventional cash-conversion measure. A working-capital days proxy is not quantifiable from the filing.
+
+Growth-related acquisition costs and payment timing can explain negative operating cash flow. They can also hide collection weakness. The filing does not separate them.
+
+This screen supports further diligence on collections, customer concentration, and the cash-flow bridge. It does not support an EBITDA adjustment or a conclusion about revenue quality. The next documents are policyholder ageing, the allowance roll-forward, and post-period receipts.
 
 ## 1. Revenue quality screening
 
@@ -122,6 +130,32 @@ From `../`:
 ```bash
 python calculations.py --company "Lemonade, Inc." --data lemonade/financial-data.csv \
   --period FY2025 --receivables-metric premiums_receivable
+```
+
+
+## Screening risk register
+
+| Signal | Severity | Evidence | Financial boundary | Next check |
+|---|---|---|---|---|
+| Premium receivable versus revenue | Medium | −6.6pp gap; C003 | Favourable ratio, large absolute balance; no quality verdict | Policyholder ageing and post-period receipts |
+| Cash conversion | Medium | OCF −USD 16.5m; net loss −USD 165.5m; C007 | Magnitude ratio 0.10; not conventional cash conversion | Cash-flow bridge by SBC, loss and treaty liabilities, and working capital |
+| Working-capital scope | Medium | Not Quantifiable; C011 | No comparable cost-of-sales and trade-payable set | Insurance-specific operating schedule |
+| Allowance interpretation | Medium | USD 4.1m allowance; C012 | Accounting estimate, not a disclosed loss rate | Allowance roll-forward and write-off history |
+
+Analyst-set monitoring triggers: premium receivable growth exceeding revenue growth, operating cash outflow persisting for another period, or allowance growth without a matching ageing shift. These are follow-up prompts, not accounting standards.
+
+## Reproduction checks
+
+The following lines are read by `tests/test_case_calculations.py` and compared with the calculator output.
+
+```text
+Revenue growth       = (737.9/526.5) - 1 = 40.2%
+Receivables growth   = (402.3/301.2) - 1 = 33.6%
+Gap                  = -6.6 pp
+No positive receivables excess under this revenue-growth proxy. Illustrative Receivables Loss Sensitivity: N/A.
+OCF / net profit = -16.5/-165.5 = 0.10
+Selected Working-Capital Days Proxy (Two Annual Observations): Not Quantifiable
+Partial historical net liquidity = 200.60 USD million
 ```
 
 ## Sources

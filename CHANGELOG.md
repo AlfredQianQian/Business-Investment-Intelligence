@@ -15,7 +15,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- GitHub Pages is configured from `main/docs`, with `jekyll-sitemap` enabled. `llms.txt` now uses canonical Pages URLs for methodology pages, and `README.md` links to the published site.
+- GitHub Pages is enabled from `main/docs` and verified at the published URL. `jekyll-sitemap` generated a sitemap with 13 URLs. `llms.txt` now uses canonical Pages URLs for methodology pages, and `README.md` links to the published site. Domain-root robots.txt remains pending because the User Site repository does not exist.
 - The calculation tests now verify the three evidence axes in every CSV row and assert the exact receivables-loss and working-capital terminology.
 
 ### Changed

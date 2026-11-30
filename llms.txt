@@ -11,18 +11,18 @@ The repository contains two complementary forms of the same methodology: an inst
 ## Methodology documentation (authoritative conceptual source)
 
 - [Documentation home](https://alfredqianqian.github.io/Business-Investment-Intelligence/): Methodology map, reading paths, page status, and scope boundary. Start here.
-- [What Is Business & Investment Intelligence?](https://alfredqianqian.github.io/Business-Investment-Intelligence/methodology-overview): Definition, four Intelligence Dimensions, and what the methodology is not.
-- [The Six-Stage Analysis Workflow](https://alfredqianqian.github.io/Business-Investment-Intelligence/six-stage-analysis): Intake through investment decision, with Light / Medium / Full / Targeted depth routing.
-- [Evidence-Based Analysis for AI Agents](https://alfredqianqian.github.io/Business-Investment-Intelligence/evidence-based-analysis): The Finding / Evidence / Analysis / Risk Level / Financial Impact / Recommendation standard and the treatment of missing data.
-- [Business Model Assessment](https://alfredqianqian.github.io/Business-Investment-Intelligence/business-model-assessment): Business rules, forward and reverse chains, unit economics, revenue quality, and moat durability.
-- [Financial Due Diligence: An Item-by-Item Framework](https://alfredqianqian.github.io/Business-Investment-Intelligence/financial-due-diligence): Assets, liabilities, revenue, cost, expenses, title and transferability, shareholder fund occupancy, and compliance gaps.
-- [Quality of Earnings](https://alfredqianqian.github.io/Business-Investment-Intelligence/quality-of-earnings): Reported versus sustainable EBITDA, adjustment taxonomy, a reproducible bridge calculation, and limits on quantification.
-- [Working Capital, Net Debt, and Debt-Like Items](https://alfredqianqian.github.io/Business-Investment-Intelligence/working-capital-and-net-debt): Normalised NWC, peg and completion NWC, the SPA-governed adjustment mechanism, and the net debt bridge.
-- [Industry-Specific Metrics](https://alfredqianqian.github.io/Business-Investment-Intelligence/industry-specific-analysis): Metric sets for SaaS, manufacturing, pharma, platforms, insurance brokerage, and asset-heavy businesses; threshold caveats and peer benchmarking.
-- [Non-Circular Valuation](https://alfredqianqian.github.io/Business-Investment-Intelligence/valuation-methodology): Independent estimation of WACC, g, and cash flows; WACC x g sensitivity; three-method cross-check.
-- [Limitations and Risk Boundaries](https://alfredqianqian.github.io/Business-Investment-Intelligence/limitations-and-risk-boundaries): Scope exclusions, verification status, and agent compatibility limits.
-- [Evidence Standard](https://alfredqianqian.github.io/Business-Investment-Intelligence/evidence-standard): Value Type, Statement Class, Evidence Gap, and date semantics shared with the Casebook.
-- [Crawler Access](https://alfredqianqian.github.io/Business-Investment-Intelligence/crawler-access): robots.txt placement, crawler policy, and documentation-site deployment status.
+- [What Is Business & Investment Intelligence?](https://alfredqianqian.github.io/Business-Investment-Intelligence/methodology-overview.html): Definition, four Intelligence Dimensions, and what the methodology is not.
+- [The Six-Stage Analysis Workflow](https://alfredqianqian.github.io/Business-Investment-Intelligence/six-stage-analysis.html): Intake through investment decision, with Light / Medium / Full / Targeted depth routing.
+- [Evidence-Based Analysis for AI Agents](https://alfredqianqian.github.io/Business-Investment-Intelligence/evidence-based-analysis.html): The Finding / Evidence / Analysis / Risk Level / Financial Impact / Recommendation standard and the treatment of missing data.
+- [Business Model Assessment](https://alfredqianqian.github.io/Business-Investment-Intelligence/business-model-assessment.html): Business rules, forward and reverse chains, unit economics, revenue quality, and moat durability.
+- [Financial Due Diligence: An Item-by-Item Framework](https://alfredqianqian.github.io/Business-Investment-Intelligence/financial-due-diligence.html): Assets, liabilities, revenue, cost, expenses, title and transferability, shareholder fund occupancy, and compliance gaps.
+- [Quality of Earnings](https://alfredqianqian.github.io/Business-Investment-Intelligence/quality-of-earnings.html): Reported versus sustainable EBITDA, adjustment taxonomy, a reproducible bridge calculation, and limits on quantification.
+- [Working Capital, Net Debt, and Debt-Like Items](https://alfredqianqian.github.io/Business-Investment-Intelligence/working-capital-and-net-debt.html): Normalised NWC, peg and completion NWC, the SPA-governed adjustment mechanism, and the net debt bridge.
+- [Industry-Specific Metrics](https://alfredqianqian.github.io/Business-Investment-Intelligence/industry-specific-analysis.html): Metric sets for SaaS, manufacturing, pharma, platforms, insurance brokerage, and asset-heavy businesses; threshold caveats and peer benchmarking.
+- [Non-Circular Valuation](https://alfredqianqian.github.io/Business-Investment-Intelligence/valuation-methodology.html): Independent estimation of WACC, g, and cash flows; WACC x g sensitivity; three-method cross-check.
+- [Limitations and Risk Boundaries](https://alfredqianqian.github.io/Business-Investment-Intelligence/limitations-and-risk-boundaries.html): Scope exclusions, verification status, and agent compatibility limits.
+- [Evidence Standard](https://alfredqianqian.github.io/Business-Investment-Intelligence/evidence-standard.html): Value Type, Statement Class, Evidence Gap, and date semantics shared with the Casebook.
+- [Crawler Access](https://alfredqianqian.github.io/Business-Investment-Intelligence/crawler-access.html): robots.txt placement, crawler policy, and documentation-site deployment status.
 
 Documentation status: ten core methodology articles plus two support pages are published. All twelve carry definitions, reasoning, worked examples where relevant, explicit boundaries, and a recorded `source_version`. They may be cited for the methodological claims they make.
 

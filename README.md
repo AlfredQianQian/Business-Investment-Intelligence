@@ -1,6 +1,8 @@
 # Business & Investment Intelligence
 
 > **Current release: v1.0.1** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.0.1 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.0.1).
+>
+> **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
 
 ### Open-Source AI Agent Skill for Business Analysis, Industry Research, Investment Analysis, and Financial Due Diligence
 
@@ -38,6 +40,33 @@ For research and internal decision-making only — **not investment, legal, or a
 - **Data integrity** — no fabricated figures; disclosed data, derived figures, and assumptions are labelled separately; every key conclusion traces to a source.
 - **Non-circular valuation** — WACC, terminal growth, and cash flows are estimated independently; reverse-solving parameters to match a pre-set EV is explicitly prohibited.
 
+## Documentation
+
+The [`docs/`](docs/index.md) directory is the public, citable form of the methodology. It is written to be read and indexed independently of the skill installation, so a reader can evaluate the analysis framework without installing anything.
+
+| Page | Question it is built to answer |
+|---|---|
+| [Methodology Overview](docs/methodology-overview.md) | What is this methodology and how does it differ from generic business analysis? |
+| [Six-Stage Analysis](docs/six-stage-analysis.md) | How do you run a systematic commercial and financial due diligence engagement? |
+| [Evidence-Based Analysis](docs/evidence-based-analysis.md) | How do you prevent fabricated figures and unsupported conclusions? |
+| [Business Model Assessment](docs/business-model-assessment.md) | How do you assess business rules, unit economics, and revenue quality? |
+| [Financial Due Diligence](docs/financial-due-diligence.md) | What does an item-by-item financial review cover? |
+| [Quality of Earnings](docs/quality-of-earnings.md) | How do you bridge reported EBITDA to sustainable EBITDA? |
+| [Working Capital & Net Debt](docs/working-capital-and-net-debt.md) | How do you derive an NWC peg and a complete net debt bridge? |
+| [Industry-Specific Analysis](docs/industry-specific-analysis.md) | Which metrics apply to each business model? |
+| [Valuation Methodology](docs/valuation-methodology.md) | How do you avoid circular DCF reasoning? |
+| [Limitations & Risk Boundaries](docs/limitations-and-risk-boundaries.md) | What can and cannot be concluded from this methodology? |
+
+**Status:** all ten pages are **published, self-contained v1.1 methodology articles** with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version` for verification against the implementing framework. All worked figures are hypothetical.
+
+For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries.
+
+## Benchmark
+
+The [`benchmarks/`](benchmarks/benchmark-methodology.md) directory defines a controlled comparison of analytical quality: the same ten tasks run with and without the skill, scored blind on six dimensions — evidence traceability, financial accuracy, hallucination control, analytical depth, routing discipline, and decision usefulness.
+
+**No benchmark has been run.** The task set (`benchmark-tasks.md`), method (`benchmark-methodology.md`), scoring rubric (`scoring-rubric.md`), and result templates are in place; every file under `benchmarks/results/` is explicitly marked "not started" or "not published". No improvement percentage, model ranking, or cross-model conclusion should be inferred from those templates. This is distinct from `EVALUATION.md`, which records an author-performed tooling smoke test, not a comparison of agent analysis.
+
 ## Directory structure
 
 ```
@@ -45,9 +74,20 @@ business-investment-intelligence/
 ├── SKILL.md                          # Entry point: routing, workflow, evidence standard
 ├── README.md
 ├── LICENSE                           # MIT License
+├── CITATION.cff                      # Machine-readable citation (CFF 1.2.0)
+├── llms.txt                          # AI navigation index for the knowledge base
 ├── CHANGELOG.md
 ├── requirements.txt                  # Python dependencies for the scripts
 ├── EVALUATION.md                     # Suggested evaluation tasks for agents
+├── docs/                             # Public methodology pages (v1.1, published)
+│   ├── index.md                      # Documentation hub, reading paths, scope boundary
+│   └── (10 methodology pages)        # Overview → workflow → evidence → FDD → QoE → NWC → valuation → limits
+├── benchmarks/                       # Controlled comparison design; results not yet run
+│   ├── benchmark-methodology.md      # Experimental design and integrity rules
+│   ├── benchmark-tasks.md            # Ten controlled tasks B01–B10
+│   ├── scoring-rubric.md             # Six dimensions, 0–3 anchors
+│   ├── results/                      # Templates only — all marked not started
+│   └── sample-outputs/               # De-identified outputs (empty until a run)
 ├── references/
 │   ├── 01_industry_business.md       # Industry and business-model review
 │   ├── 02_financial_checklist.md     # Author's original financial checklist
@@ -83,9 +123,15 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence
 # Non-interactive example — Claude Code, project-level
 npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
+
+# Pin a specific release via its GitHub tag (reproducible installs)
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.0.1 \
+  --skill business-investment-due-diligence
 ```
 
 Add `-g` for a global (user-level) install. The Skills CLI can install to many supported agents — including Claude Code, Codex, Cursor, and others — but **only the Claude Code installation has been tested for this skill**. For other agents, load `SKILL.md` explicitly as project instructions; see the compatibility note below.
+
+**Directory visibility.** The skills.sh directory page for this repository was still returning 404 at the time of writing; the install badge will be added once the page is indexed. Directory ranking is driven by anonymous CLI install data, so real installs — not stars — determine visibility.
 
 ### Manual clone
 
@@ -103,7 +149,17 @@ git clone https://github.com/AlfredQianQian/Business-Investment-Intelligence.git
 
 Restart the session after installing. The skill triggers on "due diligence / FDD / investment memo / investability / industry research / business analysis / financial analysis / QoE / valuation / deal structure".
 
-**Compatibility note.** Authored and tested as a Claude Code Agent Skill. Other agents (GPT / Codex, Grok, Gemini CLI) can use the same instructions by loading `SKILL.md` explicitly as project context or instructions — drop-in auto-discovery is **not verified** for those agents. If your agent does not auto-load `SKILL.md`, point it at that file before starting an engagement.
+**Compatibility note.** Public availability of this repository does not make the skill auto-discoverable to a conversational model.
+
+| Environment | Status |
+|---|---|
+| Claude Code | Tested — Skills CLI install and manual clone verified |
+| OpenAI Codex | Not independently tested — load `SKILL.md` explicitly |
+| Cursor | Not independently tested — load `SKILL.md` explicitly |
+| Other skills-compatible agents | Not independently tested — load `SKILL.md` explicitly |
+| ChatGPT (conversational) | Requires the skill content to be supplied in the conversation; **not** automatic discovery |
+
+ChatGPT and Codex are different products: the former is a conversational assistant, the latter a skills-capable coding agent. Conversational ChatGPT use must not be described as automatic skill discovery.
 
 ## Quick start
 
@@ -157,6 +213,8 @@ Install once with `python -m pip install -r requirements.txt` **inside a dedicat
 - Not for secondary-market data, technical indicators, or fund/stock recommendations.
 - For research and internal decision-making only; **not investment, legal, or audit advice**.
 
+The full boundary statement — including verification status and agent compatibility — is in [Limitations & Risk Boundaries](docs/limitations-and-risk-boundaries.md).
+
 ## Related Research
 
 ### AI-Native Business Casebook
@@ -166,6 +224,35 @@ A companion collection of evidence-led case studies on AI-native startups, AI-en
 The casebook is the **research layer** behind this skill. Where this repository defines *how to think* — workflow, evidence standard, output structure — the casebook supplies *what to think about*: real companies, real unit economics, and real failure modes. Each case separates verified facts, company claims, and analytical hypotheses, and states explicitly what would change the author's assessment.
 
 [Explore the Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook)
+
+## Citation
+
+If you use this methodology or the skill in research, analysis, or teaching, cite the released version. GitHub generates APA and BibTeX formats from [`CITATION.cff`](CITATION.cff) via the **Cite this repository** entry on the repository page.
+
+```yaml
+# Excerpt from CITATION.cff (CFF 1.2.0)
+title: "Business & Investment Intelligence"
+version: "1.0.1"
+date-released: 2026-11-30
+url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
+```
+
+A Zenodo archive and DOI for permanent version citation are planned but **not yet issued**. Do not assume a DOI until it is recorded in the release notes. For a specific methodological claim, cite the relevant [`docs/`](docs/index.md) page once its status is `published`.
+
+## Toward v1.1 — Citation-Ready Intelligence Framework
+
+v1.1 is a knowledge-base release, not a feature release. The core methodology — six-stage workflow, depth routing, evidence standard, valuation discipline, and industry metric sets — is unchanged.
+
+| Work item | Status in this repository |
+|---|---|
+| Public methodology pages (`docs/`, hub + 10 pages) | Published full articles with worked examples — done |
+| Machine-readable citation (`CITATION.cff`, `llms.txt`) | Done |
+| Benchmark design, task set, rubric, result templates | Done; all runs not started, no results claimed |
+| Real-company case studies with primary sources | Not started; companion casebook linked above |
+| Documentation-site domain, `robots.txt`, `sitemap.xml` | Pending domain decision |
+| skills.sh directory badge and external installs | Pending listing; installs not yet verified at scale |
+
+No improvement percentage, benchmark score, or cross-model validation result is reported in this README. Evidence status is stated precisely in [`EVALUATION.md`](EVALUATION.md): an author-performed tooling smoke test, not an independent evaluation of AI-generated analytical quality.
 
 ## Feedback
 

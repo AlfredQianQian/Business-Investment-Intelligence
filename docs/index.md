@@ -1,0 +1,74 @@
+---
+title: "Documentation Home — Business & Investment Intelligence"
+description: "Methodology hub for an evidence-driven agent skill covering commercial due diligence, financial due diligence, quality of earnings, working capital, net debt, business-model assessment, and valuation."
+status: published
+published: "2026-11-30"
+version: "1.1"
+source_version: "1.0.1"
+---
+
+# Business & Investment Intelligence — Documentation
+
+> **Status: published methodology pages.** All ten pages below are complete, self-contained articles with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version`, so a claim can be checked against the framework release that implements it. All worked figures are hypothetical.
+
+## What this knowledge base is for
+
+Business & Investment Intelligence is a methodology for **business-entity-level analysis** using financial statements, company filings, management reports, and data-room material. It is designed for corporate strategy, finance, corporate development, investment, and consulting teams.
+
+It exists in two forms:
+
+- **As an Agent Skill** — `SKILL.md` plus `references/` instruct an AI agent how to reason, what evidence to require, and how to structure a decision-ready output. Installable via `npx skills add AlfredQianQian/Business-Investment-Intelligence`.
+- **As a public methodology** — these documentation pages explain the concepts, reasoning, and boundaries in a form intended to be read, indexed, and cited independently of the skill installation.
+
+The two forms share one source of truth: the `references/` files in the repository. Every page below maps to a specific reference file and version, so a citation can be checked against the code that implements it.
+
+## Methodology map
+
+| Layer | Core idea | Canonical source |
+|---|---|---|
+| Four Intelligence Dimensions | Industry, Business Model, Financial, and Investment Intelligence are analysed as one connected chain, not four standalone checklists | `SKILL.md` § Four Intelligence Dimensions |
+| Depth-based routing | Light (1→2→3), Medium (1→4→5), Full (1→2→3→4→5→6), Targeted (relevant module only) | `SKILL.md` § Depth-Based Routing |
+| Six-stage workflow | Intake → Industry → Business Model → Financial DD → Deep Dive & Valuation → Investment Decision | `SKILL.md` § The Six-Stage Workflow |
+| Evidence Output Standard | Finding → Evidence → Analysis → Risk Level → Financial Impact → Recommendation | `references/04_data_discipline.md` §4 |
+| Data integrity | Disclosed data / derived figures / assumptions labelled separately; no fabricated inputs | `references/04_data_discipline.md` §1–2 |
+| Valuation discipline | WACC, g, and cash flows estimated independently; no back-solving to a pre-set EV | `SKILL.md` § Valuation Logic |
+
+## Pages
+
+| Page | Question it is built to answer | Status |
+|---|---|---|
+| [Methodology Overview](methodology-overview.md) | What is Business & Investment Intelligence, and how does it differ from generic business analysis? | published |
+| [Six-Stage Analysis](six-stage-analysis.md) | How do you run a systematic commercial and financial due diligence engagement? | published |
+| [Evidence-Based Analysis](evidence-based-analysis.md) | How do you stop an AI agent from inventing financial facts and unsupported conclusions? | published |
+| [Business Model Assessment](business-model-assessment.md) | How do you assess business rules, unit economics, revenue quality, and moat durability? | published |
+| [Financial Due Diligence](financial-due-diligence.md) | What does an item-by-item review of assets, liabilities, revenue, cost, and expenses cover? | published |
+| [Quality of Earnings](quality-of-earnings.md) | How do you identify the gap between reported earnings and sustainable cash-generating earnings? | published |
+| [Working Capital & Net Debt](working-capital-and-net-debt.md) | How do you analyse NWC peg, net debt, shareholder loans, and debt-like items? | published |
+| [Industry-Specific Analysis](industry-specific-analysis.md) | Which metrics apply to SaaS, manufacturing, pharma, platforms, and insurance brokerage? | published |
+| [Valuation Methodology](valuation-methodology.md) | How do you build a non-circular DCF and cross-check it against other methods? | published |
+| [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md) | What can and cannot be concluded from this methodology, and what does it explicitly exclude? | published |
+
+## Suggested reading paths
+
+- **Investor / M&A team** — Methodology Overview → Six-Stage Analysis → Financial Due Diligence → Quality of Earnings → Working Capital & Net Debt → Valuation Methodology → Limitations.
+- **Corporate strategy team** — Methodology Overview → Six-Stage Analysis → Business Model Assessment → Industry-Specific Analysis → Limitations.
+- **AI agent developer** — Evidence-Based Analysis → Six-Stage Analysis → the `SKILL.md` entry point → `references/04_data_discipline.md` → Limitations.
+- **Reviewer / auditor of an AI-generated report** — Evidence-Based Analysis → Limitations & Risk Boundaries → Quality of Earnings.
+
+## Scope boundary
+
+This methodology operates at the **business-entity level**. It is not for secondary-market data, technical indicators, or fund/stock recommendations. It does not fetch filings, build financial models, or compute valuations autonomously: figures are supplied by the user or retrieved by the agent from permitted sources, and valuation frameworks are filled with independently estimated inputs.
+
+Risk thresholds in `references/03_financial_deep_dive.md` and `references/06_industry_playbook.md` are **screening indicators**, not universal accounting or investment standards. Outputs are for research and internal decision-making only — not investment, legal, or audit advice.
+
+## How to cite
+
+The repository provides a machine-readable [`CITATION.cff`](../CITATION.cff). Cite the software release for the analytical capability, and cite an individual documentation page for a specific methodological claim; every page in `docs/` currently carries `status: published`. A Zenodo DOI for permanent archival is planned but has not yet been issued; no DOI should be assumed until it appears in the release notes.
+
+## Related assets
+
+- [Skill entry point](../SKILL.md) — routing, workflow, and evidence standard
+- [Reference frameworks](../references/) — the seven source documents
+- [Evaluation tasks](../EVALUATION.md) — ten reproducible prompts and a recorded tooling run
+- [Reproducible examples](../examples/) — illustrative inputs and verified generated outputs
+- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — companion evidence-led case collection

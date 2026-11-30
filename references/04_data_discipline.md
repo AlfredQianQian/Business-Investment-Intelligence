@@ -52,7 +52,7 @@ Worked example — weak versus compliant (*figures are illustrative only*):
 > *Illustrative example — all figures are hypothetical and do not represent an actual company.*
 
 - *Incomplete*: "Receivables grew faster than revenue, which is a risk."
-- *Compliant*: "Receivables grew 34.2% in FY2024 while revenue grew 12.8%, a gap of 21.4pp (source: FY2024 statements, note 12, RMB, consolidated). Post-period collections through 2025Q1 recovered only 61% of the year-end balance (bank records, 2025-03-31). This divergence suggests either aggressive recognition or collection deterioration (**Risk Level: High**). If 15% of the excess is uncollectible, EBITDA would be overstated by approximately RMB 18m and sustainable EBITDA should be adjusted downward (**Financial Impact**). Require a specific post-period collection test as a completion condition, and price with a holdback or indemnity (**Recommendation**)."
+- *Compliant*: "Receivables grew 27.6% in FY2024 against revenue growth of 12.7%, a gap of 14.9pp, while operating cash flow fell to RMB 16.1m (source: FY2024 statements, RMB, consolidated). Excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m; at 15% uncollectible, EBITDA is overstated by approximately RMB 1.7m (**Risk Level: High; Financial Impact**). Require a post-period collection test as a completion condition, with a holdback or indemnity (**Recommendation**). The 15% uncollectible rate is an assumption, not disclosed data; the collection result must be verified before the adjustment is final."
 
 Apply this structure to risk-register entries, red-flag findings, and each major section conclusion. Tables may compress the fields into columns, but no field may be omitted.
 

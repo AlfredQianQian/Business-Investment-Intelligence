@@ -4,6 +4,18 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `docs/` — documentation hub plus ten published v1.1 methodology articles. Each page contains definitions, reasoning, worked examples with hypothetical figures, explicit boundaries, and a `source_version` field for verification against `references/`.
+- `benchmarks/` — controlled comparison design: methodology and integrity rules, ten fixed tasks (B01–B10), a six-dimension scoring rubric with fixed 0–3 anchors, result templates, and a de-identified sample-output store. Every result file is marked not started / not published; no scores or improvement percentages are pre-filled.
+- `CITATION.cff` — CFF 1.2.0 machine-readable citation metadata, enabling GitHub's "Cite this repository" entry. No DOI is declared because none has been issued.
+- `llms.txt` — navigation index for AI systems and documentation tools, linking to the methodology pages, skill entry point, reference frameworks, evaluation material, benchmark design, and scope boundaries.
+- `README.md` — Documentation, Benchmark, Citation, and "Toward v1.1" sections; version-pinned Skills CLI install command; environment compatibility matrix; precise directory-visibility note (skills.sh listing still 404).
+
+### Fixed
+
+- `references/04_data_discipline.md` §4 worked example still used the superseded 34.2% / 12.8% / RMB 18m figures. Unified with the illustrative case in `examples/` and the README demo extract: 27.6% receivables versus 12.7% revenue growth (14.9pp gap), excess receivables RMB 11.4m, approximately RMB 1.7m EBITDA overstatement at an assumed 15% uncollectible rate, with the rate explicitly labelled as an assumption.
+
 ## [1.0.1] - 2026-11-30
 
 Patch release from field testing. No methodology changes; all fixes are in tooling, documentation, and usability.

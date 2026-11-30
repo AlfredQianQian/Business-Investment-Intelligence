@@ -21,6 +21,10 @@ venv/
 
 # Case-study charts built from public filings may be committed under case-studies/
 
+# Local Skills CLI install artifacts. The repository root is the source of truth.
+.agents/skills/
+skills-lock.json
+
 # Sensitive data and local configuration
 .env
 *.env

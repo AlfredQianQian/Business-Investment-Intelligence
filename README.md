@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.5** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.5 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.5). This patch prepares external case review and the B05/B06 pilot. No benchmark result is claimed.
+> **Current release: v1.1.6** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.6 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.6). This patch removes local Skills CLI install artifacts from version control. Validation protocols from v1.1.5 are unchanged.
 >
 > **Published knowledge base:** the public documentation site is live at <https://alfredqianqian.github.io/Business-Investment-Intelligence/>, with twelve methodology and supporting pages, a generated sitemap, machine-readable citation metadata, and an AI navigation index. Domain-root crawler rules are deployed at <https://alfredqianqian.github.io/robots.txt>. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -164,7 +164,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.5 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.6 \
   --skill business-investment-due-diligence
 ```
 
@@ -273,7 +273,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.5"
+version: "1.1.6"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```

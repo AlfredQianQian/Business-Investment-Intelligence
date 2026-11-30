@@ -4,7 +4,7 @@ description: "What this methodology and skill do not do: scope exclusions, scree
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.5"
+source_version: "1.1.6"
 ---
 
 # Limitations and Risk Boundaries
@@ -66,6 +66,6 @@ Treat an output as a structured argument with visible evidence, not as a conclus
 
 ## Sources and version
 
-Canonical implementation: `README.md` § What this skill is — and is not, § Boundaries, § Compatibility; `EVALUATION.md` scoring notes and recorded runs; `references/06_industry_playbook.md` §3; `references/04_data_discipline.md` §1–3. Methodology source version: v1.1.5.
+Canonical implementation: `README.md` § What this skill is — and is not, § Boundaries, § Compatibility; `EVALUATION.md` scoring notes and recorded runs; `references/06_industry_playbook.md` §3; `references/04_data_discipline.md` §1–3. Methodology source version: v1.1.6.
 
 Companion pages: [Documentation home](index.md) · [Evidence-Based Analysis](evidence-based-analysis.md) · [Quality of Earnings](quality-of-earnings.md)

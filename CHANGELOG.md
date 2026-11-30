@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-11-30
+
+### Fixed
+
+- Removed locally generated Skills CLI install artifacts from version control: `.agents/skills/business-investment-due-diligence/` and `skills-lock.json`. The repository root remains the single source of truth for the skill.
+- Added both artifact paths to `.gitignore` so future `git add -A` operations cannot reintroduce them. Local files remain untouched.
+
+### Changed
+
+- Version metadata aligned to v1.1.6 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, and benchmark source notes. The v1.1.6 tag and GitHub Release are created from this commit.
+
 ## [1.1.5] - 2026-11-30
 
 ### Added

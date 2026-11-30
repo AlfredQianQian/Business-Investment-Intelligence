@@ -4,7 +4,7 @@ description: "A practitioner-level checklist covering assets, liabilities, reven
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.5"
+source_version: "1.1.6"
 ---
 
 # Financial Due Diligence: An Item-by-Item Framework
@@ -75,6 +75,6 @@ Every material ratio needs at least two anchors: vertical history of 3–5 years
 
 ## Sources and version
 
-Canonical implementation: `references/02_financial_checklist.md` §0–5; practitioner-level items in `SKILL.md` § The Six-Stage Workflow stage 4; deeper modules in `references/03_financial_deep_dive.md` §1–9; evidence format in `references/04_data_discipline.md` §4. Methodology source version: v1.1.5.
+Canonical implementation: `references/02_financial_checklist.md` §0–5; practitioner-level items in `SKILL.md` § The Six-Stage Workflow stage 4; deeper modules in `references/03_financial_deep_dive.md` §1–9; evidence format in `references/04_data_discipline.md` §4. Methodology source version: v1.1.6.
 
 Companion pages: [Six-Stage Analysis](six-stage-analysis.md) · [Quality of Earnings](quality-of-earnings.md) · [Working Capital & Net Debt](working-capital-and-net-debt.md)

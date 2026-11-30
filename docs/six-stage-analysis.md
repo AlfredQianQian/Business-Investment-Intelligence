@@ -4,7 +4,7 @@ description: "A stage-by-stage guide to commercial and financial due diligence, 
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.5"
+source_version: "1.1.6"
 ---
 
 # The Six-Stage Analysis Workflow
@@ -72,6 +72,6 @@ When data is insufficient: name the missing item, state the conclusion it blocks
 
 ## Sources and version
 
-Canonical implementation: `SKILL.md` § Depth-Based Routing and § The Six-Stage Workflow; `references/01_industry_business.md`; `references/02_financial_checklist.md`; `references/03_financial_deep_dive.md`; `references/04_data_discipline.md`; `references/06_industry_playbook.md`; `references/07_investment_memo_template.md`. Ten reproducible test prompts are in `EVALUATION.md`. Methodology source version: v1.1.5.
+Canonical implementation: `SKILL.md` § Depth-Based Routing and § The Six-Stage Workflow; `references/01_industry_business.md`; `references/02_financial_checklist.md`; `references/03_financial_deep_dive.md`; `references/04_data_discipline.md`; `references/06_industry_playbook.md`; `references/07_investment_memo_template.md`. Ten reproducible test prompts are in `EVALUATION.md`. Methodology source version: v1.1.6.
 
 Companion pages: [Methodology Overview](methodology-overview.md) · [Evidence-Based Analysis](evidence-based-analysis.md) · [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md)

@@ -168,7 +168,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.6 \
   --skill business-investment-due-diligence
 ```
 
-Add `-g` for a global (user-level) install. The Skills CLI can install to many supported agents — including Claude Code, Codex, Cursor, and others — but **only the Claude Code installation has been tested for this skill**. For other agents, load `SKILL.md` explicitly as project instructions; see the compatibility note below.
+Add `-g` for a global (user-level) install. The Skills CLI can install to many supported agents. For this skill, `claude-code`, `codex`, and `cursor` installs have been verified to place the complete package in `.agents/skills/`; only Claude Code has been tested end to end. For other agents, or if automatic discovery does not work, load `SKILL.md` explicitly as project instructions; see the compatibility note below.
 
 **Directory visibility.** This skill is now listed on [skills.sh](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence) (badge above). Directory ranking is driven by anonymous CLI install data, so real installs — not stars — determine visibility. The badge indicates listing only; it is not an install-count or quality endorsement.
 
@@ -192,11 +192,15 @@ Restart the session after installing. The skill triggers on "due diligence / FDD
 
 | Environment | Status |
 |---|---|
-| Claude Code | Tested — Skills CLI install and manual clone verified |
-| OpenAI Codex | Not independently tested — load `SKILL.md` explicitly |
-| Cursor | Not independently tested — load `SKILL.md` explicitly |
-| Other skills-compatible agents | Not independently tested — load `SKILL.md` explicitly |
+| Claude Code | Tested end to end — Skills CLI install, manual clone, and skill execution verified |
+| OpenAI Codex | Install path verified — Skills CLI accepts `--agent codex`, resolves the skill to `.agents/skills/`, and copies the complete 74-file package. In-agent execution not independently tested |
+| Cursor | Install path verified — Skills CLI accepts `--agent cursor`, resolves the skill to `.agents/skills/`, and copies the complete 74-file package. In-agent execution not independently tested |
+| Other skills-compatible agents | CLI-supported but not tested for this skill — the CLI exposes a wider agent list; load `SKILL.md` explicitly if the agent does not read `.agents/skills/` |
 | ChatGPT (conversational) | Requires the skill content to be supplied in the conversation; **not** automatic discovery |
+
+Install-path verification confirms the CLI can place the complete skill package in the agent's skills directory. It does not confirm that the agent loads the skill at the right moment or that generated output meets the evidence standard. Those require a task-level test in the target agent.
+
+The Skills CLI resolves both Codex and Cursor to `.agents/skills/` (the cross-agent convention), not to agent-specific directories such as `~/.codex/` or `~/.cursor/`. Verify that your agent reads `.agents/skills/` before relying on automatic discovery.
 
 ChatGPT and Codex are different products: the former is a conversational assistant, the latter a skills-capable coding agent. Conversational ChatGPT use must not be described as automatic skill discovery.
 

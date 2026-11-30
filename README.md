@@ -229,9 +229,11 @@ The full boundary statement — including verification status and agent compatib
 
 ### AI-Native Business Casebook
 
-A companion collection of evidence-led case studies on AI-native startups, AI-enabled professional services, and small-team business models.
+A parallel research project on AI-native startups, AI-enabled professional services, and small-team business models — **complementary to this skill, not a database beneath it**.
 
-The casebook is the **research layer** behind this skill. Where this repository defines *how to think* — workflow, evidence standard, output structure — the casebook supplies *what to think about*: real companies, real unit economics, and real failure modes. Each case separates verified facts, company claims, and analytical hypotheses, and states explicitly what would change the author's assessment.
+This repository focuses on established businesses, listed companies, and investment or M&A targets where sufficient financial and operating evidence exists. Its central question is *how an established business performs and creates financial value*. The Casebook focuses on emerging AI-native ventures, one-person companies and small-team experiments; its central question is *how a new business model works and whether it can scale*. Both follow the same [Evidence Standard](docs/evidence-standard.md) — verified facts, company claims, analytical hypotheses and evidence gaps are separated — with evidence requirements adapted to each information environment.
+
+Each Casebook case states explicitly what would change the author's assessment. Findings in either project may inform the other, but neither is subordinate to the other.
 
 [Explore the Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook)
 

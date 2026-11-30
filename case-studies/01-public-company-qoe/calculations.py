@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Recompute every derived figure for the Public-Information QoE Screening case.
+"""Recompute every derived figure for a public-information QoE screening case.
 
 Design rules:
-- All input figures are read from financial-data.csv. No result is hard-coded.
+- All input figures are read from a company financial-data.csv. No result is hard-coded.
 - Missing values are reported as evidence gaps, never filled with estimates.
 - The uncollectible rate is an explicit ASSUMPTION supplied at runtime, not data.
-- Every derived figure prints the formula and the source IDs used.
+- Every derived figure prints the formula, source IDs and statement classes used.
+- This is a screening device. It is not an audit, valuation or full QoE diligence.
 
 Usage:
-    python calculations.py --data financial-data.csv --uncollectible-rate 0.15
+    python calculations.py --company SAP --data sap/financial-data.csv \
+        --period FY2025 --receivables-metric trade_receivables --uncollectible-rate 0.15
 
-This script is a reproducibility device. It does not assess any real company.
+    python calculations.py --company Lemonade --data lemonade/financial-data.csv \
+        --period FY2025 --receivables-metric premiums_receivable --uncollectible-rate 0.15
 """
 
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -31,10 +35,19 @@ def load_spec(path):
                 "value": float(raw) if raw else None,
                 "currency": row["currency"].strip(),
                 "unit": row["unit"].strip(),
+                "scope": row["consolidation_scope"].strip(),
                 "source": row["source_id"].strip(),
                 "statement_class": row["statement_class"].strip(),
+                "notes": row.get("notes", "").strip(),
             }
     return rows
+
+
+def prior_period(period):
+    match = re.fullmatch(r"FY(\d{4})", period)
+    if not match:
+        raise ValueError(f"Unsupported period label: {period}")
+    return f"FY{int(match.group(1)) - 1}"
 
 
 def get(rows, metric, period):
@@ -43,17 +56,29 @@ def get(rows, metric, period):
 
 def value_of(rows, metric, period):
     rec = get(rows, metric, period)
-    if rec is None or rec["value"] is None:
-        return None
-    return rec["value"]
+    return None if rec is None else rec["value"]
 
 
-def check_pair(rows, metric, period, gaps):
-    rec = get(rows, metric, period)
-    if rec is None or rec["value"] is None:
-        gaps.append(f"{metric} {period}: no value entered (source {rec['source'] if rec else 'n/a'})")
+def check_pair(rows, metrics, periods, gaps, label):
+    missing = []
+    for metric in metrics:
+        for period in periods:
+            rec = get(rows, metric, period)
+            if rec is None or rec["value"] is None:
+                missing.append(f"{metric} {period} (source {rec['source'] if rec else 'n/a'})")
+    if missing:
+        gaps.append(f"{label}: " + "; ".join(missing))
         return False
     return True
+
+
+def provenance(rows, metrics, period):
+    parts = []
+    for metric in metrics:
+        rec = get(rows, metric, period)
+        if rec:
+            parts.append(f"{metric}={rec['source']} [{rec['statement_class']}]")
+    return ", ".join(dict.fromkeys(parts)) if parts else "n/a"
 
 
 def pct(x):
@@ -62,7 +87,11 @@ def pct(x):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--data", default="financial-data.csv", help="Path to financial-data.csv")
+    ap.add_argument("--company", required=True, help="Company label for the report header")
+    ap.add_argument("--data", required=True, help="Path to the company financial-data.csv")
+    ap.add_argument("--period", default="FY2025", help="Current fiscal period (default FY2025)")
+    ap.add_argument("--receivables-metric", default="trade_receivables",
+                    help="Receivables metric to screen (e.g. premiums_receivable)")
     ap.add_argument("--uncollectible-rate", type=float, default=0.15,
                     help="ASSUMED uncollectible proportion (default 0.15). Not disclosed data.")
     args = ap.parse_args()
@@ -75,100 +104,168 @@ def main():
         sys.exit(f"ERROR: data file not found: {data_path}")
 
     rows = load_spec(data_path)
+    cur, prev = args.period, prior_period(args.period)
     gaps = []
 
-    print("=" * 72)
+    ref = get(rows, "revenue", cur)
+    if ref is None:
+        sys.exit(f"ERROR: revenue {cur} not present in {data_path}")
+    currency, unit = ref["currency"], ref["unit"]
+
+    print("=" * 78)
     print("PUBLIC-INFORMATION QOE SCREENING — REPRODUCIBLE CALCULATIONS")
-    print("=" * 72)
+    print("=" * 78)
+    print(f"Company: {args.company}")
     print(f"Data file: {data_path}")
+    print(f"Periods: {prev} -> {cur}; reporting basis {currency} {unit}")
     print(f"ASSUMPTION: uncollectible rate = {pct(args.uncollectible_rate)} "
           "(supplied at runtime; NOT disclosed data)")
     print()
 
-    # ---- 1. Revenue quality -------------------------------------------------
-    print("[1] REVENUE QUALITY")
-    need = [
-        ("revenue", "FY2023"), ("revenue", "FY2024"),
-        ("trade_receivables", "FY2023"), ("trade_receivables", "FY2024"),
-    ]
-    if all(check_pair(rows, m, p, gaps) for m, p in need):
-        rev23, rev24 = value_of(rows, "revenue", "FY2023"), value_of(rows, "revenue", "FY2024")
-        ar23, ar24 = value_of(rows, "trade_receivables", "FY2023"), value_of(rows, "trade_receivables", "FY2024")
-        rev_growth = rev24 / rev23 - 1
-        ar_growth = ar24 / ar23 - 1
+    # ---- 1. Receivables / revenue screen -----------------------------------
+    print("[1] RECEIVABLES / REVENUE SCREEN")
+    rec_metric = args.receivables_metric
+    need = [("revenue", cur), ("revenue", prev), (rec_metric, cur), (rec_metric, prev)]
+    if check_pair(rows, [x[0] for x in need], [x[1] for x in need], gaps, "Receivables screen"):
+        rev_prev, rev_cur = value_of(rows, "revenue", prev), value_of(rows, "revenue", cur)
+        ar_prev, ar_cur = value_of(rows, rec_metric, prev), value_of(rows, rec_metric, cur)
+        rev_growth = rev_cur / rev_prev - 1
+        ar_growth = ar_cur / ar_prev - 1
         gap_pp = (ar_growth - rev_growth) * 100
-        implied_ar = ar23 * (1 + rev_growth)
-        excess_ar = ar24 - implied_ar
-        overstatement = excess_ar * args.uncollectible_rate
-        src = f"{get(rows, 'revenue', 'FY2024')['source']}, {get(rows, 'trade_receivables', 'FY2024')['source']}"
-        unit = get(rows, "revenue", "FY2024")["unit"]
-        cur = get(rows, "revenue", "FY2024")["currency"]
-        print(f"  Revenue growth        = ({rev24}/{rev23}) - 1 = {pct(rev_growth)}")
-        print(f"  Receivables growth    = ({ar24}/{ar23}) - 1 = {pct(ar_growth)}")
-        print(f"  Gap                   = {gap_pp:.1f} pp")
-        print(f"  Implied AR at revenue growth = {ar23} x (1 + {rev_growth:.3f}) = {implied_ar:.2f}")
-        print(f"  Excess AR             = {ar24} - {implied_ar:.2f} = {excess_ar:.2f} {cur} {unit}")
-        print(f"  Conditional EBITDA overstatement = {excess_ar:.2f} x {pct(args.uncollectible_rate)} "
-              f"= {overstatement:.2f} {cur} {unit}  [ASSUMPTION-BASED]")
-        print(f"  Sources: {src}")
-        print("  Boundary: gap is a risk signal; it does not by itself prove a revenue-quality problem.")
+        implied_ar = ar_prev * (1 + rev_growth)
+        excess_ar = ar_cur - implied_ar
+        effect = excess_ar * args.uncollectible_rate
+        print(f"  Revenue growth       = ({rev_cur}/{rev_prev}) - 1 = {pct(rev_growth)}")
+        print(f"  Receivables growth   = ({ar_cur}/{ar_prev}) - 1 = {pct(ar_growth)}")
+        print(f"  Gap                  = {gap_pp:.1f} pp")
+        print(f"  Implied receivables  = {ar_prev} x (1 + {rev_growth:.4f}) = {implied_ar:.2f}")
+        print(f"  Deviation            = {ar_cur} - {implied_ar:.2f} = {excess_ar:.2f} {currency} {unit}")
+        if excess_ar > 0:
+            print(f"  Conditional EBITDA effect = {excess_ar:.2f} x {pct(args.uncollectible_rate)} "
+                  f"= -{effect:.2f} {currency} {unit}  [ASSUMPTION-BASED SENSITIVITY ONLY]")
+        else:
+            print(f"  Conditional effect at assumed rate = {effect:.2f} {currency} {unit}; "
+                  "negative deviation does not imply an understatement finding")
+        print(f"  Provenance: {provenance(rows, ['revenue', rec_metric], cur)}; "
+              f"prior period {provenance(rows, ['revenue', rec_metric], prev)}")
+        print("  Boundary: a deviation is a risk signal, not proof of a revenue-quality problem.")
     else:
-        print(f"  {GAP_TEXT}. Missing: " + "; ".join(gaps[:4]))
+        print(f"  {GAP_TEXT}. Missing: " + "; ".join(gaps[-1].split("; ")[:4]))
 
-    # ---- 2. Cash conversion -------------------------------------------------
+    # ---- 2. Cash conversion ------------------------------------------------
     print()
     print("[2] CASH CONVERSION")
-    ocf24 = value_of(rows, "operating_cash_flow", "FY2024")
-    np24 = value_of(rows, "net_profit", "FY2024")
-    if ocf24 is not None and np24 not in (None, 0):
-        print(f"  OCF / net profit = {ocf24}/{np24} = {ocf24 / np24:.2f}")
-        print("  A ratio persistently below 1 requires decomposition; public filings may be insufficient.")
-    else:
+    ocf = value_of(rows, "operating_cash_flow", cur)
+    profit = value_of(rows, "net_profit", cur)
+    if ocf is None or profit is None or profit == 0:
+        gaps.append(f"Cash conversion {cur}: OCF or net profit not entered")
         print(f"  {GAP_TEXT}. OCF or net profit not entered.")
+    else:
+        ratio = ocf / profit
+        print(f"  OCF / net profit = {ocf}/{profit} = {ratio:.2f}")
+        if profit < 0 and ocf < 0:
+            print(f"  Both figures are negative; {ratio:.2f} is the OCF/net-loss magnitude ratio, "
+                  "not a conventional cash-conversion ratio.")
+        elif profit < 0:
+            print("  Net loss with positive OCF; ratio is not a conventional cash-conversion measure.")
+        else:
+            print("  A ratio persistently below 1 requires decomposition; public filings may be insufficient.")
+        print(f"  Provenance: {provenance(rows, ['operating_cash_flow', 'net_profit'], cur)}")
 
-    # ---- 3. Historical net debt bridge -------------------------------------
+    # ---- 3. Indicative working-capital days --------------------------------
     print()
-    print("[3] HISTORICAL NET DEBT BRIDGE")
-    comps = [
-        ("cash_and_equivalents", +1),
-        ("interest_bearing_debt_short", -1),
-        ("interest_bearing_debt_long", -1),
-        ("finance_leases", -1),
-        ("shareholder_loans", -1),
-        ("accrued_interest", -1),
+    print("[3] INDICATIVE WORKING-CAPITAL DAYS")
+    wc_years = [prev, cur]
+    wc_needed = [
+        ("revenue", wc_years), ("cost_of_sales", wc_years),
+        (rec_metric, wc_years + [prior_period(prev)]),
+    ]
+    if all(get(rows, m, p) and get(rows, m, p)["value"] is not None
+           for m, ps in wc_needed for p in ps):
+        observations = []
+        for year in wc_years:
+            base = prior_period(year)
+            avg_ar = (value_of(rows, rec_metric, base) + value_of(rows, rec_metric, year)) / 2
+            dso = avg_ar / value_of(rows, "revenue", year) * 365
+            parts = [f"DSO={dso:.1f}d"]
+            nwc_days = dso
+            inv_prev, inv_cur = value_of(rows, "inventory", base), value_of(rows, "inventory", year)
+            ap_prev, ap_cur = value_of(rows, "accounts_payable", base), value_of(rows, "accounts_payable", year)
+            cogs = value_of(rows, "cost_of_sales", year)
+            if inv_prev is not None and inv_cur is not None and cogs:
+                dio = ((inv_prev + inv_cur) / 2) / cogs * 365
+                parts.append(f"DIO={dio:.1f}d")
+                nwc_days += dio
+            else:
+                parts.append("DIO=n/a (inventory not disclosed/applicable)")
+            if ap_prev is not None and ap_cur is not None and cogs:
+                dpo = ((ap_prev + ap_cur) / 2) / cogs * 365
+                parts.append(f"DPO={dpo:.1f}d")
+                nwc_days -= dpo
+            else:
+                parts.append("DPO=n/a (comparable trade payables not disclosed/applicable)")
+            observations.append((year, nwc_days, parts))
+            print(f"  {year}: " + "; ".join(parts) + f"; indicative net days={nwc_days:.1f}d")
+        vals = [x[1] for x in observations]
+        print(f"  Indicative NWC Reference Range = {min(vals):.1f}d to {max(vals):.1f}d "
+              "(two annual observations, average-balance proxy)")
+        print("  Boundary: NOT a transaction peg; no SPA mechanism or closing settlement is available.")
+        print(f"  Provenance: {provenance(rows, ['revenue', 'cost_of_sales', rec_metric], cur)}")
+    else:
+        gaps.append(f"Indicative working-capital days {cur}: required annual inputs incomplete")
+        print(f"  {GAP_TEXT}. Required revenue/COGS/receivable balances are incomplete.")
+
+    # ---- 4. Historical net-debt / net-liquidity bridge ---------------------
+    print()
+    print("[4] HISTORICAL NET-DEBT / NET-LIQUIDITY BRIDGE")
+    components = [
+        ("cash_and_equivalents", +1, "cash and equivalents"),
+        ("current_investments", +1, "current investments"),
+        ("interest_bearing_debt_short", -1, "short-term interest-bearing debt"),
+        ("interest_bearing_debt_long", -1, "long-term interest-bearing debt"),
+        ("lease_liabilities", -1, "lease liabilities"),
+        ("shareholder_loans", -1, "shareholder loans"),
+        ("accrued_interest", -1, "accrued interest"),
     ]
     total = 0.0
-    complete = True
-    for metric, sign in comps:
-        v = value_of(rows, metric, "FY2024")
-        if v is None:
-            gaps.append(f"{metric} FY2024: no value entered")
-            complete = False
-            print(f"  {metric:32s} GAP")
+    incomplete = []
+    for metric, sign, label in components:
+        rec = get(rows, metric, cur)
+        if rec is None or rec["value"] is None:
+            incomplete.append(metric)
+            print(f"  {label:42s} NOT CONFIRMED — {GAP_TEXT}")
         else:
-            total += sign * v
-            print(f"  {metric:32s} {sign:+d} {v:10.2f}")
-    if complete:
-        print(f"  {'Historical net debt':32s}   {total:10.2f}  [derived from disclosed balances]")
-        print("  Boundary: NOT a closing net-debt adjustment; no SPA mechanism is available.")
+            total += sign * rec["value"]
+            print(f"  {label:42s} {sign:+d} {rec['value']:12.2f}  [{rec['source']}]")
+    sign_word = "net liquidity" if total >= 0 else "net debt"
+    print(f"  Partial historical {sign_word} = {total:.2f} {currency} {unit}")
+    if incomplete:
+        print("  Unconfirmed items excluded: " + ", ".join(incomplete))
+        print("  This is a partial bridge built only from confirmed public balances; "
+              "it is NOT a closing net-debt adjustment.")
     else:
-        print(f"  {GAP_TEXT}. Bridge incomplete.")
+        print("  Boundary: historical bridge from disclosed balances; "
+              "NOT a closing net-debt adjustment.")
 
-    # ---- 4. Gap register ----------------------------------------------------
+    # ---- 5. Evidence gaps --------------------------------------------------
     print()
-    print("[4] EVIDENCE GAPS (Unknowns)")
-    known_gaps = ["Post-period collections: GAP-01 in case.md",
-                  "Customer-level AR ageing: GAP-02 in case.md"]
-    for g in known_gaps:
+    print("[5] EVIDENCE GAPS (UNKNOWNS)")
+    standard_gaps = [
+        "Post-period collections / cash receipts",
+        "Customer- or policyholder-level receivable ageing",
+        "Transaction NWC peg, excluded items and seasonality agreement",
+        "Closing net-debt mechanism and debt-like items",
+    ]
+    for g in standard_gaps:
         print(f"  - {g}")
     for g in dict.fromkeys(gaps):
         print(f"  - CSV gap: {g}")
 
     print()
-    print("=" * 72)
+    print("=" * 78)
     print("End of calculations. All figures above are recomputed from input data;")
     print("no result is hard-coded. This is a screening, not an audit or valuation.")
-    print("=" * 72)
+    print("=" * 78)
 
 
 if __name__ == "__main__":

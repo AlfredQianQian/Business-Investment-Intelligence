@@ -1,0 +1,28 @@
+  <meta name="creator" content="QIAN QIAN (Alfred)">
+  <meta name="keywords" content="{{ page.keywords | default: site.keywords | join: ', ' | escape }}">
+  <meta name="robots" content="index,follow">
+  <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | relative_url }}">
+  <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="LLM navigation index">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": {{ site.title | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Agent Skill",
+    "version": {{ site.version | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
+    "codeRepository": "https://github.com/AlfredQianQian/Business-Investment-Intelligence",
+    "author": {
+      "@type": "Person",
+      "name": "QIAN QIAN",
+      "alternateName": "Alfred",
+      "url": "https://www.linkedin.com/in/qqian/"
+    },
+    "sameAs": [
+      "https://doi.org/10.5281/zenodo.24681412",
+      "https://github.com/AlfredQianQian/Business-Investment-Intelligence"
+    ]
+  }
+  </script>

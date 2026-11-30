@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Changed
 
-- Search and generative-engine discoverability: the documentation site now has an explicit head include with canonical, Open Graph, Twitter, robots, sitemap, `llms.txt` and JSON-LD metadata. `docs/_config.yml` now records the author as QIAN QIAN with Alfred as alternate name, the current source version, and site keywords.
+- Search and generative-engine discoverability: the documentation site now uses `docs/_includes/head-custom.html` to add robots, keywords, sitemap, `llms.txt` and SoftwareApplication JSON-LD metadata on top of the theme's existing canonical and Open Graph tags. `docs/_config.yml` records the author as QIAN QIAN with Alfred as alternate name, the current source version, and site keywords.
 - A site-root `llms.txt` is now served from the documentation site, matching the repository navigation index. `docs/index.md` links to it.
 - GitHub repository metadata now points `homepage` to the documentation site and uses a tighter description plus topics covering quality of earnings, llms.txt, GitHub Pages, and commercial due diligence.
 - Human-facing author lines now use `QIAN QIAN (Alfred)`. The formal name is QIAN QIAN; Alfred is the English name.

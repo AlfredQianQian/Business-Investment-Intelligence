@@ -58,8 +58,16 @@ The [`docs/`](docs/index.md) directory is the public, citable form of the method
 | [Industry-Specific Analysis](docs/industry-specific-analysis.md) | Which metrics apply to each business model? |
 | [Valuation Methodology](docs/valuation-methodology.md) | How do you avoid circular DCF reasoning? |
 | [Limitations & Risk Boundaries](docs/limitations-and-risk-boundaries.md) | What can and cannot be concluded from this methodology? |
+| [Evidence Standard](docs/evidence-standard.md) | How are facts, claims, inferences, and unknowns labelled across both repositories? |
+| [Crawler Access](docs/crawler-access.md) | Where must robots.txt live, and which crawlers should be allowed? |
 
-**Status:** all ten pages are **published, self-contained v1.1 methodology articles** with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version` for verification against the implementing framework. All worked figures are hypothetical.
+**Status:** all twelve pages are **published, self-contained v1.1 methodology articles** with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version` for verification against the implementing framework. All worked figures are hypothetical.
+
+## Case studies
+
+The [`case-studies/`](case-studies/README.md) directory applies the methodology to real, publicly documented situations and is distinct from the [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): this directory shows *how the analysis runs*, the Casebook describes *what to analyse*.
+
+Target selection is governed by [`case-studies/selection-criteria.md`](case-studies/selection-criteria.md). The first case is a **Public-Information-Based QoE Screening** (template ready, target not selected) — deliberately not labelled full QoE due diligence, because public filings cannot supply general-ledger, customer-level ageing, post-period collection, or SPA evidence. It ships a source register, a `financial-data.csv`, and a `calculations.py` that recomputes every derived figure from the CSV and reports gaps instead of estimating them.
 
 For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries.
 
@@ -250,8 +258,8 @@ v1.1 is a knowledge-base release, not a feature release. The core methodology �
 | Public methodology pages (`docs/`, hub + 10 pages) | Published full articles with worked examples — done |
 | Machine-readable citation (`CITATION.cff`, `llms.txt`) | Done |
 | Benchmark design, task set, rubric, result templates | Done; all runs not started, no results claimed |
-| Real-company case studies with primary sources | Not started; companion casebook linked above |
-| Documentation-site domain, `robots.txt`, `sitemap.xml` | Pending domain decision |
+| Applied case-study framework (selection criteria + QoE screening template) | Done; target not selected, no finding asserted about a real company |
+| GitHub Pages config + crawler-placement guidance | Config and guidance done; Pages not enabled, domain-root robots.txt not deployed |
 | skills.sh directory badge and external installs | Listed; badge added. Install counts not published by skills.sh |
 
 No improvement percentage, benchmark score, or cross-model validation result is reported in this README. Evidence status is stated precisely in [`EVALUATION.md`](EVALUATION.md): an author-performed tooling smoke test, not an independent evaluation of AI-generated analytical quality.

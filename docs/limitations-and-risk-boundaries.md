@@ -54,7 +54,7 @@ There is no baseline-versus-skill benchmark, no cross-model comparison, and no i
 | Other skills-compatible agents | Not independently tested — load `SKILL.md` explicitly |
 | ChatGPT (conversational) | Requires the skill content to be supplied in the conversation; **not** automatic discovery |
 
-Public availability of a GitHub repository does not make its contents discoverable to a conversational model. ChatGPT as a conversational product and Codex as a skills-capable coding agent are distinct and must not be conflated. The skills.sh directory page for this repository was returning 404 at the time of writing, and directory rankings depend on anonymous CLI install data.
+Public availability of a GitHub repository does not make its contents discoverable to a conversational model. ChatGPT as a conversational product and Codex as a skills-capable coding agent are distinct and must not be conflated. The skill is now listed on [skills.sh](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence) under its skill-name URL; earlier checks against the repository-name URL returned 404. Listing means discoverability only — it is not an install count, a quality endorsement, or evidence of conversational-model citation. Directory rankings depend on anonymous CLI install data.
 
 ## Citation and permanence
 

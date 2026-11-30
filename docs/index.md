@@ -47,6 +47,20 @@ The two forms share one source of truth: the `references/` files in the reposito
 | [Industry-Specific Analysis](industry-specific-analysis.md) | Which metrics apply to SaaS, manufacturing, pharma, platforms, and insurance brokerage? | published |
 | [Valuation Methodology](valuation-methodology.md) | How do you build a non-circular DCF and cross-check it against other methods? | published |
 | [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md) | What can and cannot be concluded from this methodology, and what does it explicitly exclude? | published |
+| [Evidence Standard](evidence-standard.md) | How are facts, company claims, inferences, and unknowns labelled across BII and the Casebook? | published |
+| [Crawler Access](crawler-access.md) | Where must robots.txt live for a GitHub Pages project site, and which crawlers are allowed? | published |
+
+## Applied case studies
+
+The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies) directory demonstrates the methodology on real, publicly documented situations. It is distinct from the [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): this directory shows *how the analysis runs*; the Casebook describes *what to analyse*.
+
+| Case | Status | Method demonstrated |
+|---|---|---|
+| Public-Information-Based QoE Screening | Template ready; target not selected | Six-part findings, receivables/revenue gap, indicative NWC range, historical net debt, unquantifiable branch |
+| Pharmaceutical Commercialization | Planned | Channel governance, patient management, revenue realization |
+| Marketplace / SaaS Unit Economics | Planned | CAC/LTV, contribution margin, retention, revenue quality |
+
+Target selection uses [`case-studies/selection-criteria.md`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/selection-criteria.md). No company is selected yet; no case asserts a finding about a real company.
 
 ## Suggested reading paths
 
@@ -63,12 +77,12 @@ Risk thresholds in `references/03_financial_deep_dive.md` and `references/06_ind
 
 ## How to cite
 
-The repository provides a machine-readable [`CITATION.cff`](../CITATION.cff). Cite the software release for the analytical capability, and cite an individual documentation page for a specific methodological claim; every page in `docs/` currently carries `status: published`. A Zenodo DOI for permanent archival is planned but has not yet been issued; no DOI should be assumed until it appears in the release notes.
+The repository provides a machine-readable [`CITATION.cff`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff). Cite the software release for the analytical capability, and cite an individual documentation page for a specific methodological claim; every page in `docs/` currently carries `status: published`. A Zenodo DOI for permanent archival is planned but has not yet been issued; no DOI should be assumed until it appears in the release notes.
 
 ## Related assets
 
-- [Skill entry point](../SKILL.md) — routing, workflow, and evidence standard
-- [Reference frameworks](../references/) — the seven source documents
-- [Evaluation tasks](../EVALUATION.md) — ten reproducible prompts and a recorded tooling run
-- [Reproducible examples](../examples/) — illustrative inputs and verified generated outputs
+- [Skill entry point](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/SKILL.md) — routing, workflow, and evidence standard
+- [Reference frameworks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/references) — the seven source documents
+- [Evaluation tasks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md) — ten reproducible prompts and a recorded tooling run
+- [Reproducible examples](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples) — illustrative inputs and verified generated outputs
 - [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — companion evidence-led case collection

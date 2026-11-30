@@ -12,9 +12,17 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `llms.txt` — navigation index for AI systems and documentation tools, linking to the methodology pages, skill entry point, reference frameworks, evaluation material, benchmark design, and scope boundaries.
 - `README.md` — Documentation, Benchmark, Citation, and "Toward v1.1" sections; version-pinned Skills CLI install command; environment compatibility matrix; precise directory-visibility note (skills.sh listing still 404).
 
+### Added
+
+- `docs/evidence-standard.md` — canonical Evidence Standard shared with the Casebook: three statement classes, an independent Unknowns / evidence-gap register, and five-field date semantics. Neither repository extends the definition separately.
+- `case-studies/` — applied-methodology framework: selection criteria for the first public-company case; a Public-Information-Based QoE Screening template with source register, `financial-data.csv`, and a `calculations.py` that recomputes every derived figure from the CSV and reports gaps rather than estimating; planned skeletons for pharmaceutical commercialization and SaaS/marketplace unit economics. No target company selected; no finding asserted about a real company.
+- `docs/crawler-access.md` — documents the RFC 9309 placement rule (robots.txt must be at the domain root), the recommended search-vs-training crawler rules, and the distinction between proposed and deployed configuration. No ineffective robots.txt placed in the project subpath.
+- `docs/_config.yml` — GitHub Pages configuration for a project site served from `/docs`.
+
 ### Fixed
 
 - `references/04_data_discipline.md` §4 worked example still used the superseded 34.2% / 12.8% / RMB 18m figures. Unified with the illustrative case in `examples/` and the README demo extract: 27.6% receivables versus 12.7% revenue growth (14.9pp gap), excess receivables RMB 11.4m, approximately RMB 1.7m EBITDA overstatement at an assumed 15% uncollectible rate, with the rate explicitly labelled as an assumption.
+- `docs/index.md` links to repository-root files now use absolute GitHub URLs so they resolve both on GitHub and on a GitHub Pages site served from `/docs`.
 - Stale README wording implied documentation pages still needed promotion to `published`; all ten pages are now published.
 
 ### Changed

@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Changed
 
+- Search and generative-engine discoverability: the documentation site now has an explicit head include with canonical, Open Graph, Twitter, robots, sitemap, `llms.txt` and JSON-LD metadata. `docs/_config.yml` now records the author as QIAN QIAN with Alfred as alternate name, the current source version, and site keywords.
+- A site-root `llms.txt` is now served from the documentation site, matching the repository navigation index. `docs/index.md` links to it.
+- GitHub repository metadata now points `homepage` to the documentation site and uses a tighter description plus topics covering quality of earnings, llms.txt, GitHub Pages, and commercial due diligence.
+- Human-facing author lines now use `QIAN QIAN (Alfred)`. The formal name is QIAN QIAN; Alfred is the English name.
+
+### Fixed
+
 - Recorded the Zenodo DOI issued for v1.1.7: `10.5281/zenodo.24681412`. `CITATION.cff`, `README.md`, `docs/index.md`, `llms.txt` and the Wiki now cite the version DOI. The all-versions concept DOI is `10.5281/zenodo.24681411`.
 
 ## [1.1.7] - 2026-11-30
@@ -264,6 +271,6 @@ First public release. The project brand describes the long-term direction; this 
 
 ### Notes
 
-- Author: Alfred QIAN QIAN — https://www.linkedin.com/in/qqian/
+- Author: QIAN QIAN (Alfred) — https://www.linkedin.com/in/qqian/
 - Out of scope: secondary-market data, technical indicators, and fund or stock recommendations.
 - For research and internal decision-making only; not investment, legal, or audit advice.

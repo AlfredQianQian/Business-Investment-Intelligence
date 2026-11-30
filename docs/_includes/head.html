@@ -1,0 +1,45 @@
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <meta name="author" content="QIAN QIAN (Alfred)">
+  <meta name="keywords" content="{{ page.keywords | default: site.keywords | join: ', ' | escape }}">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | relative_url }}">
+  <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="LLM navigation index">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": {{ site.title | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Agent Skill",
+    "version": {{ site.version | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
+    "codeRepository": "https://github.com/AlfredQianQian/Business-Investment-Intelligence",
+    "author": {
+      "@type": "Person",
+      "name": "QIAN QIAN",
+      "alternateName": "Alfred",
+      "url": "https://www.linkedin.com/in/qqian/"
+    },
+    "sameAs": [
+      "https://doi.org/10.5281/zenodo.24681412",
+      "https://github.com/AlfredQianQian/Business-Investment-Intelligence"
+    ]
+  }
+  </script>
+</head>

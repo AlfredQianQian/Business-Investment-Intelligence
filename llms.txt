@@ -2,11 +2,11 @@
 
 > An open-source, evidence-driven methodology and AI agent skill for business analysis, commercial and financial due diligence, quality of earnings, working capital and net debt, valuation, and investment decision support.
 
-Business & Investment Intelligence is maintained by Alfred QIAN QIAN at https://github.com/AlfredQianQian/Business-Investment-Intelligence. It operates at the business-entity level: it analyses a company, target, or business unit using financial statements, filings, management reports, and data-room material. It is not a source of stock recommendations, not an automated data-collection service, and not a valuation engine that computes enterprise value without independently supplied inputs.
+Business & Investment Intelligence is maintained by QIAN QIAN (Alfred) at https://github.com/AlfredQianQian/Business-Investment-Intelligence. It operates at the business-entity level: it analyses a company, target, or business unit using financial statements, filings, management reports, and data-room material. It is not a source of stock recommendations, not an automated data-collection service, and not a valuation engine that computes enterprise value without independently supplied inputs.
 
 The repository contains two complementary forms of the same methodology: an installable Agent Skill (`SKILL.md` plus seven reference frameworks and two local generators), and a public documentation set that explains the concepts independently of any installation. The documentation pages are the appropriate citation target for a specific methodological claim; the release is the appropriate citation target for the analytical capability as a whole.
 
-> NOTE: methodology page URLs use the published GitHub Pages site. Non-documentation assets remain GitHub URLs.
+> NOTE: methodology page URLs use the published GitHub Pages site. Non-documentation assets remain GitHub URLs. A served copy of this index is available at https://alfredqianqian.github.io/Business-Investment-Intelligence/llms.txt.
 
 ## Methodology documentation (authoritative conceptual source)
 

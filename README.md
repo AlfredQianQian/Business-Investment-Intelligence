@@ -21,7 +21,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Designed for:** Investment professionals, corporate strategy teams, M&A analysts, consultants, and business researchers.
 
-**Created by:** Alfred QIAN QIAN — [LinkedIn](https://www.linkedin.com/in/qqian/)
+**Created by:** QIAN QIAN (Alfred) — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
 > **Scope of v1.0.x:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 
@@ -79,7 +79,7 @@ These are screening exercises. They are not full QoE due diligence, audits, valu
 
 Scope split: this directory covers listed and established companies analysed from public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) covers AI-native startups, one-person companies, and small-team ventures. It is a separate research project for startup-stage analysis, not the applied-case layer of this skill.
 
-For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries.
+For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries. The same file is published at <https://alfredqianqian.github.io/Business-Investment-Intelligence/llms.txt> for site crawlers; `docs/llms.txt` is a copy of the repository-root file and must be refreshed when the root file changes.
 
 ## Benchmark
 

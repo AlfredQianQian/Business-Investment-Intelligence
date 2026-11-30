@@ -93,3 +93,4 @@ The repository provides a machine-readable [`CITATION.cff`](https://github.com/A
 - [Evaluation tasks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md) — ten reproducible prompts and a recorded tooling run
 - [Reproducible examples](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples) — illustrative inputs and verified generated outputs
 - [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — separate startup-stage case collection
+- [llms.txt](https://alfredqianqian.github.io/Business-Investment-Intelligence/llms.txt) — compact navigation index for AI systems and documentation tools

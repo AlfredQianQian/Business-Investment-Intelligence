@@ -237,7 +237,7 @@ date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```
 
-A Zenodo archive and DOI for permanent version citation are planned but **not yet issued**. Do not assume a DOI until it is recorded in the release notes. For a specific methodological claim, cite the relevant [`docs/`](docs/index.md) page once its status is `published`.
+A Zenodo archive and DOI for permanent version citation are planned but **not yet issued**. Do not assume a DOI until it is recorded in the release notes. For a specific methodological claim, cite the relevant [`docs/`](docs/index.md) page; all ten pages currently carry `status: published`.
 
 ## Toward v1.1 — Citation-Ready Intelligence Framework
 

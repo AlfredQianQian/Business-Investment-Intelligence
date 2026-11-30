@@ -15,6 +15,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Fixed
 
 - `references/04_data_discipline.md` §4 worked example still used the superseded 34.2% / 12.8% / RMB 18m figures. Unified with the illustrative case in `examples/` and the README demo extract: 27.6% receivables versus 12.7% revenue growth (14.9pp gap), excess receivables RMB 11.4m, approximately RMB 1.7m EBITDA overstatement at an assumed 15% uncollectible rate, with the rate explicitly labelled as an assumption.
+- Stale README wording implied documentation pages still needed promotion to `published`; all ten pages are now published.
+
+### Changed
+
+- `SKILL.md` frontmatter now includes the optional Agent Skills fields `license`, `compatibility`, and `metadata` (author, version, repository). Description retained verbatim at 981 characters, within the 1,024-character limit. Official `skills-ref validate` passes on a correctly named skill directory.
 
 ## [1.0.1] - 2026-11-30
 

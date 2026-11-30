@@ -4,7 +4,7 @@ description: "A definition of business-entity-level, evidence-driven analysis an
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.6"
+source_version: "1.1.7"
 ---
 
 # What Is Business & Investment Intelligence?
@@ -67,6 +67,6 @@ Investment professionals typically run Full or Medium depth. Corporate strategy 
 
 ## Sources and version
 
-Canonical implementation: `SKILL.md` § Four Intelligence Dimensions, § Positioning, § Depth-Based Routing; `README.md` § What this skill is — and is not. Methodology source version: v1.1.6.
+Canonical implementation: `SKILL.md` § Four Intelligence Dimensions, § Positioning, § Depth-Based Routing; `README.md` § What this skill is — and is not. Methodology source version: v1.1.7.
 
 Companion pages: [Documentation home](index.md) · [Six-Stage Analysis](six-stage-analysis.md) · [Evidence-Based Analysis](evidence-based-analysis.md)

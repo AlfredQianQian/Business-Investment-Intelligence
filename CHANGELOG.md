@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-11-30
+
+### Changed
+
+- Created a citation archive release after enabling the Zenodo GitHub integration for `AlfredQianQian/Business-Investment-Intelligence`. This release exists so Zenodo can archive a complete GitHub release and issue a version DOI.
+- README now states that the Zenodo archive has been requested and the DOI is pending. The DOI will be recorded in a later documentation update after Zenodo issues it.
+- Version metadata aligned to v1.1.7 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, and benchmark source notes. The v1.1.7 tag and GitHub Release are created from this commit.
+
 ## [1.1.6] - 2026-11-30
 
 ### Fixed

@@ -1,5 +1,7 @@
 # Business & Investment Intelligence
 
+> **Current release: v1.0.0** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.0.0).
+
 ### Open-Source AI Agent Skill for Business Analysis, Industry Research, Investment Analysis, and Financial Due Diligence
 
 **Evidence-driven workflows for competitive analysis, business model assessment, revenue quality, cash flow, risk analysis, and valuation — turning professional frameworks into traceable, decision-ready insights.**

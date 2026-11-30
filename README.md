@@ -17,7 +17,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Created by:** Alfred QIAN QIAN — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
-> **Scope of v0.1.3:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
+> **Scope of v1.0.0:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 
 ## What this skill is — and is not
 
@@ -67,7 +67,7 @@ business-investment-intelligence/
 
 ## Installation
 
-### Option A — Skills CLI (verified)
+### Install via Skills CLI (verified)
 
 The repository root contains one discoverable skill, `business-investment-due-diligence`. The Skills CLI finds it and installs the complete package — `SKILL.md`, all references, both scripts, and `examples/`:
 
@@ -83,9 +83,9 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 ```
 
-Add `-g` for a global (user-level) install. The CLI supports many agent targets, but **only the Claude Code install has been tested for this skill** — see the compatibility note below.
+Add `-g` for a global (user-level) install. The Skills CLI can install to many supported agents — including Claude Code, Codex, Cursor, and others — but **only the Claude Code installation has been tested for this skill**. For other agents, load `SKILL.md` explicitly as project instructions; see the compatibility note below.
 
-### Option B — manual clone
+### Manual clone
 
 The `SKILL.md` frontmatter follows the open Agent Skills convention used by Claude Code:
 

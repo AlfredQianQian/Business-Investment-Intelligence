@@ -2,16 +2,19 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-11-30
+
+First stable release. Promotes the project from the 0.1.x reliability series to a versioned public release: a documented, runnable, and evaluable Agent Skill for evidence-driven business and investment intelligence.
 
 ### Added
 
 - Skills CLI installation entry in `README.md`, with a `--list` discovery check and a verified non-interactive example for Claude Code. The CLI was confirmed to detect the single root skill and install all 26 files, byte-identical to the repository apart from line endings.
+- All 0.1.x deliverables now ship under one stable version: six-stage workflow with depth routing, six-part Evidence Output Standard, seven reference frameworks, two local generators, reproducible examples, and ten evaluation tasks.
 
 ### Notes
 
-- No skills.sh badge added: `https://skills.sh/AlfredQianQian/Business-Investment-Intelligence` returns 404, so the project does not appear to be indexed there yet. The badge can be added once the listing exists.
-- Cross-agent claims remain deliberately narrow: only the Claude Code install was tested; README still recommends explicit `SKILL.md` loading for other agents.
+- The skills.sh directory page is not yet available (returns 404); the official install badge will be added once the project is indexed.
+- Cross-agent claims remain deliberately narrow: only the Claude Code installation was tested; README still recommends explicit `SKILL.md` loading for other agents.
 
 ## [0.1.3] - 2026-11-30
 

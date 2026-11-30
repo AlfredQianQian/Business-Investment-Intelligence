@@ -56,7 +56,7 @@ Every material finding — not only the final recommendation — must follow thi
 2. **Evidence** — the data and its source, with period, currency, and unit.
 3. **Analysis** — why the evidence matters; the causal chain, not a restatement.
 4. **Risk Level** — High / Medium / Low, classified consistently.
-5. **Financial Impact** — quantified effect on EBITDA, FCF, NWC, or valuation.
+5. **Financial Impact** — quantified effect on EBITDA, FCF, NWC, or valuation. If evidence does not support a defensible estimate, write "Not reasonably quantifiable based on available evidence", name the missing data, and state the follow-up diligence needed.
 6. **Recommendation** — the investment or management action, including the relevant deal term.
 
 Example: do not merely state "receivables grew faster than revenue". Give both growth rates, the gap in percentage points, the post-period collection result, whether revenue quality needs adjustment, and the resulting price or SPA protection. See `references/04_data_discipline.md` §4 for a full worked example.
@@ -102,6 +102,8 @@ python scripts/generate_charts.py charts.json -o charts
 ```
 
 Risk-item schema (level auto-colours red / amber / green):
+
+> *Illustrative example — all figures are hypothetical and do not represent an actual company.*
 
 ```json
 {"level":"High", "probability":"High", "area":"Customer concentration",

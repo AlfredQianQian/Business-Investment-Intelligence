@@ -14,7 +14,9 @@ Usage:
   python generate_charts.py charts.json -o charts
   (charts.json structure is described below)
 
-Dependency: matplotlib (auto-installed from a mirror if missing). Latin text uses the default sans-serif font.
+Dependencies: matplotlib and numpy. Install with `pip install -r requirements.txt`.
+The script does not install anything by itself; a missing dependency raises a clear error.
+Latin text uses the default sans-serif font.
 
 Author: QIAN QIAN (Alfred)
 """
@@ -22,7 +24,6 @@ import argparse
 import json
 import os
 import sys
-import numpy as np
 
 try:
     import matplotlib
@@ -30,17 +31,13 @@ try:
     import matplotlib.pyplot as plt
     from matplotlib import font_manager
     import numpy as np
-except ImportError:
-    import subprocess
-    subprocess.check_call([
-        sys.executable, "-m", "pip", "install", "matplotlib", "numpy",
-        "-i", "https://pypi.tuna.tsinghua.edu.cn/simple",
-    ])
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    from matplotlib import font_manager
-    import numpy as np
+except ImportError as _exc:
+    raise SystemExit(
+        f"[Missing dependency] {_exc}\n"
+        "Install the required packages first:\n"
+        "  pip install -r requirements.txt\n"
+        "This script intentionally does not modify the Python environment by itself."
+    )
 
 # Prefer a CJK-capable font when available; otherwise fall back to the default
 for cand in ['Microsoft YaHei', 'SimHei', 'PingFang SC', 'Arial Unicode MS']:
@@ -64,11 +61,22 @@ def _slug(title, idx):
     return f"{idx:02d}_{s}" if s else f"{idx:02d}_chart"
 
 
+def _field(cfg, *names, default=None):
+    """Return the first present key among aliases (supports both the documented
+    field names and the native ones, so either spelling works)."""
+    for name in names:
+        if name in cfg:
+            return cfg[name]
+    if default is not None:
+        return default
+    raise KeyError(f"none of {names} found in chart config; keys present: {sorted(cfg.keys())}")
+
+
 def chart_revenue_profit(cfg, ax):
-    periods = cfg['periods']
-    rev = cfg['revenue']
-    cost = cfg['cost']
-    nm = cfg.get('net_margin')
+    periods = _field(cfg, 'periods', 'years')
+    rev = _field(cfg, 'revenue')
+    cost = _field(cfg, 'cost')
+    nm = cfg.get('net_margin', cfg.get('margin'))
     x = range(len(periods))
     w = 0.38
     ax.bar([i - w/2 for i in x], rev, width=w, label='Revenue', color=C_BLUE)
@@ -87,8 +95,8 @@ def chart_revenue_profit(cfg, ax):
 
 
 def chart_expense_ratios(cfg, ax):
-    periods = cfg['periods']
-    series = cfg['series']
+    periods = _field(cfg, 'periods', 'years')
+    series = _field(cfg, 'series')
     x = range(len(periods))
     colors = [C_BLUE, C_ORANGE, C_GREEN, C_RED, '#7B3F00', '#674EA7']
     for i, (name, vals) in enumerate(series.items()):
@@ -100,10 +108,10 @@ def chart_expense_ratios(cfg, ax):
 
 
 def chart_balance_sheet(cfg, ax):
-    periods = cfg['periods']
-    assets = cfg['assets']
-    liab = cfg['liabilities']
-    lev = cfg.get('leverage')
+    periods = _field(cfg, 'periods', 'years')
+    assets = _field(cfg, 'assets')
+    liab = _field(cfg, 'liabilities')
+    lev = cfg.get('leverage', cfg.get('ratio'))
     x = range(len(periods))
     w = 0.38
     ax.bar([i - w/2 for i in x], assets, width=w, label='Total assets', color=C_BLUE)
@@ -121,7 +129,13 @@ def chart_balance_sheet(cfg, ax):
 
 
 def chart_waterfall(cfg, ax):
-    steps = cfg['steps']
+    steps = cfg.get('steps')
+    if steps is None:
+        # Documented alternative form: parallel labels and values arrays.
+        labels = _field(cfg, 'labels')
+        values = _field(cfg, 'values')
+        steps = [{'label': label, 'value': value}
+                 for label, value in zip(labels, values)]
     running = 0.0
     xs = range(len(steps))
     all_nonpos = all(float(s['value']) <= 0 for s in steps)

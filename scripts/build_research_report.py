@@ -21,7 +21,8 @@ import json
 import sys
 
 # ----------------------------------------------------------------------------
-# Dependency bootstrap: install python-docx from a mirror if missing
+# Dependencies are declared in requirements.txt. The script fails fast with a
+# clear message instead of silently modifying the Python environment.
 # ----------------------------------------------------------------------------
 try:
     from docx import Document
@@ -30,18 +31,13 @@ try:
     from docx.enum.table import WD_TABLE_ALIGNMENT
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
-except ImportError:
-    import subprocess
-    subprocess.check_call([
-        sys.executable, "-m", "pip", "install", "python-docx",
-        "-i", "https://pypi.tuna.tsinghua.edu.cn/simple",
-    ])
-    from docx import Document
-    from docx.shared import Pt, RGBColor, Inches
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.enum.table import WD_TABLE_ALIGNMENT
-    from docx.oxml.ns import qn
-    from docx.oxml import OxmlElement
+except ImportError as _exc:
+    raise SystemExit(
+        f"[Missing dependency] {_exc}\n"
+        "Install the required packages first:\n"
+        "  pip install -r requirements.txt\n"
+        "This script intentionally does not modify the Python environment by itself."
+    )
 
 LATIN_FONT = "Calibri"
 CJK_FONT = "Microsoft YaHei"

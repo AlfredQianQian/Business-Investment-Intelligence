@@ -31,11 +31,13 @@ Chart JSON structure: `{"charts": [{"type": "...", "cfg": {...}, "title": "..."}
 
 | type | Purpose | Key cfg fields |
 |------|------|--------------|
-| `revenue_profit` | Revenue-cost bars + net-margin line | `years` / `revenue` / `cost` / `margin` |
-| `expense_ratios` | Multi-line expense-ratio trends | `years` / `series` |
-| `balance_sheet` | Asset/liability bars + gearing line | `years` / `assets` / `liabilities` / `ratio` |
-| `waterfall` | P&L waterfall bridge | `labels` / `values`; a step may set `"total": true` |
+| `revenue_profit` | Revenue-cost bars + net-margin line | `periods` / `revenue` / `cost` / `net_margin` |
+| `expense_ratios` | Multi-line expense-ratio trends | `periods` / `series` |
+| `balance_sheet` | Asset/liability bars + gearing line | `periods` / `assets` / `liabilities` / `leverage` |
+| `waterfall` | P&L waterfall bridge | `steps`: list of `{"label": ..., "value": ..., "total": true}` |
 | `dcf_sensitivity` | DCF sensitivity heatmap | `wacc` / `g` / `ev` 2-D arrays; optional `base: [row, col]` |
+
+Aliases accepted for backward compatibility: `years` → `periods`, `margin` → `net_margin`, `ratio` → `leverage`, and `labels` + `values` (parallel arrays) → `steps`. Both the nested `{"type", "cfg", "title"}` form and a flat form work. See `examples/sample_charts.json` for a runnable specification.
 
 ## Rendering Constraints
 

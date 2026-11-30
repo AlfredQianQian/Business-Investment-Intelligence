@@ -17,7 +17,15 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Created by:** Alfred QIAN QIAN — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
-> **Scope of v0.1.0:** the brand describes the long-term direction; this first release honestly covers industry research, business-model assessment, and business & financial due diligence. Valuation, deal structuring, and the industry playbook are present as frameworks but will be extended in later versions.
+> **Scope of v0.1.1:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs are in `examples/`; suggested test prompts are in `EVALUATION.md`.
+
+## What this skill is — and is not
+
+This is a **methodology-driven AI agent skill plus two local report/chart generators**. It instructs an agent how to reason, what evidence to require, and how to structure a decision-ready output. The scripts turn a structured JSON specification into a `.docx` report or PNG charts.
+
+It is **not** an automated data-collection service, a financial-modeling engine, or an automated valuation tool. It does not fetch filings, populate financial models, or compute a valuation on its own. Figures must be supplied by the user or retrieved by the agent from permitted sources; valuation outputs are frameworks the agent fills in with independently estimated inputs. Risk thresholds are screening indicators, not universal accounting or investment standards.
+
+For research and internal decision-making only — **not investment, legal, or audit advice**.
 
 ## Why it is different
 
@@ -26,6 +34,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 - **Practitioner-level diligence** — shareholder fund occupancy, implicit interest on shareholder loans, aged payables, social-insurance compliance, asset title and transferability.
 - **Industry adaptation** — metric sets for SaaS, manufacturing, pharma, platforms, and insurance brokerage, selected by business model rather than a universal template.
 - **Data integrity** — no fabricated figures; disclosed data, derived figures, and assumptions are labelled separately; every key conclusion traces to a source.
+- **Non-circular valuation** — WACC, terminal growth, and cash flows are estimated independently; reverse-solving parameters to match a pre-set EV is explicitly prohibited.
 
 ## Directory structure
 
@@ -35,6 +44,8 @@ business-investment-intelligence/
 ├── README.md
 ├── LICENSE                           # MIT License
 ├── CHANGELOG.md
+├── requirements.txt                  # Python dependencies for the scripts
+├── EVALUATION.md                     # Suggested evaluation tasks for agents
 ├── references/
 │   ├── 01_industry_business.md       # Industry and business-model review
 │   ├── 02_financial_checklist.md     # Author's original financial checklist
@@ -43,6 +54,12 @@ business-investment-intelligence/
 │   ├── 05_report_outline.md          # Report skeleton and chart specs
 │   ├── 06_industry_playbook.md       # Industry-specific metric sets and threshold caveats
 │   └── 07_investment_memo_template.md# Final investment memo template
+├── examples/
+│   ├── sample_company_profile.md     # Illustrative target-company brief
+│   ├── sample_financial_data.json    # Illustrative figures for report generation
+│   ├── sample_charts.json            # Runnable chart specification (all five types)
+│   ├── sample_investment_memo.md     # Illustrative memo following the six-part standard
+│   └── sample_output/                # Generated DOCX + charts for reference
 └── scripts/
     ├── build_research_report.py      # JSON → DOCX (with --blank template)
     └── generate_charts.py            # JSON → PNG (5 chart types)
@@ -50,39 +67,61 @@ business-investment-intelligence/
 
 ## Installation
 
+Clone this repository into the skills directory of your agent. The `SKILL.md` frontmatter follows the open Agent Skills convention used by Claude Code:
+
 ```bash
-# Core skill — Claude Code, personal (available across all projects)
-git clone <repo-url> ~/.claude/skills/business-investment-due-diligence
+# Claude Code — personal (available across all projects)
+git clone https://github.com/AlfredQianQian/Business-Investment-Intelligence.git \
+  ~/.claude/skills/business-investment-due-diligence
 
 # Claude Code — project-level (checked in with the project)
-git clone <repo-url> .claude/skills/business-investment-due-diligence
+git clone https://github.com/AlfredQianQian/Business-Investment-Intelligence.git \
+  .claude/skills/business-investment-due-diligence
 ```
 
 Restart the session after installing. The skill triggers on "due diligence / FDD / investment memo / investability / industry research / business analysis / financial analysis / QoE / valuation / deal structure".
 
-## Usage
+**Compatibility note.** Authored and tested as a Claude Code Agent Skill. Other agents (GPT / Codex, Grok, Gemini CLI) can use the same instructions by loading `SKILL.md` explicitly as project context or instructions — drop-in auto-discovery is **not verified** for those agents. If your agent does not auto-load `SKILL.md`, point it at that file before starting an engagement.
+
+## Quick start
 
 ```bash
-# Blank report template
+# 1. Install Python dependencies once per environment
+python -m pip install -r requirements.txt
+
+# 2. Generate a blank report template
 python scripts/build_research_report.py --blank -o research_template.docx
 
-# Build a report from a structured JSON specification
-python scripts/build_research_report.py report.json -o research_report.docx
+# 3. Build a report from a structured JSON specification (demo input included)
+python scripts/build_research_report.py examples/sample_financial_data.json \
+  -o research_report.docx
 
-# Generate charts
-python scripts/generate_charts.py charts.json -o charts
+# 4. Generate charts (revenue_profit / expense_ratios / balance_sheet /
+#    waterfall / dcf_sensitivity) from the included runnable specification
+python scripts/generate_charts.py examples/sample_charts.json -o charts
 ```
 
-Ask at different depths — "assess the business model of company X" (light), "check the earnings quality of these figures" (medium), or "produce an investment memo for this target" (full). The skill selects stages accordingly.
+All figures in `examples/` are **illustrative and hypothetical** — they are provided to demonstrate the JSON format and script behaviour, not to describe a real company.
 
-Depends on `python-docx` / `matplotlib`; the scripts auto-install from a PyPI mirror if missing.
+Ask at different depths — "assess the business model of company X" (light), "check the earnings quality of these figures" (medium), or "produce an investment memo for this target" (full). The skill selects stages accordingly. See `EVALUATION.md` for ten reproducible test prompts.
+
+## Dependencies
+
+Python 3.8+ with:
+
+- `python-docx` — report generation
+- `matplotlib` — chart rendering
+- `numpy` — DCF sensitivity matrix
+
+Install once with `python -m pip install -r requirements.txt`. The scripts deliberately **do not** install packages or otherwise modify the Python environment; a missing dependency produces a clear error message instead.
 
 ## Boundaries
 
 - Prefer annual reports, audit reports, exchange filings, and data-room material; public-search fallbacks must cite the outlet, the date, and be flagged "secondary / to be verified".
 - Distinguish disclosed data, derived figures, and assumptions; state period, currency, and unit for every figure.
-- Risk thresholds in `references/03` are screening indicators, not universal accounting or investment standards.
-- This material is for research and internal decision-making only; it is **not investment, legal, or audit advice**.
+- Risk thresholds in `references/03` and `references/06` are screening indicators, not universal accounting or investment standards.
+- Not for secondary-market data, technical indicators, or fund/stock recommendations.
+- For research and internal decision-making only; **not investment, legal, or audit advice**.
 
 ## License
 

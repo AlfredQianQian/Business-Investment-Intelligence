@@ -13,6 +13,12 @@ charts/
 output/
 *_report.json
 
+# Exception: illustrative sample outputs shipped with the skill (hypothetical data only)
+!examples/sample_output/
+!examples/sample_output/*.docx
+!examples/sample_output/charts/
+!examples/sample_output/charts/*.png
+
 # Sensitive data and local configuration
 .env
 *.env

@@ -2,6 +2,33 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-30
+
+Reliability release. Fixes issues that affected actual execution and makes the documented examples runnable end to end.
+
+### Added
+
+- `requirements.txt` declaring `python-docx`, `matplotlib`, and `numpy`.
+- `examples/` with a sample company profile, report JSON, chart JSON, investment memo, and generated `sample_output/` (DOCX plus five PNG charts).
+- `EVALUATION.md` with ten reproducible evaluation tasks, expected behaviours, and pass criteria.
+- Explicit "Illustrative example — all figures are hypothetical" labels in `SKILL.md`, `references/04_data_discipline.md`, and all example files.
+- Capability boundary in `README.md`: a methodology-driven skill plus report/chart generators, not automated data collection, financial modelling, or valuation software.
+- Compatibility note in `README.md`: authored and tested as a Claude Code Agent Skill; explicit loading required for other agents, whose auto-discovery is not verified.
+
+### Changed
+
+- Both scripts now fail fast with a clear `pip install -r requirements.txt` message instead of silently installing packages or pinning a mirror URL.
+- Bank-deposit guidance is risk-based: material, high-risk, restricted, pledged, related-party, or unusual accounts are prioritized for independent confirmation; lower-risk accounts may be sampled.
+- Narrative length and comparison-anchor requirements now scale with engagement scope, materiality, and available evidence rather than fixed paragraph/word counts.
+- `README.md` installation commands now use the real repository URL and state dependencies explicitly.
+
+### Fixed
+
+- NumPy was imported before the dependency check, so a missing NumPy raised a raw `ImportError` before any helper could run. The import now sits inside the guarded block.
+- Chart field aliases are accepted for backward compatibility: `years` → `periods`, `margin` → `net_margin`, `ratio` → `leverage`, and parallel `labels` + `values` → `steps`. All five chart types verified with legacy field names.
+- `references/05_report_outline.md` chart field table now matches the fields the code actually reads; both nested `{"type","cfg","title"}` and flat forms are documented.
+- Financial Impact may now read "Not reasonably quantifiable based on available evidence" when the evidence does not support a defensible estimate, with the missing data and follow-up diligence stated.
+
 ## [0.1.0] - 2026-11-30
 
 First public release. The project brand describes the long-term direction; this release honestly covers industry research, business-model assessment, and business & financial due diligence.

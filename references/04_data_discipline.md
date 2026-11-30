@@ -16,10 +16,12 @@
 
 ## 3. Narrative Writing Standards
 
-1. **Narrative first, tables as support**: each section is a set of connected paragraphs (≥ 3 paragraphs, 150–300 words each); tables / charts supplement precise data and do not replace text.
+> *Illustrative example — all figures in the examples in this document are hypothetical and do not represent an actual company.*
+
+1. **Narrative first, tables as support**: each section is a set of connected paragraphs. Scale length to engagement scope, materiality, and available evidence — a targeted answer may need a single paragraph, while a full due-diligence section normally needs several. Use the space the findings require rather than a fixed word count. Tables and charts supplement precise data and do not replace text.
 2. **No empty statements**: wrong — "the company performed well"; right — "FY2024 revenue was RMB 1.25bn (YoY +23.4%), driven by the ramp-up of business X (YoY +41%, share 35%→42%)".
 3. **No listing without analysis**: every data point must carry attribution (why up / down), a trend judgement (sustainability), and an impact assessment (on valuation / competitiveness).
-4. **At least two comparison anchors per metric**: choose at least two of YoY / QoQ, industry average, peer level, management guidance, historical trend.
+4. **Comparison anchors where meaningful**: for material metrics, use at least two of YoY / QoQ, industry average, peer level, management guidance, or historical trend. If no suitable benchmark exists, say so explicitly and rely on the strongest available anchor — do not invent a comparator.
 5. **Do not ignore contradictions**: when revenue rises but profit falls, or business grows but cash flow deteriorates, dedicate analysis to decomposing the cause and assessing risk.
 6. **Quantify**: ratios / growth rates / shares to one decimal place; avoid "approximately / around".
 7. **Frameworks woven in naturally**: PESTLE / Five Forces / value chain must be integrated into industry narrative, avoiding the template feel of item-by-item enumeration.
@@ -32,10 +34,12 @@ Every material finding — not only the final recommendation — must be written
 2. **Evidence** — the supporting data and its source, with period, currency, and unit stated.
 3. **Analysis** — why the evidence matters; the causal chain, not a restatement of the finding.
 4. **Risk Level** — High / Medium / Low, classified consistently across the report.
-5. **Financial Impact** — quantified effect on EBITDA, FCF, working capital, or valuation.
+5. **Financial Impact** — quantified effect on EBITDA, FCF, working capital, or valuation. If the available evidence does not support a defensible estimate, write "Not reasonably quantifiable based on available evidence" and state what data is missing, why it cannot be quantified, and what follow-up diligence would close the gap. Do not invent an approximate figure to fill the field.
 6. **Recommendation** — the resulting investment or management action, including the relevant deal term where applicable.
 
-Worked example — weak versus compliant:
+Worked example — weak versus compliant (*figures are illustrative only*):
+
+> *Illustrative example — all figures are hypothetical and do not represent an actual company.*
 
 - *Incomplete*: "Receivables grew faster than revenue, which is a risk."
 - *Compliant*: "Receivables grew 34.2% in FY2024 while revenue grew 12.8%, a gap of 21.4pp (source: FY2024 statements, note 12, RMB, consolidated). Post-period collections through 2025Q1 recovered only 61% of the year-end balance (bank records, 2025-03-31). This divergence suggests either aggressive recognition or collection deterioration (**Risk Level: High**). If 15% of the excess is uncollectible, EBITDA would be overstated by approximately RMB 18m and sustainable EBITDA should be adjusted downward (**Financial Impact**). Require a specific post-period collection test as a completion condition, and price with a holdback or indemnity (**Recommendation**)."

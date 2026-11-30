@@ -4,7 +4,7 @@ description: "How to identify the gap between reported EBITDA and sustainable EB
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.2"
+source_version: "1.1.3"
 ---
 
 # Quality of Earnings (QoE) in Financial Due Diligence
@@ -62,11 +62,11 @@ An anomalous figure becomes an adjustment only after it is written in the six-pa
 >
 > **Risk Level.** High.
 >
-> **Financial Impact.** Excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m. At an assumed 15% uncollectible rate, EBITDA is overstated by approximately RMB 1.7m. The 15% is an assumption, not disclosed data.
+> **Financial Impact.** Excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m. At an explicitly assumed 15% uncollectible rate, the Illustrative Receivables Loss Sensitivity is approximately RMB 1.7m. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. The 15% is an assumption, not disclosed data.
 >
-> **Recommendation.** Make a post-period collection test a completion condition; price with a holdback or indemnity; finalise the adjustment only after collection results are verified.
+> **Recommendation.** Make a post-period collection test a completion condition; price with a holdback or indemnity. Do not record an EBITDA adjustment until ageing and collection results are verified.
 
-The arithmetic is reproducible: the reader can substitute a different uncollectible rate without discarding the analysis.
+The arithmetic is reproducible: the reader can substitute a different assumption without discarding the screening observation.
 
 ## Complete bridge structure
 
@@ -76,7 +76,7 @@ A bridge presents the reconciled result in one table. Using the hypothetical fig
 |---|---|---|
 | Reported EBITDA | starting point | FY2024 statements, RMB, consolidated |
 | Less: non-recurring disposal gain | negative | itemised from statement notes |
-| Less: excess receivables at assumed uncollectible rate | ≈ −RMB 1.7m | derived; 15% assumption stated |
+| Illustrative Receivables Loss Sensitivity (scenario only; excluded from bridge) | n/a | 15% assumption; not an adjustment |
 | Add: missing social-insurance cost | negative to sustainable EBITDA | compliance review; source required |
 | Add: understated maintenance capex | negative to sustainable EBITDA | asset condition review |
 | **Sustainable EBITDA** | **result** | each line traceable to a finding |
@@ -101,6 +101,6 @@ Conclusions that must be withheld in that situation: the EBITDA adjustment amoun
 
 ## Sources and version
 
-Canonical implementation: `references/03_financial_deep_dive.md` §1 (revenue quality), §4 (red flags and thresholds), §5 (QoE normalisation adjustments); `references/04_data_discipline.md` §4 (Evidence Output Standard). Illustrative figures from `examples/sample_financial_data.json`, `examples/sample_investment_memo.md`, and the README demo extract. Methodology source version: v1.1.2.
+Canonical implementation: `references/03_financial_deep_dive.md` §1 (revenue quality), §4 (red flags and thresholds), §5 (QoE normalisation adjustments); `references/04_data_discipline.md` §4 (Evidence Output Standard). Illustrative figures from `examples/sample_financial_data.json`, `examples/sample_investment_memo.md`, and the README demo extract. Methodology source version: v1.1.3.
 
 Companion pages: [Evidence-Based Analysis](evidence-based-analysis.md) · [Working Capital & Net Debt](working-capital-and-net-debt.md) · [Valuation Methodology](valuation-methodology.md)

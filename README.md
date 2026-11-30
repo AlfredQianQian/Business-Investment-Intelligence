@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.2** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.2 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.2). This patch updates repository hygiene, the Wiki index, and the scope boundary between BII and the Casebook.
+> **Current release: v1.1.3** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.3 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.3). This patch closes the receivables-loss, evidence-axis and working-capital terminology loop, and publishes the documentation site.
 >
 > **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -61,7 +61,9 @@ The [`docs/`](docs/index.md) directory is the public, citable form of the method
 | [Evidence Standard](docs/evidence-standard.md) | How are facts, claims, inferences, and unknowns labelled across both repositories? |
 | [Crawler Access](docs/crawler-access.md) | Where must robots.txt live, and which crawlers should be allowed? |
 
-**Status:** all twelve pages are **published, self-contained v1.1 methodology articles** with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version` for verification against the implementing framework. All worked figures are hypothetical.
+**Status:** ten core methodology articles plus two support pages are published. Each has definitions, reasoning, worked examples where relevant, explicit boundaries, and a `source_version` for verification against the implementing framework. Worked figures are hypothetical unless a page links to a public case study.
+
+Published documentation site: <https://alfredqianqian.github.io/Business-Investment-Intelligence/>.
 
 ## Case studies
 
@@ -151,7 +153,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.2 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.3 \
   --skill business-investment-due-diligence
 ```
 
@@ -217,7 +219,7 @@ Ask at different depths — "assess the business model of company X" (light), "c
 
 The generated report is [`examples/sample_output/research_report.docx`](examples/sample_output/research_report.docx) — 27 paragraphs, 5 tables, and 2 embedded charts at 14 cm width. A representative finding from that report:
 
-> Receivables grew 27.6% in FY2024 against revenue growth of 12.7% (gap 14.9pp), while operating cash flow fell to RMB 16.1m. **Risk Level: High.** **Financial Impact:** excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m; at 15% uncollectible, EBITDA is overstated by approximately RMB 1.7m. **Recommendation:** make a post-period collection test a completion condition, with a holdback or indemnity.
+> Receivables grew 27.6% in FY2024 against revenue growth of 12.7% (gap 14.9pp), while operating cash flow fell to RMB 16.1m. **Risk Level: High.** **Financial Impact:** excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m. At an explicitly supplied 15% assumption, the Illustrative Receivables Loss Sensitivity is approximately RMB 1.7m. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. **Recommendation:** make a post-period collection test a completion condition, with a holdback or indemnity; record no EBITDA adjustment until collection evidence is verified.
 
 Recorded run (Python 3.13, 2026-11-30): report generation exited successfully; all five PNG charts were produced; both embedded images measured 14.0 cm; `validate_spec()` accepted the sample specification and rejected an invalid one with exit code 1. The full tooling record is in `EVALUATION.md`.
 
@@ -260,7 +262,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.2"
+version: "1.1.3"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```

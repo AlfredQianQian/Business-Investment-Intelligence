@@ -4,7 +4,7 @@ description: "A definition of business-entity-level, evidence-driven analysis an
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.2"
+source_version: "1.1.3"
 ---
 
 # What Is Business & Investment Intelligence?
@@ -30,7 +30,7 @@ A strong ARR trend does not offset weak cash conversion; high capacity utilisati
 
 Every material finding follows the same six-part structure: **Finding → Evidence → Analysis → Risk Level → Financial Impact → Recommendation**. Disclosed data, derived figures, and assumptions are labelled separately; every figure carries a source, period, currency, and unit; and a conclusion that cannot be supported is withheld rather than filled with a plausible number.
 
-The difference is concrete. A generic analysis writes: "Receivables grew faster than revenue, which is a risk." The evidence-driven version gives both growth rates, the gap in percentage points, the excess-receivables calculation, the assumed uncollectible rate as an **assumption**, the EBITDA impact, and a specific deal protection. The second version can be checked and acted on. The first cannot.
+The difference is concrete. A generic analysis writes: "Receivables grew faster than revenue, which is a risk." The evidence-driven version gives both growth rates, the gap in percentage points, the excess-receivables calculation, an explicitly supplied uncollectible rate labelled as an **assumption**, and a specific deal protection. If a loss sensitivity is calculated, it is labelled as illustrative and excluded from the EBITDA bridge until ageing and collection evidence support an adjustment. The second version can be checked and acted on. The first cannot.
 
 The full standard is defined in [Evidence-Based Analysis](evidence-based-analysis.md).
 
@@ -67,6 +67,6 @@ Investment professionals typically run Full or Medium depth. Corporate strategy 
 
 ## Sources and version
 
-Canonical implementation: `SKILL.md` § Four Intelligence Dimensions, § Positioning, § Depth-Based Routing; `README.md` § What this skill is — and is not. Methodology source version: v1.1.2.
+Canonical implementation: `SKILL.md` § Four Intelligence Dimensions, § Positioning, § Depth-Based Routing; `README.md` § What this skill is — and is not. Methodology source version: v1.1.3.
 
 Companion pages: [Documentation home](index.md) · [Six-Stage Analysis](six-stage-analysis.md) · [Evidence-Based Analysis](evidence-based-analysis.md)

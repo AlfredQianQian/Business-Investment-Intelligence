@@ -3,8 +3,8 @@ title: "Evidence Standard — Statement Classes, Gaps, and Date Semantics"
 description: "The canonical evidence standard shared by Business & Investment Intelligence and the AI-Native Business Casebook: three statement classes, an independent evidence-gap register, and unified date semantics."
 status: published
 published: "2026-11-30"
-version: "1.2"
-source_version: "1.1.2"
+version: "1.3"
+source_version: "1.1.3"
 ---
 
 # Evidence Standard — Statement Classes, Gaps, and Date Semantics
@@ -31,19 +31,26 @@ There are **three statement classes** — things a report asserts — and **one 
 
 Every assertion in a case or report belongs to exactly one of the three statement classes. Items that cannot be asserted are recorded in the evidence-gap register with the specific data needed to close them.
 
-## 2. Value type and statement class
+## 2. Three independent evidence axes
 
-Use two labels for every input. Value Type says where a figure comes from and how it was produced. Statement Class says what kind of claim the report is making. `Derived` is a value type. It is never a statement class.
+Every input uses three separate fields. They answer different questions and must not be merged into one column.
 
-| Value Type | Meaning | Statement Class |
-|---|---|---|
-| Disclosed | Taken from a filed or published source | Verified Fact |
-| Derived | Recomputable arithmetic from disclosed inputs | Verified Fact |
-| Derived | A proxy or interpretation that requires a judgement about scope | Analytical Hypothesis |
-| Assumption | Supplied by the analyst, not disclosed by the source | Analytical Hypothesis |
-| Unknown | Not obtained, not disclosed, or not verifiable | Evidence Gap Register |
+| Axis | Field | Allowed values | Purpose |
+|---|---|---|---|
+| Value Type | `value_type` | `Disclosed` / `Derived` / `Assumption` | Nature of the number |
+| Statement Class | `statement_class` | `Verified Fact` / `Company Claim` / `Analytical Hypothesis` | Nature of the assertion |
+| Evidence Gap | `evidence_gap` | `Open` / `Closed` / `Not obtainable` | Status of the evidence needed to support it |
 
-A growth rate calculated from two filed revenue figures has Value Type `Derived` and Statement Class `Verified Fact`. A working-capital days proxy that substitutes broad payables for trade payables has Value Type `Derived` and Statement Class `Analytical Hypothesis`. An impairment rate entered by the analyst has Value Type `Assumption` and Statement Class `Analytical Hypothesis`.
+`Derived` is a value type. It is never a statement class. `Unknown` is an evidence gap, never a fourth statement class. A row that carries no number leaves `value_type` and `statement_class` blank and records its status in `evidence_gap`.
+
+| Example | Value Type | Statement Class | Evidence Gap |
+|---|---|---|---|
+| Revenue disclosed in an annual report | Disclosed | Verified Fact | Closed |
+| Revenue growth computed from two filed figures | Derived | Verified Fact | Closed |
+| Working-capital days proxy using broad payables | Derived | Analytical Hypothesis | Closed |
+| Analyst-supplied uncollectible rate | Assumption | Analytical Hypothesis | Closed |
+| Inventory balance not disclosed in the filing | blank | blank | Open |
+| Inventory not applicable to an insurance business | blank | blank | Not obtainable |
 
 ## 3. The three statement classes
 
@@ -128,4 +135,4 @@ The Evidence Standard governs **how a claim is labelled**. The [six-part Evidenc
 
 ## Sources and version
 
-Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.2.
+Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.3.

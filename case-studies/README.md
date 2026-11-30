@@ -21,7 +21,7 @@ All cases here use the canonical [Evidence Standard](../docs/evidence-standard.m
 
 | # | Case | Status | Core method demonstrated |
 |---|---|---|---|
-| 01 | `01-public-company-qoe/` — Public-Information-Based QoE Screening | **Completed for three NYSE-listed companies**: SAP SE, Lemonade, Inc., Vipshop Holdings Limited | Six-part output standard, receivables/revenue gap, selected working capital days proxy, historical net liquidity, unquantifiable branch |
+| 01 | `01-public-company-qoe/` — Public-Information-Based QoE Screening | **Completed for three NYSE-listed companies**: SAP SE, Lemonade, Inc., Vipshop Holdings Limited | Six-part output standard, receivables/revenue gap, Selected Working-Capital Days Proxy (Two Annual Observations), historical net liquidity, unquantifiable branch |
 | 02 | `02-pharmaceutical-commercialization/` — Pharmaceutical commercialization | Planned | Channel governance, patient management, commercialization efficiency |
 | 03 | `03-marketplace-saas-unit-economics/` — Marketplace / SaaS unit economics | Planned | CAC, LTV, contribution margin, retention, revenue quality |
 

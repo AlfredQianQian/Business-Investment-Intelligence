@@ -21,20 +21,20 @@ All reported figures are **Verified Facts** as filed. Value Type and Statement C
 
 ## Claim → source map
 
-| Claim ID | Claim | Value Type | Statement Class | Source ID | Note |
+| Claim ID | Claim | Value Type | Statement Class | Evidence Gap | Source ID | Note |
 |---|---|---|---|---|
-| C001 | FY2025 revenue = CNY 105,919.546m; FY2024 = CNY 108,420.832m | Disclosed | Verified Fact | S001, S002 | `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax`; consolidated |
-| C002 | FY2025 net trade receivables = CNY 889.220m; FY2024 = CNY 915.158m | Disclosed | Verified Fact | S001, S002 | `us-gaap:AccountsReceivableNetCurrent` |
-| C003 | Revenue growth = −2.3%; receivable growth = −2.8%; gap = −0.5 pp | Derived | Verified Fact | S001, S002 | Formula in `../calculations.py` |
-| C004 | FY2025 operating cash flow = CNY 7,454.245m | Disclosed | Verified Fact | S001, S002 | `us-gaap:NetCashProvidedByUsedInOperatingActivities` |
-| C005 | FY2025 net profit = CNY 7,242.490m | Disclosed | Verified Fact | S001, S002 | `us-gaap:NetIncomeLoss` |
-| C006 | OCF / net profit = 1.03 | Derived | Verified Fact | S001, S002 | Formula in `../calculations.py` |
-| C007 | Selected Working Capital Days Proxy = −45.1d to −36.2d | Derived | Analytical Hypothesis | S001, S002 | Inventory-inclusive Proxy; two-year average-balance proxy for DSO + DIO − DPO |
-| C008 | Partial historical net liquidity = CNY 22,318.628m | Derived | Verified Fact | S001, S002 | Cash + short-term investments − short-term loans − operating lease liabilities |
-| C009 | Company states cash, equivalents and anticipated cash flows are sufficient for working-capital requirements | Disclosed | Company Claim | S001 | Statement verified; assertion not independently verified |
-| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; never an EBITDA adjustment |
-| C011 | Restricted cash of CNY 1,132.729m is excluded from the bridge | Disclosed | Verified Fact | S001, S002 | Treatment recorded explicitly |
-| C012 | Vipshop is listed on NYSE under ticker VIPS and files 20-F | Disclosed | Verified Fact | S003 | SEC submissions metadata |
+| C001 | FY2025 revenue = CNY 105,919.546m; FY2024 = CNY 108,420.832m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax`; consolidated |
+| C002 | FY2025 net trade receivables = CNY 889.220m; FY2024 = CNY 915.158m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:AccountsReceivableNetCurrent` |
+| C003 | Revenue growth = −2.3%; receivable growth = −2.8%; gap = −0.5 pp | Derived | Verified Fact | Closed | S001, S002 | Formula in `../calculations.py` |
+| C004 | FY2025 operating cash flow = CNY 7,454.245m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:NetCashProvidedByUsedInOperatingActivities` |
+| C005 | FY2025 net profit = CNY 7,242.490m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:NetIncomeLoss` |
+| C006 | OCF / net profit = 1.03 | Derived | Verified Fact | Closed | S001, S002 | Formula in `../calculations.py` |
+| C007 | Selected Working-Capital Days Proxy (Two Annual Observations) = −45.1d to −36.2d | Derived | Analytical Hypothesis | Closed | S001, S002 | Inventory-inclusive Proxy; two-year average-balance proxy for DSO + DIO − DPO |
+| C008 | Partial historical net liquidity = CNY 22,318.628m | Derived | Verified Fact | Closed | S001, S002 | Cash + short-term investments − short-term loans − operating lease liabilities |
+| C009 | Company states cash, equivalents and anticipated cash flows are sufficient for working-capital requirements | Disclosed | Company Claim | Closed | S001 | Statement verified; assertion not independently verified |
+| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | Closed | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; this mechanical result does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment |
+| C011 | Restricted cash of CNY 1,132.729m is excluded from the bridge | Disclosed | Verified Fact | Closed | S001, S002 | Treatment recorded explicitly |
+| C012 | Vipshop is listed on NYSE under ticker VIPS and files 20-F | Disclosed | Verified Fact | Closed | S003 | SEC submissions metadata |
 
 ## Conflicts and limitations
 
@@ -56,6 +56,6 @@ All reported figures are **Verified Facts** as filed. Value Type and Statement C
 ## Integrity notes
 
 - SEC XBRL companyfacts is a machine-readable representation of the same filing, not independent corroboration.
-- The selected working capital days proxy is historical and is not a transaction peg.
+- The Selected Working-Capital Days Proxy (Two Annual Observations) is historical and is not a transaction peg.
 - No fraud, misstatement or investment conclusion is asserted.
 - The bridge is historical and is not a closing net-debt adjustment.

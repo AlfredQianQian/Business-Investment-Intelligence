@@ -28,7 +28,7 @@ The filing provides consolidated statements and notes, but not the general ledge
 
 - Receivables growth below revenue growth is **not** proof of high revenue quality; it is only the absence of one common adverse signal.
 - No uncollectible rate is supplied by default. Any rate passed at runtime is an **ASSUMPTION**, not disclosed by SAP and not adopted as a finding.
-- `Selected Working Capital Days Proxy` is a historical proxy, **not** a transaction peg.
+- `Selected Working-Capital Days Proxy (Two Annual Observations)` is a historical proxy, **not** a transaction peg.
 - The net-liquidity bridge is historical, **not** a closing net-debt adjustment.
 - No fraud, misstatement or investment conclusion is asserted.
 
@@ -50,7 +50,7 @@ The filing provides consolidated statements and notes, but not the general ledge
 - **Evidence:** S001 consolidated income statement and balance sheet; S002 `ifrs-full:Revenue` and `ifrs-full:CurrentTradeReceivables`; EUR millions; consolidated; FY2024–FY2025.
 - **Analysis:** The divergence is consistent with stronger collection, timing of invoicing, currency translation, or mix. Without customer-level ageing and post-period receipts, it is **not** evidence of a revenue-quality problem. A negative deviation also does not establish understatement. (C003, GAP-01, GAP-02)
 - **Risk Level:** **Low** for the specific receivables-growth signal; the classification is based on the direction and size of the deviation, not on a conclusion about reported revenue.
-- **Financial Impact:** No impairment sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Impairment Sensitivity**, not an EBITDA adjustment. Any final adjustment still requires post-period collections and a supportable loss rate: *Not reasonably quantifiable based on available evidence*. (C010)
+- **Financial Impact:** No Illustrative Receivables Loss Sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Receivables Loss Sensitivity**, not an EBITDA adjustment. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. Any final adjustment still requires post-period collections and a supportable loss rate: *Not reasonably quantifiable based on available evidence*. (C010)
 - **Recommendation:** Obtain post-period collections and a customer-level ageing schedule before any EBITDA adjustment is considered. Confirm whether invoice timing, currency translation or contract-asset reclassification explains the movement.
 
 ### Finding 2 — profit versus operating cash flow
@@ -82,7 +82,7 @@ The filing provides consolidated statements and notes, but not the general ledge
 | Receivable days | Average current trade receivables / revenue × 365 | FY2024 64.7d; FY2025 59.6d | Annual-balance proxy |
 | Inventory days | Not applicable | n/a | No separate inventory balance in the selected filing |
 | Payable days | Average trade and other current payables / cost of sales × 365 | FY2024 74.5d; FY2025 80.8d | Broad payables proxy |
-| **Selected Working Capital Days Proxy** | Two-year distribution of DSO − DPO; Partial AR/AP Proxy | **−21.2d to −9.8d** | **Not full operating NWC. Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working-Capital Days Proxy (Two Annual Observations)** | Two-year distribution of DSO − DPO; Receivables + Payables Proxy | **−21.2d to −9.8d** | **Not full operating NWC. Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 

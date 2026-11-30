@@ -28,7 +28,7 @@ This case is a **screening based on public information**. Annual reports and exc
 - **Do not call this a full QoE due diligence**, a valuation, or an audit.
 - Receivables growth above revenue growth is a **risk signal that warrants investigation** — on its own it does **not** prove a revenue-quality problem.
 - Any sustainable-EBITDA bridge is **conditional on stated assumptions** and must be labelled as derived/assumed under the Evidence Standard.
-- A historical working-capital benchmark is a **Selected Working Capital Days Proxy**. Label it Partial AR/AP Proxy, Inventory-inclusive Proxy, or Full Operating NWC only when the evidence supports it. It is **not** a transaction peg.
+- A historical working-capital benchmark is a **Selected Working-Capital Days Proxy (Two Annual Observations)**. Label it Receivables + Payables Proxy, Inventory-inclusive Proxy, or Not Quantifiable. Full Operating NWC requires continuous 12-month evidence. It is **not** a transaction peg.
 - A net-debt bridge is **historical**, built from disclosed balances — **not** a closing net-debt adjustment.
 - No figure, source, or conclusion may assert fraud or misstatement.
 
@@ -65,7 +65,7 @@ This case is a **screening based on public information**. Annual reports and exc
 | [Adjustment 2 — assumed rate] | [amount] | **[assumption — basis stated]** | Analytical Hypothesis |
 | **Conditional sustainable EBITDA** | **[result]** | all lines traceable | Verified Fact or Analytical Hypothesis, by line |
 
-**Bridge caveat:** each adjustment is conditional. An uncollectible rate is optional, must be supplied explicitly, and must be labelled as an assumption. Calculate an Illustrative Impairment Sensitivity only for a positive receivables deviation; never treat it as disclosed data or an EBITDA adjustment. If a rate cannot be defended from public evidence, the line is not quantified and a GAP entry is opened.
+**Bridge caveat:** each adjustment is conditional. An uncollectible rate is optional, must be supplied explicitly, and must be labelled as an assumption. Calculate an Illustrative Receivables Loss Sensitivity only for a positive receivables deviation; never treat it as disclosed data or an EBITDA adjustment. If a rate cannot be defended from public evidence, the line is not quantified and a GAP entry is opened.
 
 ## 3. Selected working capital days proxy
 
@@ -74,7 +74,7 @@ This case is a **screening based on public information**. Annual reports and exc
 | Receivable days | 12-month data where available; annual average otherwise | [value] | [annual data is a proxy — label as derived] |
 | Inventory days | [method] | [value] | [same] |
 | Payable days | [method] | [value] | [same] |
-| **Selected Working Capital Days Proxy** | [historical distribution] | **[range]** | **Label the proxy scope. Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working-Capital Days Proxy (Two Annual Observations)** | [historical distribution] | **[range]** | **Label the proxy scope. Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments, and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 

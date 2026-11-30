@@ -95,4 +95,4 @@ Tasks involving the two generators are excluded from analytical scoring. Tooling
 | Blinded external review | Not started |
 | Comparative result | Not published |
 
-Last updated: 2026-11-30. Methodology source version: v1.1.2.
+Last updated: 2026-11-30. Methodology source version: v1.1.3.

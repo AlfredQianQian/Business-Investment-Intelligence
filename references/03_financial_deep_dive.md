@@ -69,6 +69,7 @@ Complete item by item by technique: red-flag indicator / evidence / severity / e
 - Non-recurring items: disposal gains, government grants, fair-value changes, litigation settlements.
 - Restate related-party transactions at arm's-length prices.
 - Add back missing recurring costs: social insurance / environmental compliance / warranties / SBC / maintenance capex.
+- Treat receivables deviation × an assumed loss rate as an Illustrative Receivables Loss Sensitivity. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. Keep it outside the EBITDA bridge unless ageing and post-period collections support an adjustment.
 - Produce a bridge table: "reported EBITDA → adjustments → sustainable EBITDA".
 
 ---

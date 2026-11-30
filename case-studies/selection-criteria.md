@@ -47,7 +47,7 @@ version: "1.0"
 1. A `financial-data.csv` containing only figures extracted from public filings, each tagged with source ID, period, currency, unit, and statement class.
 2. A `calculations.py` that recomputes every derived figure from that CSV — no hard-coded results — and prints the formula used.
 3. A `case.md` in which every material finding follows the six-part standard and every unquantifiable item is recorded as a GAP entry.
-4. A `Selected Working Capital Days Proxy` derived from historical data, labelled as Partial AR/AP, Inventory-inclusive, or Full Operating NWC according to the evidence. It is never presented as a transaction peg.
+4. A `Selected Working-Capital Days Proxy (Two Annual Observations)` derived from historical data, labelled as Partial AR/AP, Inventory-inclusive, or Full Operating NWC according to the evidence. It is never presented as a transaction peg.
 5. A historical net-debt bridge, with all debt-like items that cannot be confirmed from public data recorded as Unknowns.
 
 ## 5. Candidate record template
@@ -64,4 +64,4 @@ Record candidates below with a source and date. A candidate is not "selected" un
 
 ## Evidence boundary
 
-This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes, separate Value Type and Statement Class fields, and an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.2.
+This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes, separate Value Type and Statement Class fields, and an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.3.

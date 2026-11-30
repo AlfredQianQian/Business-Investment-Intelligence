@@ -29,7 +29,7 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 - Premium-receivable growth below revenue growth is **not** proof of collection quality.
 - The disclosed USD 4.1m allowance is an **accounting estimate**, not a disclosed uncollectible rate. No impairment sensitivity is calculated for the negative deviation.
 - No uncollectible rate is supplied by default. Any rate passed at runtime is an **ASSUMPTION** and is not adopted as a finding.
-- A Selected Working Capital Days Proxy is **Not reasonably quantifiable based on available evidence**.
+- A Selected Working-Capital Days Proxy (Two Annual Observations) is **Not reasonably quantifiable based on available evidence**.
 - No fraud, misstatement or investment conclusion is asserted.
 
 ## Quick Reference
@@ -50,7 +50,7 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 - **Evidence:** S001 consolidated statements and Note 4 accounting policies; S002 `us-gaap:Revenues`, `us-gaap:PremiumsReceivableAtCarryingValue` and allowance tag; USD millions; consolidated; FY2024–FY2025.
 - **Analysis:** The receivable balance grew more slowly than revenue, which does not support the common adverse signal of receivables outrunning revenue. However, the absolute receivable balance is large relative to quarterly revenue and the allowance is an estimate; without ageing and subsequent receipts, no collection-quality verdict is supportable. (C002–C004, GAP-01, GAP-02)
 - **Risk Level:** **Medium** for evidence sufficiency; the direction of the ratio is not adverse, but the insurance-specific receivable and negative OCF require separate evidence.
-- **Financial Impact:** No impairment sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Impairment Sensitivity**, not an EBITDA adjustment. The disclosed allowance is not used as a loss rate. (C010)
+- **Financial Impact:** No Illustrative Receivables Loss Sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Receivables Loss Sensitivity**, not an EBITDA adjustment. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. The disclosed allowance is not used as a loss rate. (C010)
 - **Recommendation:** Obtain policyholder-level ageing, subsequent collection history and the allowance roll-forward before any earnings-quality adjustment.
 
 ### Finding 2 — net loss versus operating cash flow
@@ -81,7 +81,7 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 | Receivable days | Average premiums receivable / revenue × 365 | Not quantifiable from the selected comparable-input set | Insurance receivable is not a direct analogue of trade receivables |
 | Inventory days | Not applicable | n/a | Insurance business |
 | Payable days | Not applicable | n/a | No comparable trade-payable balance selected |
-| **Selected Working Capital Days Proxy** | — | **Not reasonably quantifiable based on available evidence** | **Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working-Capital Days Proxy (Two Annual Observations)** | Not Quantifiable | **Not reasonably quantifiable based on available evidence** | **Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 

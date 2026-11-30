@@ -28,7 +28,7 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 
 - Close alignment between revenue and receivable growth is **not** proof of high revenue quality.
 - No uncollectible rate is supplied by default; impairment sensitivity is not calculated.
-- The Selected Working Capital Days Proxy is historical, **not** a transaction peg.
+- The Selected Working-Capital Days Proxy (Two Annual Observations) is historical, **not** a transaction peg.
 - The net-liquidity bridge is historical, **not** a closing net-debt adjustment.
 - No fraud, misstatement or investment conclusion is asserted.
 
@@ -36,7 +36,7 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 
 - **Business model:** platform/discount retail; product revenue plus marketplace/other revenue.
 - **Key screening signal:** FY2025 revenue fell **2.3%** and net trade receivables fell **2.8%**, a **−0.5 pp** deviation; OCF / net profit = **1.03**.
-- **Working capital:** Selected Working Capital Days Proxy **−45.1d to −36.2d** (inventory-inclusive).
+- **Working capital:** Selected Working-Capital Days Proxy (Two Annual Observations) **−45.1d to −36.2d** (Inventory-inclusive Proxy).
 - **Historical net liquidity:** **CNY 22,318.628m**, including short-term investments and excluding restricted cash.
 - **Last source check:** 2026-11-30.
 - **Canonical source:** [FY2025 20-F, accession 0001104659-26-044015](https://www.sec.gov/Archives/edgar/data/1529192/000110465926044015/vips-20251231x20f.htm).
@@ -49,7 +49,7 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 - **Evidence:** S001 consolidated income statement and balance sheet; S002 `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax` and `us-gaap:AccountsReceivableNetCurrent`; CNY millions; consolidated; FY2024–FY2025.
 - **Analysis:** The close alignment is consistent with receivables moving with sales, but it does not validate cut-off, customer concentration or collectability. Platform settlement timing can also compress receivable days. (C002, C003, GAP-01, GAP-02)
 - **Risk Level:** **Low** for the specific growth-gap signal; classification is based on the small deviation, not on a broader conclusion about revenue quality.
-- **Financial Impact:** No impairment sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Impairment Sensitivity**, not an EBITDA adjustment. (C010)
+- **Financial Impact:** No Illustrative Receivables Loss Sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Receivables Loss Sensitivity**, not an EBITDA adjustment. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. (C010)
 - **Recommendation:** Obtain post-period collections and merchant/customer-level ageing before considering any adjustment.
 
 ### Finding 2 — profit versus operating cash flow
@@ -81,7 +81,7 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 | Receivable days | Average net trade receivables / revenue × 365 | FY2024 2.9d; FY2025 3.1d | Annual-balance proxy |
 | Inventory days | Average inventory / cost of revenue × 365 | FY2024 23.5d; FY2025 22.8d | Annual-balance proxy |
 | Payable days | Average accounts payable / cost of revenue × 365 | FY2024 71.4d; FY2025 62.1d | Annual-balance proxy |
-| **Selected Working Capital Days Proxy** | Two-year distribution of DSO + DIO − DPO; Inventory-inclusive Proxy | **−45.1d to −36.2d** | **Not full operating NWC. Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working-Capital Days Proxy (Two Annual Observations)** | Two-year distribution of DSO + DIO − DPO; Inventory-inclusive Proxy | **−45.1d to −36.2d** | **Not full operating NWC. Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 

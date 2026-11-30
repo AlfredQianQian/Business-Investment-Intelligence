@@ -32,7 +32,7 @@
 - Reported EBITDA rose from RMB 38.2m to RMB 52.3m over FY2022–FY2024, while operating cash flow fell to RMB 16.1m in FY2024.
 - Receivables grew 27.6% against revenue growth of 12.7%, a gap of 14.9 percentage points (illustrative management accounts).
 - **Risk Level:** High — revenue-quality flag requiring a post-period collection test.
-- **Financial Impact:** Excess receivables = FY2024 closing AR RMB 97.5m less AR implied by revenue growth (FY2023 AR RMB 76.4m x 1.127 = RMB 86.1m) = RMB 11.4m. If 15% of that excess is uncollectible, EBITDA is overstated by approximately RMB 1.7m (illustrative).
+- **Financial Impact:** Excess receivables = FY2024 closing AR RMB 97.5m less AR implied by revenue growth (FY2023 AR RMB 76.4m x 1.127 = RMB 86.1m) = RMB 11.4m. At an explicitly supplied 15% assumption, the Illustrative Receivables Loss Sensitivity is approximately RMB 1.7m. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. No EBITDA adjustment is recorded until ageing and collection results are verified.
 - **Recommendation:** Make the collection test a completion condition; hold back part of consideration.
 
 ## 5. Cash Flow and Valuation

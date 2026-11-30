@@ -4,7 +4,7 @@ description: "How an AI agent separates disclosed data, derived figures, and ass
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.2"
+source_version: "1.1.3"
 ---
 
 # Evidence-Based Analysis for AI Agents
@@ -29,9 +29,11 @@ Every number in an analysis must belong to exactly one of three classes. Mixing 
 |---|---|---|---|
 | **Disclosed data** | A figure stated in a source document | Source, period, currency, unit, consolidation scope | "FY2024 revenue was RMB 76.4m (FY2024 statements, consolidated, RMB, FY2024)." |
 | **Derived figure** | A figure computed from disclosed data | The formula and the inputs used | "Excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m." |
-| **Assumption** | An input chosen by the analyst, not observed | The basis for the choice and its uncertainty | "At an assumed 15% uncollectible rate, EBITDA is overstated by approximately RMB 1.7m." |
+| **Assumption** | An input chosen by the analyst, not observed | The basis for the choice and its uncertainty | "At an assumed 15% uncollectible rate, the illustrative receivables loss sensitivity is approximately RMB 1.7m. This mechanical result does not establish an allowance shortfall, EBITDA overstatement, or a QoE adjustment." |
 
-The distinction matters because the classes carry different confidence. A disclosed figure can be verified against a filing. A derived figure can be recomputed. An assumption can only be defended — and must therefore be labelled so a reviewer can replace it.
+These three data categories are one classification axis. They run alongside the three statement classes in the canonical [Evidence Standard](evidence-standard.md): Verified Fact, Company Claim and Analytical Hypothesis. A number can be a derived input and still support a Verified Fact when the arithmetic is reproducible. It becomes an Analytical Hypothesis when the calculation depends on a judgement about scope or cause. Evidence gap status is a third axis and is never written into `statement_class`.
+
+The distinction matters because the axes carry different confidence. A disclosed figure can be verified against a filing. A derived figure can be recomputed. An assumption can only be defended, and must be labelled so a reviewer can replace it.
 
 Two related rules apply before any number is compared:
 
@@ -57,7 +59,7 @@ All figures below are **hypothetical** and illustrate format, not a real company
 
 > *Incomplete:* "Receivables grew faster than revenue, which is a risk."
 
-> *Compliant:* "Receivables grew 27.6% in FY2024 against revenue growth of 12.7%, a gap of 14.9 percentage points, while operating cash flow fell to RMB 16.1m (source: FY2024 financial statements, consolidated, RMB). Excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m; at an assumed 15% uncollectible rate, EBITDA is overstated by approximately RMB 1.7m (**Risk Level: High; Financial Impact**). Require a post-period collection test as a completion condition, with a holdback or indemnity (**Recommendation**). The 15% rate is an assumption, not disclosed data; the adjustment is provisional until collection results are verified."
+> *Compliant:* "Receivables grew 27.6% in FY2024 against revenue growth of 12.7%, a gap of 14.9 percentage points, while operating cash flow fell to RMB 16.1m (source: FY2024 financial statements, consolidated, RMB). Excess receivables = RMB 97.5m − (RMB 76.4m × 1.127) = RMB 11.4m. At an explicitly assumed 15% uncollectible rate, the Illustrative Receivables Loss Sensitivity is approximately RMB 1.7m. This mechanical sensitivity does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment (**Risk Level: High; Financial Impact**). Require a post-period collection test as a completion condition, with a holdback or indemnity (**Recommendation**). The 15% rate is an assumption, not disclosed data. No EBITDA adjustment is recorded until ageing and collection evidence are verified."
 
 The compliant version is five sentences longer, but it is checkable: the reader can recompute the gap, recompute the excess receivables, replace the assumption, and act on the recommendation.
 
@@ -98,6 +100,6 @@ The standard structures claims; it does not verify them. An agent following ever
 
 ## Sources and version
 
-Canonical implementation: `references/04_data_discipline.md` (data red lines §1, entity and period verification §2, narrative proportionality §3, Evidence Output Standard §4, analytical discipline §5), with routing and data-integrity rules in `SKILL.md`. All worked figures come from `examples/` and are hypothetical. Methodology source version: v1.1.2.
+Canonical implementation: `references/04_data_discipline.md` (data red lines §1, entity and period verification §2, narrative proportionality §3, Evidence Output Standard §4, analytical discipline §5), with routing and data-integrity rules in `SKILL.md`. All worked figures come from `examples/` and are hypothetical. Methodology source version: v1.1.3.
 
 Companion pages: [Six-Stage Analysis](six-stage-analysis.md) · [Quality of Earnings](quality-of-earnings.md) · [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md)

@@ -4,7 +4,7 @@ description: "Methodology hub for an evidence-driven agent skill covering commer
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.2"
+source_version: "1.1.3"
 ---
 
 # Business & Investment Intelligence — Documentation
@@ -56,7 +56,7 @@ The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Inte
 
 | Case | Status | Method demonstrated |
 |---|---|---|
-| [Public-Information-Based QoE Screening](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe) | Completed for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited | Six-part findings, receivables/revenue gap, selected working capital days proxy, historical net liquidity, unquantifiable branch |
+| [Public-Information-Based QoE Screening](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe) | Completed for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited | Six-part findings, receivables/revenue gap, Selected Working-Capital Days Proxy (Two Annual Observations), historical net liquidity, unquantifiable branch |
 | Pharmaceutical Commercialization | Planned | Channel governance, patient management, revenue realization |
 | Marketplace / SaaS Unit Economics | Planned | CAC/LTV, contribution margin, retention, revenue quality |
 

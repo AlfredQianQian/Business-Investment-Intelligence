@@ -4,6 +4,24 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-30
+
+### Fixed
+
+- `calculations.py` and the worked examples now use `Illustrative Receivables Loss Sensitivity`. The script requires an explicit uncollectible-rate assumption, calculates a scenario only for a positive receivables deviation, and states that the mechanical result does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment. `docs/quality-of-earnings.md`, `docs/evidence-based-analysis.md`, `docs/methodology-overview.md`, `references/03_financial_deep_dive.md`, `references/04_data_discipline.md`, `README.md` and the sample report assets were updated with the same wording.
+- The evidence model now uses three independent axes: `value_type` (`Disclosed` / `Derived` / `Assumption`), `statement_class` (`Verified Fact` / `Company Claim` / `Analytical Hypothesis`) and `evidence_gap` (`Open` / `Closed` / `Not obtainable`). All three case CSVs and source registers follow the model. Unquantified rows leave the first two fields blank instead of writing `Not disclosed` into `statement_class`.
+- `docs/evidence-based-analysis.md` now states that data categories and statement classes are two classification axes, not competing evidence standards.
+- Working-capital naming is now `Selected Working-Capital Days Proxy (Two Annual Observations)`. Cases label SAP as `Receivables + Payables Proxy`, Vipshop as `Inventory-inclusive Proxy`, and Lemonade as `Not Quantifiable`. The output states that this is not a Normalised NWC Reference.
+
+### Added
+
+- GitHub Pages is configured from `main/docs`, with `jekyll-sitemap` enabled. `llms.txt` now uses canonical Pages URLs for methodology pages, and `README.md` links to the published site.
+- The calculation tests now verify the three evidence axes in every CSV row and assert the exact receivables-loss and working-capital terminology.
+
+### Changed
+
+- `docs/evidence-standard.md` is version 1.3 and defines the three-axis model. Version metadata across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields and benchmark source notes is aligned to v1.1.3. The v1.1.3 tag and GitHub Release are created from this commit.
+
 ## [1.1.2] - 2026-11-30
 
 ### Fixed

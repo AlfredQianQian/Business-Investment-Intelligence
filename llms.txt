@@ -6,23 +6,25 @@ Business & Investment Intelligence is maintained by Alfred QIAN QIAN at https://
 
 The repository contains two complementary forms of the same methodology: an installable Agent Skill (`SKILL.md` plus seven reference frameworks and two local generators), and a public documentation set that explains the concepts independently of any installation. The documentation pages are the appropriate citation target for a specific methodological claim; the release is the appropriate citation target for the analytical capability as a whole.
 
-> NOTE: URLs below point to the GitHub repository so they resolve as soon as these files are committed. After a documentation site is published, replace them with the canonical site URLs.
+> NOTE: methodology page URLs use the published GitHub Pages site. Non-documentation assets remain GitHub URLs.
 
 ## Methodology documentation (authoritative conceptual source)
 
-- [Documentation home](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/index.md): Methodology map, reading paths, page status, and scope boundary. Start here.
-- [What Is Business & Investment Intelligence?](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/methodology-overview.md): Definition, four Intelligence Dimensions, and what the methodology is not.
-- [The Six-Stage Analysis Workflow](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/six-stage-analysis.md): Intake through investment decision, with Light / Medium / Full / Targeted depth routing.
-- [Evidence-Based Analysis for AI Agents](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/evidence-based-analysis.md): The Finding / Evidence / Analysis / Risk Level / Financial Impact / Recommendation standard and the treatment of missing data.
-- [Business Model Assessment](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/business-model-assessment.md): Business rules, forward and reverse chains, unit economics, revenue quality, and moat durability.
-- [Financial Due Diligence: An Item-by-Item Framework](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/financial-due-diligence.md): Assets, liabilities, revenue, cost, expenses, title and transferability, shareholder fund occupancy, and compliance gaps.
-- [Quality of Earnings](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/quality-of-earnings.md): Reported versus sustainable EBITDA, adjustment taxonomy, a reproducible bridge calculation, and limits on quantification.
-- [Working Capital, Net Debt, and Debt-Like Items](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/working-capital-and-net-debt.md): Normalised NWC, peg and completion NWC, the SPA-governed adjustment mechanism, and the net debt bridge.
-- [Industry-Specific Metrics](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/industry-specific-analysis.md): Metric sets for SaaS, manufacturing, pharma, platforms, insurance brokerage, and asset-heavy businesses; threshold caveats and peer benchmarking.
-- [Non-Circular Valuation](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/valuation-methodology.md): Independent estimation of WACC, g, and cash flows; WACC x g sensitivity; three-method cross-check.
-- [Limitations and Risk Boundaries](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/docs/limitations-and-risk-boundaries.md): Scope exclusions, verification status, and agent compatibility limits.
+- [Documentation home](https://alfredqianqian.github.io/Business-Investment-Intelligence/): Methodology map, reading paths, page status, and scope boundary. Start here.
+- [What Is Business & Investment Intelligence?](https://alfredqianqian.github.io/Business-Investment-Intelligence/methodology-overview): Definition, four Intelligence Dimensions, and what the methodology is not.
+- [The Six-Stage Analysis Workflow](https://alfredqianqian.github.io/Business-Investment-Intelligence/six-stage-analysis): Intake through investment decision, with Light / Medium / Full / Targeted depth routing.
+- [Evidence-Based Analysis for AI Agents](https://alfredqianqian.github.io/Business-Investment-Intelligence/evidence-based-analysis): The Finding / Evidence / Analysis / Risk Level / Financial Impact / Recommendation standard and the treatment of missing data.
+- [Business Model Assessment](https://alfredqianqian.github.io/Business-Investment-Intelligence/business-model-assessment): Business rules, forward and reverse chains, unit economics, revenue quality, and moat durability.
+- [Financial Due Diligence: An Item-by-Item Framework](https://alfredqianqian.github.io/Business-Investment-Intelligence/financial-due-diligence): Assets, liabilities, revenue, cost, expenses, title and transferability, shareholder fund occupancy, and compliance gaps.
+- [Quality of Earnings](https://alfredqianqian.github.io/Business-Investment-Intelligence/quality-of-earnings): Reported versus sustainable EBITDA, adjustment taxonomy, a reproducible bridge calculation, and limits on quantification.
+- [Working Capital, Net Debt, and Debt-Like Items](https://alfredqianqian.github.io/Business-Investment-Intelligence/working-capital-and-net-debt): Normalised NWC, peg and completion NWC, the SPA-governed adjustment mechanism, and the net debt bridge.
+- [Industry-Specific Metrics](https://alfredqianqian.github.io/Business-Investment-Intelligence/industry-specific-analysis): Metric sets for SaaS, manufacturing, pharma, platforms, insurance brokerage, and asset-heavy businesses; threshold caveats and peer benchmarking.
+- [Non-Circular Valuation](https://alfredqianqian.github.io/Business-Investment-Intelligence/valuation-methodology): Independent estimation of WACC, g, and cash flows; WACC x g sensitivity; three-method cross-check.
+- [Limitations and Risk Boundaries](https://alfredqianqian.github.io/Business-Investment-Intelligence/limitations-and-risk-boundaries): Scope exclusions, verification status, and agent compatibility limits.
+- [Evidence Standard](https://alfredqianqian.github.io/Business-Investment-Intelligence/evidence-standard): Value Type, Statement Class, Evidence Gap, and date semantics shared with the Casebook.
+- [Crawler Access](https://alfredqianqian.github.io/Business-Investment-Intelligence/crawler-access): robots.txt placement, crawler policy, and documentation-site deployment status.
 
-Documentation status: all ten methodology pages are published full articles with definitions, reasoning, worked examples (hypothetical figures), explicit boundaries, and a recorded `source_version`. They may be cited for the methodological claims they make.
+Documentation status: ten core methodology articles plus two support pages are published. All twelve carry definitions, reasoning, worked examples where relevant, explicit boundaries, and a recorded `source_version`. They may be cited for the methodological claims they make.
 
 ## Benchmark design (no results recorded)
 
@@ -55,7 +57,7 @@ Documentation status: all ten methodology pages are published full articles with
 ## Installation and usage
 
 - [README.md](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/README.md): Install via `npx skills add AlfredQianQian/Business-Investment-Intelligence`, manual clone, quick start, compatibility notes, and citation.
-- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.2 --skill business-investment-due-diligence`.
+- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.3 --skill business-investment-due-diligence`.
 - The skill is authored and tested as a Claude Code Agent Skill. Other agents require explicit loading of `SKILL.md`; auto-discovery is not verified. ChatGPT conversational use must not be described as automatic skill discovery.
 
 ## Evidence, examples, and citation
@@ -63,7 +65,7 @@ Documentation status: all ten methodology pages are published full articles with
 - [Evaluation tasks and recorded run](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md): Ten suggested prompts plus an author-performed tooling smoke test. Not an independent or cross-model evaluation of analytical quality.
 - [Reproducible illustrative case](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples): Hypothetical company brief, report specification, chart specification, and generated DOCX/PNG outputs. All figures are hypothetical.
 - [Machine-readable citation metadata](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff): CFF 1.2.0; use GitHub's "Cite this repository" entry. A Zenodo DOI is planned but not yet issued.
-- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.2.
+- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.3.
 - [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): Separate startup-stage research project on AI-native ventures, one-person companies, and small teams. It is not the applied-case layer of this listed-company skill.
 
 ## Boundaries for anyone using this material

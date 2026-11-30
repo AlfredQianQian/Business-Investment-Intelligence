@@ -21,19 +21,19 @@ All reported figures are **Verified Facts** as filed. Value Type and Statement C
 
 ## Claim → source map
 
-| Claim ID | Claim | Value Type | Statement Class | Source ID | Note |
+| Claim ID | Claim | Value Type | Statement Class | Evidence Gap | Source ID | Note |
 |---|---|---|---|---|
-| C001 | FY2025 revenue = EUR 36,800m; FY2024 = EUR 34,176m | Disclosed | Verified Fact | S001, S002 | `ifrs-full:Revenue`; consolidated |
-| C002 | FY2025 current trade receivables = EUR 5,790m; FY2024 = EUR 6,231m | Disclosed | Verified Fact | S001, S002 | `ifrs-full:CurrentTradeReceivables` |
-| C003 | Revenue growth = 7.7%; receivables growth = −7.1%; gap = −14.8 pp | Derived | Verified Fact | S001, S002 | Formula in `../calculations.py` |
-| C004 | FY2025 operating cash flow = EUR 9,156m | Disclosed | Verified Fact | S001, S002 | `ifrs-full:CashFlowsFromUsedInOperatingActivities` |
-| C005 | FY2025 profit = EUR 7,326m | Disclosed | Verified Fact | S001, S002 | `ifrs-full:ProfitLoss` |
-| C006 | OCF / profit = 1.25 | Derived | Verified Fact | S001, S002 | Formula in `../calculations.py` |
-| C007 | Selected Working Capital Days Proxy: −21.2d to −9.8d | Derived | Analytical Hypothesis | S001, S002 | Partial AR/AP Proxy; two-year average-balance proxy; inventory not separately disclosed |
-| C008 | Historical net liquidity including leases = EUR 1,697m | Derived | Verified Fact | S001, S002 | Cash + current investments − financial debt − lease liabilities |
-| C009 | SAP applies a simplified ECL approach using a provision matrix | Disclosed | Company Claim | S001 | Accounting-policy statement; not a verification of collection outcomes |
-| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; never an EBITDA adjustment |
-| C011 | SAP SE is listed on NYSE under ticker SAP and files 20-F | Disclosed | Verified Fact | S003 | SEC submissions metadata |
+| C001 | FY2025 revenue = EUR 36,800m; FY2024 = EUR 34,176m | Disclosed | Verified Fact | Closed | S001, S002 | `ifrs-full:Revenue`; consolidated |
+| C002 | FY2025 current trade receivables = EUR 5,790m; FY2024 = EUR 6,231m | Disclosed | Verified Fact | Closed | S001, S002 | `ifrs-full:CurrentTradeReceivables` |
+| C003 | Revenue growth = 7.7%; receivables growth = −7.1%; gap = −14.8 pp | Derived | Verified Fact | Closed | S001, S002 | Formula in `../calculations.py` |
+| C004 | FY2025 operating cash flow = EUR 9,156m | Disclosed | Verified Fact | Closed | S001, S002 | `ifrs-full:CashFlowsFromUsedInOperatingActivities` |
+| C005 | FY2025 profit = EUR 7,326m | Disclosed | Verified Fact | Closed | S001, S002 | `ifrs-full:ProfitLoss` |
+| C006 | OCF / profit = 1.25 | Derived | Verified Fact | Closed | S001, S002 | Formula in `../calculations.py` |
+| C007 | Selected Working-Capital Days Proxy (Two Annual Observations): −21.2d to −9.8d | Derived | Analytical Hypothesis | Closed | S001, S002 | Receivables + Payables Proxy; two-year average-balance proxy; inventory not separately disclosed |
+| C008 | Historical net liquidity including leases = EUR 1,697m | Derived | Verified Fact | Closed | S001, S002 | Cash + current investments − financial debt − lease liabilities |
+| C009 | SAP applies a simplified ECL approach using a provision matrix | Disclosed | Company Claim | Closed | S001 | Accounting-policy statement; not a verification of collection outcomes |
+| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | Closed | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; this mechanical result does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment |
+| C011 | SAP SE is listed on NYSE under ticker SAP and files 20-F | Disclosed | Verified Fact | Closed | S003 | SEC submissions metadata |
 
 ## Conflicts and restatements
 

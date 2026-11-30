@@ -3,8 +3,11 @@
 
 Design rules:
 - All input figures are read from a company financial-data.csv. No result is hard-coded.
+- CSV rows carry three independent axes: value_type, statement_class and evidence_gap.
 - Missing values are reported as evidence gaps, never filled with estimates.
 - The uncollectible rate is an explicit ASSUMPTION supplied at runtime, not data.
+- A positive receivables deviation may produce an illustrative receivables loss
+  sensitivity. It never becomes an EBITDA adjustment without ageing and collection evidence.
 - Every derived figure prints the formula, source IDs and statement classes used.
 - This is a screening device. It is not an audit, valuation or full QoE diligence.
 
@@ -15,7 +18,7 @@ Usage:
     python calculations.py --company Lemonade --data lemonade/financial-data.csv \
         --period FY2025 --receivables-metric premiums_receivable
 
-    The optional --uncollectible-rate activates an illustrative impairment
+    The optional --uncollectible-rate activates an illustrative receivables loss
     sensitivity, and only when the receivables deviation is positive.
 """
 
@@ -26,21 +29,45 @@ import sys
 from pathlib import Path
 
 GAP_TEXT = "Not reasonably quantifiable based on available evidence"
+VALUE_TYPES = {"", "Disclosed", "Derived", "Assumption"}
+STATEMENT_CLASSES = {"", "Verified Fact", "Company Claim", "Analytical Hypothesis"}
+GAP_STATUSES = {"", "Open", "Closed", "Not obtainable"}
 
 
 def load_spec(path):
     rows = {}
     with open(path, newline="", encoding="utf-8-sig") as fh:
-        for row in csv.DictReader(fh):
+        reader = csv.DictReader(fh)
+        required = {"metric", "period", "value", "currency", "unit", "source_id",
+                    "value_type", "statement_class", "evidence_gap"}
+        missing_cols = required - set(reader.fieldnames or [])
+        if missing_cols:
+            sys.exit(f"ERROR: CSV missing columns: {', '.join(sorted(missing_cols))}")
+        for row in reader:
             key = (row["metric"].strip(), row["period"].strip())
             raw = (row["value"] or "").strip()
+            value_type = row["value_type"].strip()
+            statement_class = row["statement_class"].strip()
+            gap_status = row["evidence_gap"].strip()
+            if value_type not in VALUE_TYPES:
+                sys.exit(f"ERROR: invalid value_type {value_type!r} at {key}")
+            if statement_class not in STATEMENT_CLASSES:
+                sys.exit(f"ERROR: invalid statement_class {statement_class!r} at {key}")
+            if gap_status not in GAP_STATUSES:
+                sys.exit(f"ERROR: invalid evidence_gap {gap_status!r} at {key}")
+            if raw and (value_type != "Disclosed" or statement_class != "Verified Fact"):
+                sys.exit(f"ERROR: populated row {key} must be Disclosed / Verified Fact")
+            if not raw and statement_class:
+                sys.exit(f"ERROR: unquantified row {key} must not carry a statement class")
             rows[key] = {
                 "value": float(raw) if raw else None,
                 "currency": row["currency"].strip(),
                 "unit": row["unit"].strip(),
                 "scope": row["consolidation_scope"].strip(),
                 "source": row["source_id"].strip(),
-                "statement_class": row["statement_class"].strip(),
+                "value_type": value_type,
+                "statement_class": statement_class,
+                "evidence_gap": gap_status,
                 "notes": row.get("notes", "").strip(),
             }
     return rows
@@ -148,16 +175,21 @@ def main():
         print(f"  Deviation            = {ar_cur} - {implied_ar:.2f} = "
               f"{receivables_deviation:.2f} {currency} {unit}")
         if receivables_deviation > 0:
+            print(f"  Positive receivables deviation: {receivables_deviation:.2f} {currency} {unit}")
             if args.uncollectible_rate is None:
-                print("  Illustrative impairment sensitivity not calculated: no uncollectible rate supplied.")
+                print("  Illustrative Receivables Loss Sensitivity: NOT CALCULATED. "
+                      "An explicit assumption is required.")
             else:
                 sensitivity = receivables_deviation * args.uncollectible_rate
-                print(f"  Illustrative Impairment Sensitivity = {receivables_deviation:.2f} x "
-                      f"{pct(args.uncollectible_rate)} = {sensitivity:.2f} {currency} {unit} "
-                      "[ASSUMPTION-BASED; NOT an EBITDA adjustment]")
+                print(f"  Illustrative Receivables Loss Sensitivity = "
+                      f"{receivables_deviation:.2f} x {pct(args.uncollectible_rate)} = "
+                      f"{sensitivity:.2f} {currency} {unit} "
+                      "[illustrative scenario under the selected assumption]")
+            print("  This mechanical sensitivity does not establish actual uncollectibility, "
+                  "an allowance shortfall, EBITDA overstatement, or a QoE adjustment.")
         else:
             print("  No positive receivables excess under this revenue-growth proxy. "
-                  "Impairment sensitivity: N/A.")
+                  "Illustrative Receivables Loss Sensitivity: N/A.")
         print(f"  Provenance: {provenance(rows, ['revenue', rec_metric], cur)}; "
               f"prior period {provenance(rows, ['revenue', rec_metric], prev)}")
         print("  Boundary: a positive deviation is a screening signal; a negative deviation is a "
@@ -203,11 +235,11 @@ def main():
         has_dpo = all(value_of(rows, "accounts_payable", y) is not None and value_of(rows, "cost_of_sales", y)
                       for y in wc_years + [prior_period(prev)])
         if has_dio and has_dpo:
-            proxy_label = "Inventory-inclusive Proxy (DSO + DIO - DPO)"
+            proxy_label = "Inventory-inclusive Proxy"
         elif has_dpo:
-            proxy_label = "Partial AR/AP Proxy (DSO - DPO)"
+            proxy_label = "Receivables + Payables Proxy"
         else:
-            proxy_label = "Partial AR Proxy (DSO only)"
+            proxy_label = "Not Quantifiable"
         for year in wc_years:
             base = prior_period(year)
             avg_ar = (value_of(rows, rec_metric, base) + value_of(rows, rec_metric, year)) / 2
@@ -232,14 +264,17 @@ def main():
             observations.append((year, nwc_days, parts))
             print(f"  {year}: " + "; ".join(parts) + f"; selected days={nwc_days:.1f}d")
         vals = [x[1] for x in observations]
-        print(f"  Selected Working Capital Days Proxy = {min(vals):.1f}d to {max(vals):.1f}d "
-              f"(two annual observations, average-balance proxy; {proxy_label})")
-        print("  Boundary: this is not full operating NWC unless every material operating current "
-              "asset and liability is supported. It is NOT a transaction peg; no SPA mechanism or "
-              "closing settlement is available.")
+        print(f"  Selected Working-Capital Days Proxy (Two Annual Observations) = "
+              f"{min(vals):.1f}d to {max(vals):.1f}d "
+              f"(average-balance proxy; {proxy_label})")
+        print("  Boundary: this is a public-data screening proxy, not a Normalised NWC Reference. "
+              "Normalisation requires continuous 12-month data with seasonality and one-off "
+              "adjustments. It is NOT a transaction peg; no SPA mechanism or closing settlement "
+              "is available.")
         print(f"  Provenance: {provenance(rows, ['revenue', 'cost_of_sales', rec_metric], cur)}")
     else:
-        gaps.append(f"Selected working capital days proxy {cur}: required annual inputs incomplete")
+        gaps.append(f"Selected Working-Capital Days Proxy {cur}: required annual inputs incomplete")
+        print("  Selected Working-Capital Days Proxy (Two Annual Observations): Not Quantifiable")
         print(f"  {GAP_TEXT}. Required revenue/COGS/receivable/payable balances are incomplete or not applicable.")
 
     # ---- 4. Historical net-debt / net-liquidity bridge ---------------------

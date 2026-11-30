@@ -21,20 +21,20 @@ All reported figures are **Verified Facts** as filed. Value Type and Statement C
 
 ## Claim → source map
 
-| Claim ID | Claim | Value Type | Statement Class | Source ID | Note |
+| Claim ID | Claim | Value Type | Statement Class | Evidence Gap | Source ID | Note |
 |---|---|---|---|---|
-| C001 | FY2025 revenue = USD 737.9m; FY2024 = USD 526.5m | Disclosed | Verified Fact | S001, S002 | `us-gaap:Revenues`; consolidated |
-| C002 | FY2025 premiums receivable = USD 402.3m; FY2024 = USD 301.2m | Disclosed | Verified Fact | S001, S002 | `us-gaap:PremiumsReceivableAtCarryingValue` |
-| C003 | Revenue growth = 40.2%; receivable growth = 33.6%; gap = −6.6 pp | Derived | Verified Fact | S001, S002 | Formula in `../calculations.py` |
-| C004 | Premium-receivable allowance = USD 4.1m at 2025-12-31 | Disclosed | Verified Fact | S001, S002 | Disclosed accounting estimate |
-| C005 | FY2025 operating cash outflow = USD 16.5m | Disclosed | Verified Fact | S001, S002 | `us-gaap:NetCashProvidedByUsedInOperatingActivities` |
-| C006 | FY2025 net loss = USD 165.5m | Disclosed | Verified Fact | S001, S002 | `us-gaap:NetIncomeLoss` |
-| C007 | OCF / net-loss magnitude = 0.10 | Derived | Verified Fact | S001, S002 | Not a conventional cash-conversion ratio |
-| C008 | Partial historical net liquidity = USD 200.6m | Derived | Verified Fact | S001, S002 | Cash − line of credit − lease liabilities − accrued interest |
-| C009 | Premium receivable is reported net of allowance; allowance review considers outstanding amounts, collection period and creditworthiness | Disclosed | Company Claim | S001 | Accounting-policy statement; capability not independently verified |
-| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; never an EBITDA adjustment |
-| C011 | Working-capital day range is not quantifiable from the selected filing | Unknown | Evidence Gap Register | S001 | No comparable cost-of-sales/inventory/trade-payable set |
-| C012 | Lemonade, Inc. is listed on NYSE under ticker LMND and files 10-K | Disclosed | Verified Fact | S003 | SEC submissions metadata |
+| C001 | FY2025 revenue = USD 737.9m; FY2024 = USD 526.5m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:Revenues`; consolidated |
+| C002 | FY2025 premiums receivable = USD 402.3m; FY2024 = USD 301.2m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:PremiumsReceivableAtCarryingValue` |
+| C003 | Revenue growth = 40.2%; receivable growth = 33.6%; gap = −6.6 pp | Derived | Verified Fact | Closed | S001, S002 | Formula in `../calculations.py` |
+| C004 | Premium-receivable allowance = USD 4.1m at 2025-12-31 | Disclosed | Verified Fact | Closed | S001, S002 | Disclosed accounting estimate |
+| C005 | FY2025 operating cash outflow = USD 16.5m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:NetCashProvidedByUsedInOperatingActivities` |
+| C006 | FY2025 net loss = USD 165.5m | Disclosed | Verified Fact | Closed | S001, S002 | `us-gaap:NetIncomeLoss` |
+| C007 | OCF / net-loss magnitude = 0.10 | Derived | Verified Fact | Closed | S001, S002 | Not a conventional cash-conversion ratio |
+| C008 | Partial historical net liquidity = USD 200.6m | Derived | Verified Fact | Closed | S001, S002 | Cash − line of credit − lease liabilities − accrued interest |
+| C009 | Premium receivable is reported net of allowance; allowance review considers outstanding amounts, collection period and creditworthiness | Disclosed | Company Claim | Closed | S001 | Accounting-policy statement; capability not independently verified |
+| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | Closed | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; this mechanical result does not establish actual uncollectibility, an allowance shortfall, EBITDA overstatement, or a QoE adjustment |
+| C011 | Working-capital day range is not quantifiable from the selected filing | Unknown | Evidence Gap Register | Open | S001 | No comparable cost-of-sales/inventory/trade-payable set |
+| C012 | Lemonade, Inc. is listed on NYSE under ticker LMND and files 10-K | Disclosed | Verified Fact | Closed | S003 | SEC submissions metadata |
 
 ## Conflicts and limitations
 

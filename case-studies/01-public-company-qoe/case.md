@@ -39,12 +39,12 @@ The set intentionally mixes IFRS and US GAAP, SaaS, insurance and platform econo
 | Receivable growth | −7.1% | +33.6% | −2.8% |
 | Receivable–revenue gap | −14.8 pp | −6.6 pp | −0.5 pp |
 | OCF / profit | 1.25 | 0.10* | 1.03 |
-| Selected Working Capital Days Proxy | −21.2d to −9.8d† | Not quantifiable | −45.1d to −36.2d |
+| Selected Working-Capital Days Proxy (Two Annual Observations) | −21.2d to −9.8d† | Not Quantifiable | −45.1d to −36.2d |
 | Partial historical net liquidity | 1,697.00 | 200.60 | 22,318.628 |
 | Primary screening read | No adverse receivable signal | Cash-flow negative despite growth; evidence gaps remain | Close alignment; cash covers profit |
 
 \* Both OCF and net profit are negative; this is the OCF/net-loss magnitude ratio, not a conventional cash-conversion ratio.
-† Partial AR/AP Proxy (DSO − DPO); no separate inventory balance is presented in the selected filing. Vipshop uses an Inventory-inclusive Proxy (DSO + DIO − DPO).
+† Receivables + Payables Proxy (DSO − DPO); no separate inventory balance is presented in the selected filing. Vipshop uses an Inventory-inclusive Proxy (DSO + DIO − DPO).
 
 ## What the comparison demonstrates
 
@@ -74,7 +74,7 @@ python calculations.py --company "Vipshop Holdings Limited" --data vipshop/finan
   --period FY2025 --receivables-metric trade_receivables
 ```
 
-No uncollectible rate is supplied by default. The optional rate is a runtime **ASSUMPTION**, not disclosed data and not an adopted finding; the script calculates an Illustrative Impairment Sensitivity only for a positive receivables deviation. All derived figures in the component cases are recomputed from the CSV inputs by [`calculations.py`](calculations.py); no result is hard-coded.
+No uncollectible rate is supplied by default. The optional rate is a runtime **ASSUMPTION**, not disclosed data and not an adopted finding; the script calculates an Illustrative Receivables Loss Sensitivity only for a positive receivables deviation. All derived figures in the component cases are recomputed from the CSV inputs by [`calculations.py`](calculations.py); no result is hard-coded.
 
 ## Boundary statement
 

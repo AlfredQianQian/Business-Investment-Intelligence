@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-11-30
+
+Documentation and reproducibility improvements following a second external review. The six issues raised in that review were checked against the published `main` branch and found to be already resolved in v0.1.1; the entries below record only the genuine remaining additions.
+
+### Added
+
+- "Reproducible demo — verified output" section in `README.md`, with an inline chart, an extract from the generated report, and recorded run results.
+- "Recorded run" table in `EVALUATION.md` covering report generation, chart generation, legacy field aliases, and invalid-spec rejection — explicitly labelled as a tooling smoke test, not an evaluation of agent-generated analysis.
+- Explicit "Narrative and Evidence Proportionality" guidance in `references/04_data_discipline.md`: length and depth scale with scope, materiality, and evidence; benchmarks are never fabricated; Light and Targeted reviews prioritise decision-relevant findings over narrative length.
+
+### Notes
+
+- No code changes in this release. The reviewer's P0 items (chart field names, NumPy import order, README install command, `requirements.txt`), P1 items (narrative rigidity, illustrative-figure labels, bank-verification wording), and Evaluation Tasks were all already present on `main` in v0.1.1.
+
 ## [0.1.1] - 2026-11-30
 
 Reliability release. Fixes issues that affected actual execution and makes the documented examples runnable end to end.

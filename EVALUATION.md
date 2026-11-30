@@ -32,3 +32,16 @@ python scripts/generate_charts.py examples/sample_charts.json -o charts
 ```
 
 Expected output: a validated DOCX with two embedded images at 14 cm and five PNG charts.
+
+## Recorded run (2026-11-30)
+
+Environment: Python 3.13 on Windows, dependencies installed from `requirements.txt`. This is a **tooling smoke test**, not an evaluation of agent-generated analysis; the ten tasks above still require manual scoring.
+
+| Step | Command / input | Result |
+|---|---|---|
+| Report generation | `python scripts/build_research_report.py examples/sample_financial_data.json -o research_report.docx` | Exit 0; DOCX with 27 paragraphs, 5 tables, 2 embedded images measured at 14.0 cm |
+| Chart generation | `python scripts/generate_charts.py examples/sample_charts.json -o charts` | Exit 0; five PNG charts written |
+| Legacy field aliases | Specification using `years`, `margin`, `ratio`, and parallel `labels` + `values` | All five chart types generated; no `KeyError` |
+| Input validation | Specification with an unknown block type and a duplicate section id | Rejected; exit code 1 |
+
+The generated report and charts are committed under `examples/sample_output/` so the output can be inspected without running the scripts.

@@ -17,7 +17,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Created by:** Alfred QIAN QIAN — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
-> **Scope of v0.1.1:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs are in `examples/`; suggested test prompts are in `EVALUATION.md`.
+> **Scope of v0.1.2:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 
 ## What this skill is — and is not
 
@@ -104,6 +104,18 @@ python scripts/generate_charts.py examples/sample_charts.json -o charts
 All figures in `examples/` are **illustrative and hypothetical** — they are provided to demonstrate the JSON format and script behaviour, not to describe a real company.
 
 Ask at different depths — "assess the business model of company X" (light), "check the earnings quality of these figures" (medium), or "produce an investment memo for this target" (full). The skill selects stages accordingly. See `EVALUATION.md` for ten reproducible test prompts.
+
+## Reproducible demo — verified output
+
+`examples/` is a complete runnable case: a fictional target brief, the matching report specification, a chart specification, and the outputs generated from them. All figures are hypothetical.
+
+![Illustrative revenue, cost and net-margin trend](examples/sample_output/charts/01_RevenueandProfitTrend.png)
+
+The generated report is [`examples/sample_output/research_report.docx`](examples/sample_output/research_report.docx) — 27 paragraphs, 5 tables, and 2 embedded charts at 14 cm width. A representative finding from that report:
+
+> Receivables grew 27.6% in FY2024 against revenue growth of 12.7%, while operating cash flow fell to RMB 16.1m. **Risk Level: High.** **Financial Impact:** if 15% of the excess proves uncollectible, EBITDA is overstated by approximately RMB 4.6m. **Recommendation:** make a post-period collection test a completion condition, with a holdback or indemnity.
+
+Recorded run (Python 3.13, 2026-11-30): report generation exited successfully; all five PNG charts were produced; both embedded images measured 14.0 cm; `validate_spec()` accepted the sample specification and rejected an invalid one with exit code 1. The full tooling record is in `EVALUATION.md`.
 
 ## Dependencies
 

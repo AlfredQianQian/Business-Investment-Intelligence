@@ -26,6 +26,16 @@
 6. **Quantify**: ratios / growth rates / shares to one decimal place; avoid "approximately / around".
 7. **Frameworks woven in naturally**: PESTLE / Five Forces / value chain must be integrated into industry narrative, avoiding the template feel of item-by-item enumeration.
 
+### Narrative and Evidence Proportionality
+
+The rules above are operating guidance, not a uniform quota. Apply them proportionally:
+
+- Report length and analytical depth must be proportional to engagement scope, materiality, and available evidence.
+- Use multiple comparison anchors where available. Never fabricate benchmarks or force comparisons across incompatible business models.
+- Quantify financial impacts whenever reasonably supportable. Where an impact cannot be reliably quantified, state "Not reasonably quantifiable based on available evidence", explain why, and identify the additional information required.
+- **Light and Targeted** reviews prioritise decision-relevant findings over narrative length; a single well-evidenced paragraph can be the correct output where the data are thin.
+- **Full-depth** engagements provide detailed analysis, supporting tables, and traceable evidence for all material conclusions.
+
 ## 4. Evidence-Based Output Standard (mandatory)
 
 Every material finding — not only the final recommendation — must be written in this six-part structure. A finding without evidence or quantified impact is incomplete:

@@ -17,7 +17,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Created by:** Alfred QIAN QIAN — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
-> **Scope of v0.1.2:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
+> **Scope of v0.1.3:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 
 ## What this skill is — and is not
 
@@ -67,7 +67,27 @@ business-investment-intelligence/
 
 ## Installation
 
-Clone this repository into the skills directory of your agent. The `SKILL.md` frontmatter follows the open Agent Skills convention used by Claude Code:
+### Option A — Skills CLI (verified)
+
+The repository root contains one discoverable skill, `business-investment-due-diligence`. The Skills CLI finds it and installs the complete package — `SKILL.md`, all references, both scripts, and `examples/`:
+
+```bash
+# Check what the CLI discovers before installing
+npx skills add AlfredQianQian/Business-Investment-Intelligence --list
+
+# Interactive install — choose the skill and target agent when prompted
+npx skills add AlfredQianQian/Business-Investment-Intelligence
+
+# Non-interactive example — Claude Code, project-level
+npx skills add AlfredQianQian/Business-Investment-Intelligence \
+  --skill business-investment-due-diligence --agent claude-code --yes
+```
+
+Add `-g` for a global (user-level) install. The CLI supports many agent targets, but **only the Claude Code install has been tested for this skill** — see the compatibility note below.
+
+### Option B — manual clone
+
+The `SKILL.md` frontmatter follows the open Agent Skills convention used by Claude Code:
 
 ```bash
 # Claude Code — personal (available across all projects)

@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Skills CLI installation entry in `README.md`, with a `--list` discovery check and a verified non-interactive example for Claude Code. The CLI was confirmed to detect the single root skill and install all 26 files, byte-identical to the repository apart from line endings.
+
+### Notes
+
+- No skills.sh badge added: `https://skills.sh/AlfredQianQian/Business-Investment-Intelligence` returns 404, so the project does not appear to be indexed there yet. The badge can be added once the listing exists.
+- Cross-agent claims remain deliberately narrow: only the Claude Code install was tested; README still recommends explicit `SKILL.md` loading for other agents.
+
 ## [0.1.3] - 2026-11-30
 
 Consistency fixes in the illustrative case. No methodology or code changes.

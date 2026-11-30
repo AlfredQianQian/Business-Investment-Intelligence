@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Recorded the Zenodo DOI issued for v1.1.7: `10.5281/zenodo.24681412`. `CITATION.cff`, `README.md`, `docs/index.md`, `llms.txt` and the Wiki now cite the version DOI. The all-versions concept DOI is `10.5281/zenodo.24681411`.
+
 ## [1.1.7] - 2026-11-30
 
 ### Changed

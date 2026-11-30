@@ -1,6 +1,6 @@
 # Business & Investment Intelligence
 
-> **Current release: v1.0.0** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.0.0).
+> **Current release: v1.0.1** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.0.1 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.0.1).
 
 ### Open-Source AI Agent Skill for Business Analysis, Industry Research, Investment Analysis, and Financial Due Diligence
 
@@ -19,7 +19,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Created by:** Alfred QIAN QIAN — [LinkedIn](https://www.linkedin.com/in/qqian/)
 
-> **Scope of v1.0.0:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
+> **Scope of v1.0.x:** the brand describes the long-term direction; this release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 
 ## What this skill is — and is not
 
@@ -147,7 +147,7 @@ Python 3.8+ with:
 - `matplotlib` — chart rendering
 - `numpy` — DCF sensitivity matrix
 
-Install once with `python -m pip install -r requirements.txt`. The scripts deliberately **do not** install packages or otherwise modify the Python environment; a missing dependency produces a clear error message instead.
+Install once with `python -m pip install -r requirements.txt` **inside a dedicated virtual environment**. On macOS, a hardened-runtime Python can reject the adhoc-signed `.so` files in matplotlib wheels (`dyld: code signature ... different Team IDs`); reinstalling does not help. An isolated interpreter, e.g. `uv venv --python 3.12 .venv`, avoids this. The scripts deliberately **do not** install packages or otherwise modify the Python environment; a missing dependency produces a clear error message instead.
 
 ## Boundaries
 

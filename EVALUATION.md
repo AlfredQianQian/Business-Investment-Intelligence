@@ -45,3 +45,19 @@ Environment: Python 3.13 on Windows, dependencies installed from `requirements.t
 | Input validation | Specification with an unknown block type and a duplicate section id | Rejected; exit code 1 |
 
 The generated report and charts are committed under `examples/sample_output/` so the output can be inspected without running the scripts.
+
+## Recorded run — v1.0.1 field-fix verification (2026-11-30)
+
+Second pass after user-reported issues. Environment: Python 3.13 on Windows, dependencies from `requirements.txt`. Author-run on 2026-11-30; **not independently reproduced externally**. This verifies tooling behaviour, not agent output quality.
+
+| Check | Method | Result |
+|---|---|---|
+| Five chart types | `generate_charts.py` on `examples/sample_charts.json` | Exit 0; five PNGs written |
+| DCF fraction warning | Same spec with `wacc = [9.0, 10.0, 11.0]` | `[WARN] dcf_sensitivity: wacc contains [...]`; generation continues |
+| Heatmap label contrast | Inspect `ax.texts` colours against `im.norm(ev[i,j])` | 3 white / 6 dark labels; white count matches cells with norm > 0.60; PNG inspected visually |
+| Combined legends | Inspect `ax.get_legend()` for `revenue_profit` and `balance_sheet` | `_loc = 2` (upper left); 3 entries each, including the twin-axis series |
+| `col_widths` | Inspect DOCX XML after `add_table(..., col_widths=[1.1,1.7,1.7,1.3])` | `tblLayout type="fixed"`; `gridCol w:w = 1584 / 2448 / 2448 / 1872` twips |
+| `risk_list` | `validate_spec()` and `build_from_spec()` with three risks | No validation errors; one risk table with a single header and three colour-coded rows |
+| Benchmarking worksheet | Content check on `references/06_industry_playbook.md` | Worksheet, `Industry norm` column and `Not comparable` verdict present |
+
+Total: **11/11 checks passed**.

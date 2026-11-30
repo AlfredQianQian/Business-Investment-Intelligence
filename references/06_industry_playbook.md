@@ -39,3 +39,22 @@ When a target spans multiple models or a peer set mixes them:
 - Compare each segment against peers with the same revenue-recognition and cost structure.
 - State the basis of comparison explicitly (TTM vs. fiscal year, consolidated vs. segment, currency and unit).
 - Flag any conclusion that depends on a cross-model comparison as lower confidence.
+
+## 5. Benchmarking Worksheet (direct use for peer comparison)
+
+The metric sets in Section 1 are designed to be copied into a benchmarking table, not just read. Use the following skeleton for group-level industry comparison. One row per metric; select the rows from the target's business-model set plus the common cash-flow and leverage metrics.
+
+| Metric | Definition / period | Target | Peer A | Peer B | Industry norm | Source + date | Verdict |
+|---|---|---|---|---|---|---|---|
+| *e.g. NRR* | *TTM, gross retention excluded* | *not disclosed* | *118%* | *106%* | *110–120% (source X)* | *Peer A filing, FY2025* | *In line / not verifiable for target* |
+
+Rules for filling it in:
+
+1. **Fix the definition before reading any number.** "ARR", "take rate", "capacity utilisation" and "renewal rate" differ between companies. Write the definition and the period in the second column and apply it to every peer.
+2. **Align period, currency and unit.** TTM against fiscal year, consolidated against segment, or RMB against USD makes the row non-comparable; label it as such instead of converting silently.
+3. **Use `not disclosed / to be verified`** rather than a blank cell. A blank is easily mistaken for zero or for an omitted check.
+4. **Separate disclosed, derived and assumed values.** Mark derived figures with the formula (e.g. `DSO = AR / revenue × days`) and assumptions with the input used. The norm column must always name its source and date.
+5. **Verdict vocabulary:** `Better`, `In line`, `Weaker`, or `Not comparable`. Do not write a verdict where the target value is undisclosed or the definitions differ.
+6. **Carry the row into the six-part evidence structure** in `04_data_discipline.md`: a benchmark gap is a Finding only once the norm's source, the target's definition, and the cash-flow / valuation consequence are stated.
+
+This worksheet is a selection and presentation device, not a source of industry norms. It does not supply benchmark values; every norm must be sourced independently.

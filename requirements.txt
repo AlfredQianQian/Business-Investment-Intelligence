@@ -1,5 +1,15 @@
 # Runtime dependencies for the two scripts in scripts/.
-# Install once per environment:  pip install -r requirements.txt
+#
+# IMPORTANT — install and run inside a dedicated virtual environment.
+# On macOS, a hardened-runtime Python (system / framework builds) can reject
+# the adhoc-signed .so files inside matplotlib wheels at import time:
+#   dyld: code signature ... different Team IDs
+# Reinstalling the package does not fix that. Use an isolated interpreter:
+#   uv venv --python 3.12 .venv
+#   source .venv/bin/activate
+#   python -m pip install -r requirements.txt
+# The scripts never install packages themselves; they only fail with a clear error.
+#
 python-docx>=1.0.0
 matplotlib>=3.5.0
 numpy>=1.21.0

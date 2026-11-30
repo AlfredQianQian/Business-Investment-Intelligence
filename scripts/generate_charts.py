@@ -89,9 +89,14 @@ def chart_revenue_profit(cfg, ax):
         ax2.plot(list(x), nm, color=C_GREEN, marker='o', label='Net margin (%)')
         ax2.set_ylabel('Net margin (%)')
         ax2.grid(False)
-    ax.legend(loc='upper left')
+    # One combined legend in the upper left. A separate upper-right legend on
+    # the twin axis overlaps the tallest bar (typically the latest year).
+    handles, labels = ax.get_legend_handles_labels()
     if nm:
-        ax2.legend(loc='upper right')
+        h2, l2 = ax2.get_legend_handles_labels()
+        handles += h2
+        labels += l2
+    ax.legend(handles, labels, loc='upper left')
 
 
 def chart_expense_ratios(cfg, ax):
@@ -124,8 +129,13 @@ def chart_balance_sheet(cfg, ax):
         ax2.plot(list(x), lev, color=C_RED, marker='s', label='Gearing (%)')
         ax2.set_ylabel('Gearing (%)')
         ax2.grid(False)
-        ax2.legend(loc='upper right')
-    ax.legend(loc='upper left')
+    # Same combined-legend treatment as revenue_profit: avoid covering tall bars.
+    handles, labels = ax.get_legend_handles_labels()
+    if lev:
+        h2, l2 = ax2.get_legend_handles_labels()
+        handles += h2
+        labels += l2
+    ax.legend(handles, labels, loc='upper left')
 
 
 def chart_waterfall(cfg, ax):
@@ -171,10 +181,17 @@ def chart_waterfall(cfg, ax):
 def chart_dcf_sensitivity(cfg, ax):
     """DCF enterprise-value sensitivity heatmap (WACC x terminal growth g).
     cfg: {wacc:[...], g:[...], ev:[[rows=wacc, cols=g]], unit:'B', base:[row,col]}
+    wacc and g are FRACTIONS: 0.09 means 9%, not 9.0. Values above 1 produce a
+    warning because a 900% axis almost always means a percentage was passed.
     Cell text is centred inside each cell; the base case is boxed in blue.
     """
     wacc = cfg['wacc']
     g = cfg['g']
+    for name, vals in (('wacc', wacc), ('g', g)):
+        bad = [v for v in vals if float(v) > 1]
+        if bad:
+            print(f"[WARN] dcf_sensitivity: {name} contains {bad}. Expected fractions "
+                  f"(0.09 = 9%), not percentages; axis labels will show x100 values.")
     ev = np.array(cfg['ev'], dtype=float)
     # Dimension check: ev must be len(wacc) x len(g)
     if ev.ndim != 2 or ev.shape[0] != len(wacc) or ev.shape[1] != len(g):
@@ -196,8 +213,12 @@ def chart_dcf_sensitivity(cfg, ax):
                 ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1,
                                            fill=False, edgecolor=C_BLUE, lw=2.5))
                 txt = f"{txt}*"
-            ax.text(j, i, txt, ha='center', va='center',
-                    fontsize=11, color='#222222', fontweight='bold')
+            # Contrast-aware label colour: dark cells get white text,
+            # otherwise the figure is unreadable on the YlOrRd high end.
+            shade = im.norm(ev[i, j])
+            ax.text(j, i, txt, ha='center', va='center', fontsize=11,
+                    color=('#FFFFFF' if shade > 0.60 else '#222222'),
+                    fontweight='bold')
     ax.set_title(f"{cfg.get('title', 'DCF enterprise-value sensitivity')} (EV, {unit})")
 
 

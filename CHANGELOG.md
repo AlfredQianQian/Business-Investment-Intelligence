@@ -4,12 +4,30 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-30
+
+Patch release from field testing. No methodology changes; all fixes are in tooling, documentation, and usability.
+
 ### Added
 
 - Feedback section in `README.md` directing users to open GitHub Issues with agent, task, what worked, what failed, and reproduction details.
 - `.github/ISSUE_TEMPLATE/skill-feedback.md` — structured template for feedback and bug reports.
 - Note in `README.md` that a Star and a CLI install help visibility, but a specific issue is more valuable than either.
 - `Related Research` section in `README.md` linking to the AI-Native Business Casebook, the companion evidence-led case collection.
+- `risk_list` report block: one risk-register table with a single header, replacing repeated `risk` blocks. The legacy `risk` block remains supported.
+- Benchmarking worksheet in `references/06_industry_playbook.md` so the model-specific metric sets can be used directly for group-level peer comparison.
+- `wacc` / `g` fraction warning in `dcf_sensitivity` and an explicit "fractions, e.g. 0.09" note in the docstring and `references/05_report_outline.md`.
+
+### Fixed
+
+- `dcf_sensitivity` heatmap labels now switch to white on dark cells (`im.norm(value) > 0.60`); high-EV cells were previously illegible.
+- `col_widths` in `add_table()` now sets `table.autofit = False`, writes `tblLayout type="fixed"`, and synchronises `w:tblGrid / w:gridCol w:w` (inches × 1440). Word and LibreOffice had been rendering equal-width columns.
+- Combined the twin-axis legend into one upper-left legend for `revenue_profit` and `balance_sheet`; a separate upper-right legend covered the tallest bar.
+- `requirements.txt` now states that dependencies must be installed in a dedicated virtual environment, with the macOS hardened-runtime / dyld code-signature failure documented.
+
+### Verified
+
+- 11/11 local checks passed: five chart types, fraction warning, contrast-aware labels, both combined legends, fixed table layout and grid columns, `risk_list` validation and rendering, and the benchmarking section. Generated PNGs inspected visually. Recorded by the author; not an independent reproduction.
 
 ## [1.0.0] - 2026-11-30
 

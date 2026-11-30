@@ -71,7 +71,8 @@ def normalize_level(raw):
 
 
 # Block types supported in section bodies (used by entry validation)
-BLOCK_TYPES = {'paragraph', 'heading', 'bullet', 'table', 'risk', 'scorecard', 'image', 'spacer'}
+BLOCK_TYPES = {'paragraph', 'heading', 'bullet', 'table', 'risk', 'risk_list',
+               'scorecard', 'image', 'spacer'}
 
 
 # ----------------------------------------------------------------------------
@@ -165,7 +166,16 @@ def add_table(doc, headers, rows, col_widths=None, header_fill='1F4E79'):
             run = cells[i].paragraphs[0].add_run(str(val))
             set_run_font(run, size=9.5)
     if col_widths:
-        for i, w in enumerate(col_widths[:ncols]):
+        # Pin the layout: without autofit=False + a synchronised tblGrid,
+        # Word/WPS/LibreOffice ignore col_widths and render equal-width columns.
+        col_widths = list(col_widths[:ncols])
+        table.autofit = False
+        tbl = table._tbl
+        grid = tbl.find(qn('w:tblGrid'))
+        if grid is not None:
+            for i, gc in enumerate(grid.findall(qn('w:gridCol'))[:ncols]):
+                gc.set(qn('w:w'), str(int(col_widths[i] * 1440)))
+        for i, w in enumerate(col_widths):
             for r in table.rows:
                 r.cells[i].width = Inches(w)
     return table
@@ -301,7 +311,13 @@ def render_block(doc, block):
         add_table(doc, block.get('headers', []), block.get('rows', []),
                   col_widths=block.get('col_widths'))
     elif btype == 'risk':
+        # Legacy single-risk block: kept for backward compatibility. Multiple
+        # consecutive risk blocks repeat the header; use `risk_list` instead.
         add_risk_table(doc, [block])
+    elif btype == 'risk_list':
+        # One table for the whole risk register — one header, colour-coded rows.
+        # Accept `risks` as the canonical key and `items` as an alias.
+        add_risk_table(doc, block.get('risks', block.get('items', [])))
     elif btype == 'scorecard':
         add_scorecard(doc, block.get('rows', []), headers=block.get('headers'))
     elif btype == 'image':

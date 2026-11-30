@@ -31,6 +31,15 @@ Documentation status: all ten methodology pages are published full articles with
 - [Scoring rubric](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/benchmarks/scoring-rubric.md): six dimensions scored 0–3 with fixed anchors and critical-failure rules.
 - [Result templates](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/benchmarks/results): all marked not started or not published. No benchmark has been run; no improvement percentage, model ranking, or cross-model conclusion is supported.
 
+## Applied case studies (public filings only)
+
+- [Case set home](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe): cross-market Public-Information-Based Quality of Earnings Screening for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited.
+- [SAP SE screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/sap/case.md): IFRS SaaS example; source register and SEC-filed figures included.
+- [Lemonade screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/lemonade/case.md): US GAAP insurance example; demonstrates the unquantifiable NWC branch.
+- [Vipshop screen](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/vipshop/case.md): US GAAP platform-commerce example; indicative NWC range and historical net liquidity.
+- [Selection criteria](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/selection-criteria.md): mandatory gates, scoring factors, and the completed candidate record.
+- [Reproducible calculations](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/01-public-company-qoe/calculations.py): all derived figures recomputed from CSV inputs; missing evidence is never estimated.
+
 ## Skill entry point and reference frameworks
 
 - [SKILL.md](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/SKILL.md): Agent entry point — routing, six-stage workflow, evidence standard, valuation logic, and common mistakes.

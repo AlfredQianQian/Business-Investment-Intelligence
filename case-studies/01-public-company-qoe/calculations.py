@@ -168,8 +168,10 @@ def main():
                   "not a conventional cash-conversion ratio.")
         elif profit < 0:
             print("  Net loss with positive OCF; ratio is not a conventional cash-conversion measure.")
-        else:
+        elif ratio < 1:
             print("  A ratio persistently below 1 requires decomposition; public filings may be insufficient.")
+        else:
+            print("  Cash generation meets or exceeds profit in this annual observation.")
         print(f"  Provenance: {provenance(rows, ['operating_cash_flow', 'net_profit'], cur)}")
 
     # ---- 3. Indicative working-capital days --------------------------------
@@ -213,7 +215,7 @@ def main():
         print(f"  Provenance: {provenance(rows, ['revenue', 'cost_of_sales', rec_metric], cur)}")
     else:
         gaps.append(f"Indicative working-capital days {cur}: required annual inputs incomplete")
-        print(f"  {GAP_TEXT}. Required revenue/COGS/receivable balances are incomplete.")
+        print(f"  {GAP_TEXT}. Required revenue/COGS/receivable/payable balances are incomplete or not applicable.")
 
     # ---- 4. Historical net-debt / net-liquidity bridge ---------------------
     print()

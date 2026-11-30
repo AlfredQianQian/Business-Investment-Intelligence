@@ -56,9 +56,11 @@ Record candidates below with a source and date. A candidate is not "selected" un
 
 | Candidate | Exchange / ticker | G1 | G2 | G3 | G4 | G5 | G6 | F1 | F2 | F3 | F4 | F5 | F6 | Total | Source + accessed date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| *to be filled* | | | | | | | | | | | | | | | |
+| SAP SE | NYSE: SAP | Pass | Pass | Pass | Pass | Pass | Pass | 2 | 1 | 2 | 2 | 2 | 2 | 11 | FY2025 20-F, accession 0001104659-26-020058; SEC submissions; accessed 2026-11-30 |
+| Lemonade, Inc. | NYSE: LMND | Pass | Pass | Pass | Pass | Pass | Pass | 1 | 2 | 2 | 2 | 2 | 2 | 11 | FY2025 10-K, accession 0001691421-26-000016; SEC submissions; accessed 2026-11-30 |
+| Vipshop Holdings Limited | NYSE: VIPS | Pass | Pass | Pass | Pass | Pass | Pass | 2 | 2 | 2 | 2 | 2 | 2 | 12 | FY2025 20-F, accession 0001104659-26-044015; SEC submissions; accessed 2026-11-30 |
 
-**Current status:** no candidate selected. Figures and sources must be verified against primary filings before a candidate is promoted from this table into `01-public-company-qoe/`.
+**Current status:** all three candidates passed every mandatory gate and were selected on 2026-11-30. They are implemented as separate company screens under `01-public-company-qoe/`. Scores reflect the evidence actually available in the cited primary filings; no candidate was preferred because of a desired conclusion.
 
 ## Evidence boundary
 

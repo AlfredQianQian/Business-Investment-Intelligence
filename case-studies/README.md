@@ -17,15 +17,15 @@ All cases here use the canonical [Evidence Standard](../docs/evidence-standard.m
 
 **Boundary rule for public-information cases:** a screening based on annual reports and filings is **not** a full due diligence. It cannot produce a transaction NWC peg, a closing adjustment, a verified sustainable EBITDA, or a conclusion of misstatement. See `01-public-company-qoe/` for the explicit boundary list.
 
-## Planned cases
+## Active and planned cases
 
 | # | Case | Status | Core method demonstrated |
 |---|---|---|---|
-| 01 | `01-public-company-qoe/` — Public-Information-Based QoE Screening | Template ready; target not yet selected | Six-part output standard, receivables/revenue gap, NWC indicative range, historical net debt, unquantifiable branch |
+| 01 | `01-public-company-qoe/` — Public-Information-Based QoE Screening | **Completed for three NYSE-listed companies**: SAP SE, Lemonade, Inc., Vipshop Holdings Limited | Six-part output standard, receivables/revenue gap, indicative NWC range, historical net liquidity, unquantifiable branch |
 | 02 | `02-pharmaceutical-commercialization/` — Pharmaceutical commercialization | Planned | Channel governance, patient management, commercialization efficiency |
 | 03 | `03-marketplace-saas-unit-economics/` — Marketplace / SaaS unit economics | Planned | CAC, LTV, contribution margin, retention, revenue quality |
 
-Case 01 is built first because its figures can be independently checked against audited filings, it exercises the financial-analysis core of the skill, and its `calculations.py` can later supply test material for the benchmark.
+Case 01 mixes IFRS and US GAAP, SaaS, insurance and platform economics, and positive and negative revenue growth. Its figures can be independently checked against audited SEC filings, and its `calculations.py` can later supply test material for the benchmark.
 
 ## Directory conventions
 
@@ -33,11 +33,13 @@ Each case directory follows this structure where applicable:
 
 ```
 01-public-company-qoe/
-├── case.md              # The analysis, six-part findings, boundaries, falsifiability
-├── source-register.md   # Numbered sources with claim IDs and Supports back-references
-├── financial-data.csv   # Extracted figures with source/period/currency/unit/class tags
-├── calculations.py      # Recomputes every derived figure from the CSV; no hard-coded results
-└── charts/              # Generated visuals, with the generating command recorded
+├── case.md              # Cross-company synthesis and selection record
+├── calculations.py      # Shared recomputation engine; no hard-coded results
+├── case-template.md     # Preserved blank template for future cases
+├── sap/                 # case.md, source-register.md, financial-data.csv
+├── lemonade/            # case.md, source-register.md, financial-data.csv
+├── vipshop/             # case.md, source-register.md, financial-data.csv
+└── charts/              # Reserved for generated visuals
 ```
 
 Cases 02 and 03 begin with `case.md` and `source-register.md`; data and calculation files are added as primary sources are verified.
@@ -52,4 +54,4 @@ Cases 02 and 03 begin with `case.md` and `source-register.md`; data and calculat
 
 ## Selection
 
-Target selection uses [`selection-criteria.md`](selection-criteria.md). No company is selected yet.
+Target selection uses [`selection-criteria.md`](selection-criteria.md). The completed candidate record and scores are in that file; the selected set is SAP SE, Lemonade, Inc. and Vipshop Holdings Limited.

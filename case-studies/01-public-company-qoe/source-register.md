@@ -1,47 +1,19 @@
-# Source Register — [Company] Public-Information QoE Screening
+# Source Registers — Public-Information QoE Screening Case Set
 
-> **Status: TEMPLATE.** Every source ID used in `case.md` and `financial-data.csv` must appear here with a retrievable reference. Do not publish with placeholders.
+> **Status: ACTIVE.** Source registers are maintained per company so that every source ID remains local to the case that uses it. This file is the index only.
+
+| Company | Source register | Primary annual report | Accession | `sources_last_checked` |
+|---|---|---|---|---|
+| SAP SE | [SAP source register](sap/source-register.md) | [FY2025 20-F](https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm) | 0001104659-26-020058 | 2026-11-30 |
+| Lemonade, Inc. | [Lemonade source register](lemonade/source-register.md) | [FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm) | 0001691421-26-000016 | 2026-11-30 |
+| Vipshop Holdings Limited | [Vipshop source register](vipshop/source-register.md) | [FY2025 20-F](https://www.sec.gov/Archives/edgar/data/1529192/000110465926044015/vips-20251231x20f.htm) | 0001104659-26-044015 | 2026-11-30 |
 
 ## Evidence standard
 
-Sources are classified by the canonical [Evidence Standard](../../docs/evidence-standard.md): Verified Facts / Company Claims / Analytical Hypotheses, with an independent gap register. Date semantics follow the five-field definition: `event_period`, `disclosure_date`, `accessed_date`, `sources_last_checked`, `case_created`/`case_updated`.
-
-## Numbered sources
-
-| ID | Source title | Publisher / filing | `disclosure_date` | `accessed_date` | Primary? | Supports (claim IDs) |
-|---|---|---|---|---|---|---|
-| S001 | [Annual report — FY20XX] | [Exchange / issuer] | [YYYY-MM-DD] | [YYYY-MM-DD] | Yes | C001, C002 |
-| S002 | [Receivables note / annex] | [same report, note X] | [YYYY-MM-DD] | [YYYY-MM-DD] | Yes | C003 |
-| S003 | [Cash-flow statement] | [same report] | [YYYY-MM-DD] | [YYYY-MM-DD] | Yes | C004 |
-| S004 | [Regulator disclosure / announcement] | [regulator] | [YYYY-MM-DD] | [YYYY-MM-DD] | Yes | C005 |
-| S005 | [Secondary article — if used] | [outlet] | [YYYY-MM-DD] | [YYYY-MM-DD] | No — flag "secondary / to be verified" | C00X |
-
-## Claim → source map
-
-| Claim ID | Claim | Statement class | Source ID | Note |
-|---|---|---|---|---|
-| C001 | [e.g. FY2024 revenue = X] | Verified Fact | S001 | Consolidated, RMB m |
-| C002 | [e.g. FY2024 trade receivables = Y] | Verified Fact | S001 | Note X |
-| C003 | [derived: receivables growth − revenue growth = Z pp] | Derived (formula in `calculations.py`) | S001, S002 | Formula recorded |
-| C004 | [company statement about collection capability] | Company Claim | S001 | Statement verified; capability not |
-| C005 | [our inference about cause] | Analytical Hypothesis | S001–S004 | Falsifier in case.md §6 |
-
-## Conflicts
-
-| Topic | Source A | Source B | Treatment |
-|---|---|---|---|
-| [e.g. reported growth figure] | [value + source] | [value + source] | Shown side by side; not averaged |
-
-## Evidence gaps (link to case.md §5)
-
-| Gap ID | Missing item | Source needed | Status |
-|---|---|---|---|
-| GAP-01 | Post-period collections | [specific document] | Open |
-| GAP-02 | Customer-level AR ageing | [specific note] | Open |
+All company registers follow the canonical [Evidence Standard](../../docs/evidence-standard.md): Verified Facts / Company Claims / Analytical Hypotheses, plus an independent Unknowns register and distinct date semantics.
 
 ## Integrity notes
 
-- Confirming a company page states a number verifies the **statement**, not the underlying capability.
-- No figure is entered into `financial-data.csv` without a source ID here.
-- Secondary sources are flagged and never used where a primary filing exists.
-- Record the exact URL or accession path for each source so a reader can retrieve it.
+- SEC XBRL companyfacts endpoints are machine-readable representations of the same filing, not independent corroboration.
+- All figures used in the component cases are in the company-level `financial-data.csv` files.
+- No root-level placeholder data file is used; company-level files are the single source of numerical inputs.

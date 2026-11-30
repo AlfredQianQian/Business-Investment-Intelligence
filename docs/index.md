@@ -56,11 +56,11 @@ The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Inte
 
 | Case | Status | Method demonstrated |
 |---|---|---|
-| Public-Information-Based QoE Screening | Template ready; target not selected | Six-part findings, receivables/revenue gap, indicative NWC range, historical net debt, unquantifiable branch |
+| [Public-Information-Based QoE Screening](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe) | Completed for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited | Six-part findings, receivables/revenue gap, indicative NWC range, historical net liquidity, unquantifiable branch |
 | Pharmaceutical Commercialization | Planned | Channel governance, patient management, revenue realization |
 | Marketplace / SaaS Unit Economics | Planned | CAC/LTV, contribution margin, retention, revenue quality |
 
-Target selection uses [`case-studies/selection-criteria.md`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/selection-criteria.md). No company is selected yet; no case asserts a finding about a real company.
+Target selection uses [`case-studies/selection-criteria.md`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/case-studies/selection-criteria.md). The selected companies are documented under `01-public-company-qoe/`. Each case applies the methodology to public filings only and asserts no finding of misstatement.
 
 ## Suggested reading paths
 

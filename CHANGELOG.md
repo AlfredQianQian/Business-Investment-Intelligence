@@ -15,7 +15,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `docs/evidence-standard.md` — canonical Evidence Standard shared with the Casebook: three statement classes, an independent Unknowns / evidence-gap register, and five-field date semantics. Neither repository extends the definition separately.
-- `case-studies/` — applied-methodology framework: selection criteria for the first public-company case; a Public-Information-Based QoE Screening template with source register, `financial-data.csv`, and a `calculations.py` that recomputes every derived figure from the CSV and reports gaps rather than estimating; planned skeletons for pharmaceutical commercialization and SaaS/marketplace unit economics. No target company selected; no finding asserted about a real company.
+- `case-studies/` — applied-methodology framework and three completed Public-Information-Based QoE Screens: SAP SE (NYSE: SAP, IFRS SaaS), Lemonade, Inc. (NYSE: LMND, US GAAP insurance) and Vipshop Holdings Limited (NYSE: VIPS, US GAAP platform commerce). Each screen has a source register, SEC-filed figures in `financial-data.csv`, a six-part case, falsifiability conditions and an independent Unknowns register. The shared `calculations.py` recomputes every derived figure from CSV inputs and reports gaps instead of estimating. Planned skeletons for pharmaceutical commercialization and SaaS/marketplace unit economics remain.
 - `docs/crawler-access.md` — documents the RFC 9309 placement rule (robots.txt must be at the domain root), the recommended search-vs-training crawler rules, and the distinction between proposed and deployed configuration. No ineffective robots.txt placed in the project subpath.
 - `docs/_config.yml` — GitHub Pages configuration for a project site served from `/docs`.
 
@@ -28,6 +28,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Changed
 
 - `SKILL.md` frontmatter now includes the optional Agent Skills fields `license`, `compatibility`, and `metadata` (author, version, repository). Description retained verbatim at 981 characters, within the 1,024-character limit. Official `skills-ref validate` passes on a correctly named skill directory.
+- `case-studies/01-public-company-qoe/calculations.py` now accepts a company label, period, receivables metric and runtime assumption rate, supports IFRS and US GAAP field mappings, and emits partial net-liquidity bridges rather than treating unconfirmed debt-like items as zero.
 
 ## [1.0.1] - 2026-11-30
 

@@ -1,109 +1,83 @@
-# [Company] — Public-Information-Based Quality of Earnings Screening
+# Public-Information-Based Quality of Earnings Screening — Cross-Market Case Set
 
-> **Status: TEMPLATE — target not yet selected.** Replace every bracketed placeholder. Do not publish this file with placeholder content. Selected target must pass all gates in [`../selection-criteria.md`](../selection-criteria.md).
+> **Status: ACTIVE — three company screens completed.** This case set demonstrates the BII procedure on three NYSE-listed companies from Europe, the United States and China. It is not a Full QoE Due Diligence, an audit, a valuation, or a security recommendation.
 
 ## Case Metadata
 
 | Field | Value |
 |---|---|
-| Case type | Public-Information-Based Quality of Earnings **Screening** (not full QoE due diligence) |
-| Company / ticker | [Legal name; exchange and code] |
-| Fiscal periods covered | [e.g. FY2022–FY2024, fiscal year end disclosed] |
-| Reporting currency / unit | [e.g. RMB, millions] |
-| `event_period` | [Period to which each figure applies] |
-| `disclosure_date` | [Date each annual report was filed] |
-| `accessed_date` | [Date the analyst retrieved it] |
-| `sources_last_checked` | [YYYY-MM-DD — last date the cited set was actually re-checked] |
-| `case_created` | [YYYY-MM-DD] |
-| `case_updated` | [YYYY-MM-DD — not a re-check] |
-| `company_status` | [Active / Acquired / Shut Down / Pivoted / Unknown] |
-| `verification_status` | [Current / Needs Re-verification / Historical Snapshot] |
+| Case type | Public-Information-Based Quality of Earnings **Screening** |
+| Companies | SAP SE (NYSE: SAP); Lemonade, Inc. (NYSE: LMND); Vipshop Holdings Limited (NYSE: VIPS) |
+| Countries / industries | Germany / enterprise SaaS; United States / internet insurance; China / platform commerce |
+| Fiscal periods covered | FY2023–FY2025, year ended 31 December |
+| `disclosure_date` | 2026-02-26 (SAP), 2026-02-25 (Lemonade), 2026-04-16 (Vipshop) |
+| `accessed_date` | 2026-11-30 |
+| `sources_last_checked` | 2026-11-30 |
+| `case_created` | 2026-11-30 |
+| `case_updated` | 2026-11-30 |
 | Method | BII six-part output standard; canonical [Evidence Standard](../../docs/evidence-standard.md) |
-| Provenance | Public filings only — no data room, no internal records |
+| Provenance | SEC-filed annual reports and SEC XBRL companyfacts only |
 
-## Scope and boundary — read before the findings
+## Why these three companies
 
-This case is a **screening based on public information**. Annual reports and exchange filings do not provide the general ledger, transaction-level records, customer-level receivables ageing, post-period collections, revenue cut-off testing, or the underlying contracts. Accordingly:
+All three pass the mandatory gates in [`../selection-criteria.md`](../selection-criteria.md): regulated exchange listing, at least three years of audited annual reports, clear period/currency/consolidation scope, receivable disclosure, no dependency on non-public data, and no live transaction context.
 
-- **Do not call this a full QoE due diligence**, a valuation, or an audit.
-- Receivables growth above revenue growth is a **risk signal that warrants investigation** — on its own it does **not** prove a revenue-quality problem.
-- Any sustainable-EBITDA bridge is **conditional on stated assumptions** and must be labelled as derived/assumed under the Evidence Standard.
-- An NWC benchmark derived from history is an **Indicative NWC Reference Range** — **not** a transaction peg.
-- A net-debt bridge is **historical**, built from disclosed balances — **not** a closing net-debt adjustment.
-- No figure, source, or conclusion may assert fraud or misstatement.
+| Candidate | Exchange / ticker | G1–G6 | F1 | F2 | F3 | F4 | F5 | F6 | Total | Selected |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| SAP SE | NYSE: SAP | Pass | 2 | 1 | 2 | 2 | 2 | 2 | 11 | Yes |
+| Lemonade, Inc. | NYSE: LMND | Pass | 1 | 2 | 2 | 2 | 2 | 2 | 11 | Yes |
+| Vipshop Holdings Limited | NYSE: VIPS | Pass | 2 | 2 | 2 | 2 | 2 | 2 | 12 | Yes |
 
-## Quick Reference
+The set intentionally mixes IFRS and US GAAP, SaaS, insurance and platform economics, and positive and negative revenue growth. That prevents a single template from being mistaken for a universal conclusion.
 
-- **Company:** [name and ticker]
-- **Business model:** [single dominant model; map to `references/06` metric set]
-- **Key screening signal:** [one or two sentences — a signal, not a verdict]
-- **Evidence limitation:** [what public filings cannot establish]
-- **Last source check:** [YYYY-MM-DD]
-- **Canonical source:** [link + accession number]
+## Cross-company screening results
 
-## 1. Revenue quality screening
+| Metric | SAP SE (EUR m) | Lemonade (USD m) | Vipshop (CNY m) |
+|---|---:|---:|---:|
+| FY2025 revenue | 36,800.00 | 737.90 | 105,919.546 |
+| FY2024 → FY2025 revenue growth | +7.7% | +40.2% | −2.3% |
+| Receivable growth | −7.1% | +33.6% | −2.8% |
+| Receivable–revenue gap | −14.8 pp | −6.6 pp | −0.5 pp |
+| OCF / profit | 1.25 | 0.10* | 1.03 |
+| Indicative NWC Reference Range | −21.2d to −9.8d† | Not quantifiable | −45.1d to −36.2d |
+| Partial historical net liquidity | 1,697.00 | 200.60 | 22,318.628 |
+| Primary screening read | No adverse receivable signal | Cash-flow negative despite growth; evidence gaps remain | Close alignment; cash covers profit |
 
-### Finding 1 — [e.g. receivables growth versus revenue growth]
+\* Both OCF and net profit are negative; this is the OCF/net-loss magnitude ratio, not a conventional cash-conversion ratio.
+† Receivable-plus-payable days only; no separate inventory balance is presented in the selected filing.
 
-- **Finding:** [one sentence, with period and figures]
-- **Evidence:** [source ID, filing, note number, period, currency, unit, consolidation scope]
-- **Analysis:** [causal chain — what the divergence is consistent with; explicitly state what it is *not* proof of]
-- **Risk Level:** [High / Medium / Low, with the classification basis]
-- **Financial Impact:** [recompute from `financial-data.csv` via `calculations.py`; if not supportable, use the exact phrase "Not reasonably quantifiable based on available evidence" and record a GAP entry]
-- **Recommendation:** [diligence step or deal protection, conditional on verification — e.g. obtain post-period collections before finalising any adjustment]
+## What the comparison demonstrates
 
-### Finding 2 — [profit versus operating cash flow]
+1. **The six-part standard travels across accounting systems.** IFRS `CurrentTradeReceivables`, US GAAP `PremiumsReceivableAtCarryingValue` and `AccountsReceivableNetCurrent` are each mapped to a defined screening metric rather than silently treated as identical.
+2. **A ratio signal is not a verdict.** None of the three receivables/revenue deviations supports a conclusion about misstatement. Each requires post-period collection evidence and customer-level ageing.
+3. **The unquantifiable branch matters.** Lemonade cannot support a conventional NWC range; SAP cannot support a full DSO+DIO−DPO range; all three leave EBITDA sustainability unquantified.
+4. **Net liquidity is not closing net debt.** Every bridge is built from disclosed balances and excludes unconfirmed debt-like items.
 
-[Same six-part structure. Note: OCF/profit divergence is a screening signal; decomposition requires data the public filings may not provide.]
+## Component cases
 
-## 2. Profitability and earnings-quality bridge
+- [SAP SE — SaaS / enterprise software](sap/case.md) · [source register](sap/source-register.md) · [data](sap/financial-data.csv)
+- [Lemonade, Inc. — internet insurance](lemonade/case.md) · [source register](lemonade/source-register.md) · [data](lemonade/financial-data.csv)
+- [Vipshop Holdings Limited — platform commerce](vipshop/case.md) · [source register](vipshop/source-register.md) · [data](vipshop/financial-data.csv)
 
-| Line | Effect on EBITDA | Basis | Statement class |
-|---|---|---|---|
-| Reported EBITDA | starting point | [source ID, period] | Verified Fact |
-| [Adjustment 1 — e.g. disclosed non-recurring item] | [amount] | [note; formula] | Verified Fact / Derived |
-| [Adjustment 2 — assumed rate] | [amount] | **[assumption — basis stated]** | Analytical Hypothesis |
-| **Conditional sustainable EBITDA** | **[result]** | all lines traceable | Derived |
+## Reproduction
 
-**Bridge caveat:** each adjustment is conditional. The 15% uncollectible style assumption must be presented as an assumption, never as disclosed data. If a rate cannot be defended from public evidence, the line is not quantified and a GAP entry is opened.
+Run each company screen from this directory:
 
-## 3. Indicative NWC reference range
+```bash
+python calculations.py --company "SAP SE" --data sap/financial-data.csv \
+  --period FY2025 --receivables-metric trade_receivables --uncollectible-rate 0.15
 
-| Component | Method | Result | Boundary |
-|---|---|---|---|
-| Receivable days | 12-month data where available; annual average otherwise | [value] | [annual data is a proxy — label as derived] |
-| Inventory days | [method] | [value] | [same] |
-| Payable days | [method] | [value] | [same] |
-| **Indicative NWC Reference Range** | [historical distribution] | **[range]** | **Not a transaction peg. No SPA mechanism is available.** |
+python calculations.py --company "Lemonade, Inc." --data lemonade/financial-data.csv \
+  --period FY2025 --receivables-metric premiums_receivable --uncollectible-rate 0.15
 
-Explicit statement: *A real NWC peg, excluded items, seasonality adjustments, and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
+python calculations.py --company "Vipshop Holdings Limited" --data vipshop/financial-data.csv \
+  --period FY2025 --receivables-metric trade_receivables --uncollectible-rate 0.15
+```
 
-## 4. Historical net-debt bridge
+The 15% rate is a runtime **ASSUMPTION**, not disclosed data and not an adopted finding. All derived figures in the component cases are recomputed from the CSV inputs by [`calculations.py`](calculations.py); no result is hard-coded.
 
-| Component | Sign | Amount | Source ID | Statement class |
-|---|---|---|---|---|
-| Cash and equivalents | + | | | |
-| Interest-bearing debt (short/long) | − | | | |
-| Finance leases | − | | | |
-| Shareholder loans | − | | | |
-| Accrued interest | − | | | |
-| **Historical net debt** | | | | Derived from disclosed balances |
+## Boundary statement
 
-Debt-like items that cannot be confirmed from public data — guarantees, VAM/earn-out, pending litigation — are recorded in the gap register, not estimated.
+*A real NWC peg, excluded items, seasonality adjustments, closing net-debt mechanics, sustainable EBITDA and any conclusion of misstatement require transaction documents or internal records. They are deliberately outside this case set.*
 
-## 5. Evidence gaps (Unknowns — independent register)
-
-| Gap ID | Missing item | Blocks which conclusion | Current treatment | Closure action | Status |
-|---|---|---|---|---|---|
-| GAP-01 | Post-period collections | Final EBITDA adjustment | "Not reasonably quantifiable based on available evidence" | Obtain collection records to completion date | Open |
-| GAP-02 | Customer-level AR ageing | Receivables-quality verdict | Signal only, no verdict | Obtain aged schedule | Open |
-
-## 6. What would change this assessment (falsifiability)
-
-- [Specific evidence that would strengthen the screening signal]
-- [Specific evidence that would remove it]
-- [Data that would convert a screening into a full QoE conclusion — and why it is not currently available]
-
-## Sources
-
-See [`source-register.md`](source-register.md). Every figure above carries a source ID; every source ID has a numbered source with `Supports` back-references.
+The original blank case structure is preserved at [`case-template.md`](case-template.md).

@@ -4,6 +4,28 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-30
+
+### Fixed
+
+- `case-studies/01-public-company-qoe/calculations.py` no longer applies an uncollectible rate to a negative receivables deviation. The rate is now optional, defaults to `None`, and produces an `Illustrative Impairment Sensitivity` only when the deviation is positive. The output states that this sensitivity is not an EBITDA adjustment.
+- All three case files now report `Selected Working Capital Days Proxy` with the applicable scope: Partial AR/AP Proxy for SAP, not quantifiable for Lemonade, and Inventory-inclusive Proxy for Vipshop. The cases no longer present these figures as a full NWC calculation.
+- `docs/evidence-standard.md` now separates Value Type from Statement Class. `Derived` is a value type, never a statement class. The three source registers and case tables follow the two-field model.
+- `README.md` now lists the three completed case companies and includes `case-studies/`, `tests/`, and `.github/workflows/` in the directory map.
+- `docs/index.md` distinguishes ten core methodology pages from two support pages. `case-studies/selection-criteria.md` now states a case-set selection rule rather than a single-winner rule.
+- `CITATION.cff` records the family name as `QIAN QIAN`, matching the author form used in `README.md` and `SKILL.md`. CFF allows double names in `family-names`.
+- `docs/crawler-access.md` adds `ChatGPT-User` and explains its role as a user-triggered fetch agent, separate from `OAI-SearchBot` search indexing and `GPTBot` training-data crawling.
+
+### Added
+
+- `tests/test_case_calculations.py` recomputes all three case CSVs, checks the printed figures against `case.md`, and covers the positive-deviation and invalid-rate branches.
+- `.github/workflows/case-calculations.yml` runs the calculation tests on every push and pull request.
+
+### Changed
+
+- The Casebook README now points to the same two-field Evidence Standard without defining its own version.
+- Version metadata aligned to v1.1.1 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, and benchmark source notes. The v1.1.1 tag and GitHub Release are created from this commit; historical run and release labels remain unchanged.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
@@ -13,7 +35,6 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `CITATION.cff` — CFF 1.2.0 machine-readable citation metadata, enabling GitHub's "Cite this repository" entry. No DOI is declared because none has been issued.
 - `llms.txt` — navigation index for AI systems and documentation tools, linking to the methodology pages, skill entry point, reference frameworks, evaluation material, benchmark design, and scope boundaries.
 - `README.md` — Documentation, Benchmark, Citation, and "Toward v1.1" sections; version-pinned Skills CLI install command; environment compatibility matrix; precise directory-visibility note (skills.sh listing still 404).
-
 - `docs/evidence-standard.md` — canonical Evidence Standard shared with the Casebook: three statement classes, an independent Unknowns / evidence-gap register, and five-field date semantics. Neither repository extends the definition separately.
 - `case-studies/` — applied-methodology framework and three completed Public-Information-Based QoE Screens: SAP SE (NYSE: SAP, IFRS SaaS), Lemonade, Inc. (NYSE: LMND, US GAAP insurance) and Vipshop Holdings Limited (NYSE: VIPS, US GAAP platform commerce). Each screen has a source register, SEC-filed figures in `financial-data.csv`, a six-part case, falsifiability conditions and an independent Unknowns register. The shared `calculations.py` recomputes every derived figure from CSV inputs and reports gaps instead of estimating. Planned skeletons for pharmaceutical commercialization and SaaS/marketplace unit economics remain.
 - `docs/crawler-access.md` — documents the RFC 9309 placement rule (robots.txt must be at the domain root), the recommended search-vs-training crawler rules, and the distinction between proposed and deployed configuration. No ineffective robots.txt placed in the project subpath.

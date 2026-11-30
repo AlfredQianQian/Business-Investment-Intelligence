@@ -10,10 +10,13 @@ Design rules:
 
 Usage:
     python calculations.py --company SAP --data sap/financial-data.csv \
-        --period FY2025 --receivables-metric trade_receivables --uncollectible-rate 0.15
+        --period FY2025 --receivables-metric trade_receivables
 
     python calculations.py --company Lemonade --data lemonade/financial-data.csv \
-        --period FY2025 --receivables-metric premiums_receivable --uncollectible-rate 0.15
+        --period FY2025 --receivables-metric premiums_receivable
+
+    The optional --uncollectible-rate activates an illustrative impairment
+    sensitivity, and only when the receivables deviation is positive.
 """
 
 import argparse
@@ -92,11 +95,12 @@ def main():
     ap.add_argument("--period", default="FY2025", help="Current fiscal period (default FY2025)")
     ap.add_argument("--receivables-metric", default="trade_receivables",
                     help="Receivables metric to screen (e.g. premiums_receivable)")
-    ap.add_argument("--uncollectible-rate", type=float, default=0.15,
-                    help="ASSUMED uncollectible proportion (default 0.15). Not disclosed data.")
+    ap.add_argument("--uncollectible-rate", type=float, default=None,
+                    help="Optional ASSUMED uncollectible proportion. Not disclosed data. "
+                         "Sensitivity is calculated only for a positive receivables deviation.")
     args = ap.parse_args()
 
-    if not 0 <= args.uncollectible_rate <= 1:
+    if args.uncollectible_rate is not None and not 0 <= args.uncollectible_rate <= 1:
         ap.error("--uncollectible-rate must be between 0 and 1")
 
     data_path = Path(args.data)
@@ -118,8 +122,11 @@ def main():
     print(f"Company: {args.company}")
     print(f"Data file: {data_path}")
     print(f"Periods: {prev} -> {cur}; reporting basis {currency} {unit}")
-    print(f"ASSUMPTION: uncollectible rate = {pct(args.uncollectible_rate)} "
-          "(supplied at runtime; NOT disclosed data)")
+    if args.uncollectible_rate is None:
+        print("ASSUMPTION: no uncollectible rate supplied; impairment sensitivity is not calculated")
+    else:
+        print(f"ASSUMPTION: uncollectible rate = {pct(args.uncollectible_rate)} "
+              "(supplied at runtime; NOT disclosed data)")
     print()
 
     # ---- 1. Receivables / revenue screen -----------------------------------
@@ -133,22 +140,28 @@ def main():
         ar_growth = ar_cur / ar_prev - 1
         gap_pp = (ar_growth - rev_growth) * 100
         implied_ar = ar_prev * (1 + rev_growth)
-        excess_ar = ar_cur - implied_ar
-        effect = excess_ar * args.uncollectible_rate
+        receivables_deviation = ar_cur - implied_ar
         print(f"  Revenue growth       = ({rev_cur}/{rev_prev}) - 1 = {pct(rev_growth)}")
         print(f"  Receivables growth   = ({ar_cur}/{ar_prev}) - 1 = {pct(ar_growth)}")
         print(f"  Gap                  = {gap_pp:.1f} pp")
         print(f"  Implied receivables  = {ar_prev} x (1 + {rev_growth:.4f}) = {implied_ar:.2f}")
-        print(f"  Deviation            = {ar_cur} - {implied_ar:.2f} = {excess_ar:.2f} {currency} {unit}")
-        if excess_ar > 0:
-            print(f"  Conditional EBITDA effect = {excess_ar:.2f} x {pct(args.uncollectible_rate)} "
-                  f"= -{effect:.2f} {currency} {unit}  [ASSUMPTION-BASED SENSITIVITY ONLY]")
+        print(f"  Deviation            = {ar_cur} - {implied_ar:.2f} = "
+              f"{receivables_deviation:.2f} {currency} {unit}")
+        if receivables_deviation > 0:
+            if args.uncollectible_rate is None:
+                print("  Illustrative impairment sensitivity not calculated: no uncollectible rate supplied.")
+            else:
+                sensitivity = receivables_deviation * args.uncollectible_rate
+                print(f"  Illustrative Impairment Sensitivity = {receivables_deviation:.2f} x "
+                      f"{pct(args.uncollectible_rate)} = {sensitivity:.2f} {currency} {unit} "
+                      "[ASSUMPTION-BASED; NOT an EBITDA adjustment]")
         else:
-            print(f"  Conditional effect at assumed rate = {effect:.2f} {currency} {unit}; "
-                  "negative deviation does not imply an understatement finding")
+            print("  No positive receivables excess under this revenue-growth proxy. "
+                  "Impairment sensitivity: N/A.")
         print(f"  Provenance: {provenance(rows, ['revenue', rec_metric], cur)}; "
               f"prior period {provenance(rows, ['revenue', rec_metric], prev)}")
-        print("  Boundary: a deviation is a risk signal, not proof of a revenue-quality problem.")
+        print("  Boundary: a positive deviation is a screening signal; a negative deviation is a "
+              "trend observation. Neither proves a revenue-quality problem.")
     else:
         print(f"  {GAP_TEXT}. Missing: " + "; ".join(gaps[-1].split("; ")[:4]))
 
@@ -176,7 +189,7 @@ def main():
 
     # ---- 3. Indicative working-capital days --------------------------------
     print()
-    print("[3] INDICATIVE WORKING-CAPITAL DAYS")
+    print("[3] SELECTED WORKING CAPITAL DAYS PROXY")
     wc_years = [prev, cur]
     wc_needed = [
         ("revenue", wc_years), ("cost_of_sales", wc_years),
@@ -185,6 +198,16 @@ def main():
     if all(get(rows, m, p) and get(rows, m, p)["value"] is not None
            for m, ps in wc_needed for p in ps):
         observations = []
+        has_dio = all(value_of(rows, "inventory", y) is not None and value_of(rows, "cost_of_sales", y)
+                      for y in wc_years + [prior_period(prev)])
+        has_dpo = all(value_of(rows, "accounts_payable", y) is not None and value_of(rows, "cost_of_sales", y)
+                      for y in wc_years + [prior_period(prev)])
+        if has_dio and has_dpo:
+            proxy_label = "Inventory-inclusive Proxy (DSO + DIO - DPO)"
+        elif has_dpo:
+            proxy_label = "Partial AR/AP Proxy (DSO - DPO)"
+        else:
+            proxy_label = "Partial AR Proxy (DSO only)"
         for year in wc_years:
             base = prior_period(year)
             avg_ar = (value_of(rows, rec_metric, base) + value_of(rows, rec_metric, year)) / 2
@@ -207,14 +230,16 @@ def main():
             else:
                 parts.append("DPO=n/a (comparable trade payables not disclosed/applicable)")
             observations.append((year, nwc_days, parts))
-            print(f"  {year}: " + "; ".join(parts) + f"; indicative net days={nwc_days:.1f}d")
+            print(f"  {year}: " + "; ".join(parts) + f"; selected days={nwc_days:.1f}d")
         vals = [x[1] for x in observations]
-        print(f"  Indicative NWC Reference Range = {min(vals):.1f}d to {max(vals):.1f}d "
-              "(two annual observations, average-balance proxy)")
-        print("  Boundary: NOT a transaction peg; no SPA mechanism or closing settlement is available.")
+        print(f"  Selected Working Capital Days Proxy = {min(vals):.1f}d to {max(vals):.1f}d "
+              f"(two annual observations, average-balance proxy; {proxy_label})")
+        print("  Boundary: this is not full operating NWC unless every material operating current "
+              "asset and liability is supported. It is NOT a transaction peg; no SPA mechanism or "
+              "closing settlement is available.")
         print(f"  Provenance: {provenance(rows, ['revenue', 'cost_of_sales', rec_metric], cur)}")
     else:
-        gaps.append(f"Indicative working-capital days {cur}: required annual inputs incomplete")
+        gaps.append(f"Selected working capital days proxy {cur}: required annual inputs incomplete")
         print(f"  {GAP_TEXT}. Required revenue/COGS/receivable/payable balances are incomplete or not applicable.")
 
     # ---- 4. Historical net-debt / net-liquidity bridge ---------------------

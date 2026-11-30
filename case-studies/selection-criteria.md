@@ -33,7 +33,7 @@ version: "1.0"
 | **F5 — Reproducibility** | Figures scattered across sources | Figures in one annual report | Figures in one report with a machine-readable filing or consistent table structure |
 | **F6 — Boundary demonstration** | Nothing to disclose | Minor caveats | Clear opportunity to show where public data cannot support a Full QoE conclusion |
 
-**Selection rule:** choose the highest total among candidates that pass all six gates. In a tie, prefer the candidate with the higher F2 and F4 score — the case must exercise the methodology, not merely describe a company.
+**Selection rule:** pass all six gates first, then build a case set that covers different accounting frameworks, business models, growth directions, and quantifiability boundaries. A candidate is selected when it adds coverage the set does not already have. Where two candidates add similar coverage, prefer the higher F2 and F4 scores so the case exercises the methodology.
 
 ## 3. Explicit exclusions
 
@@ -42,12 +42,12 @@ version: "1.0"
 - **No stock recommendation.** The case is a methodology demonstration; it does not rate a security or give investment advice.
 - **No anonymous or inaccessible sources.** Every figure must trace to a document a reader can retrieve.
 
-## 4. What the first case is designed to produce
+## 4. What the case set is designed to produce
 
 1. A `financial-data.csv` containing only figures extracted from public filings, each tagged with source ID, period, currency, unit, and statement class.
 2. A `calculations.py` that recomputes every derived figure from that CSV — no hard-coded results — and prints the formula used.
 3. A `case.md` in which every material finding follows the six-part standard and every unquantifiable item is recorded as a GAP entry.
-4. An `Indicative NWC Reference Range` derived from historical data, explicitly labelled as indicative rather than a transaction peg.
+4. A `Selected Working Capital Days Proxy` derived from historical data, labelled as Partial AR/AP, Inventory-inclusive, or Full Operating NWC according to the evidence. It is never presented as a transaction peg.
 5. A historical net-debt bridge, with all debt-like items that cannot be confirmed from public data recorded as Unknowns.
 
 ## 5. Candidate record template
@@ -64,4 +64,4 @@ Record candidates below with a source and date. A candidate is not "selected" un
 
 ## Evidence boundary
 
-This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes plus an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.0.
+This selection standard uses the canonical [Evidence Standard](../docs/evidence-standard.md): three statement classes, separate Value Type and Statement Class fields, and an independent evidence-gap register, with distinct date semantics. Source version: BII v1.1.1.

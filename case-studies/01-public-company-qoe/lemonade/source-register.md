@@ -4,7 +4,7 @@
 
 ## Evidence standard
 
-All reported figures are **Verified Facts** as filed. Derived comparisons are labelled **Derived**. The premium-receivable allowance is a disclosed estimate; our inference about cash conversion is an **Analytical Hypothesis**. Unknowns are kept in a separate gap register.
+All reported figures are **Verified Facts** as filed. Value Type and Statement Class are recorded as separate columns. The premium-receivable allowance is a disclosed estimate; our inference about cash conversion is an **Analytical Hypothesis**. Unknowns are kept in a separate gap register.
 
 `event_period`: FY2023–FY2025, year ended 31 December.  
 `disclosure_date`: 2026-02-25 for the FY2025 10-K.  
@@ -15,26 +15,26 @@ All reported figures are **Verified Facts** as filed. Derived comparisons are la
 
 | ID | Source title | Publisher / filing | `disclosure_date` | `accessed_date` | Primary? | Supports |
 |---|---|---|---|---|---|---|
-| S001 | [Lemonade, Inc. 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm) | SEC EDGAR; accession 0001691421-26-000016; primary document `lmnd-20251231.htm` | 2026-02-25 | 2026-11-30 | Yes | C001–C011 |
+| S001 | [Lemonade, Inc. 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm) | SEC EDGAR; accession 0001691421-26-000016; primary document `lmnd-20251231.htm` | 2026-02-25 | 2026-11-30 | Yes | C001–C012 |
 | S002 | [SEC XBRL companyfacts for CIK 1691421](https://data.sec.gov/api/xbrl/companyfacts/CIK0001691421.json) | SEC; machine-readable representation of filings | Continuous, values cited from 2026-02-25 filing | 2026-11-30 | Yes — same filing, machine-readable cross-check | C001–C008, C010 |
 | S003 | [SEC submissions metadata for CIK 1691421](https://data.sec.gov/submissions/CIK0001691421.json) | SEC | Continuous | 2026-11-30 | Yes — identity/exchange metadata | C012 |
 
 ## Claim → source map
 
-| Claim ID | Claim | Statement class | Source ID | Note |
+| Claim ID | Claim | Value Type | Statement Class | Source ID | Note |
 |---|---|---|---|---|
-| C001 | FY2025 revenue = USD 737.9m; FY2024 = USD 526.5m | Verified Fact | S001, S002 | `us-gaap:Revenues`; consolidated |
-| C002 | FY2025 premiums receivable = USD 402.3m; FY2024 = USD 301.2m | Verified Fact | S001, S002 | `us-gaap:PremiumsReceivableAtCarryingValue` |
-| C003 | Revenue growth = 40.2%; receivable growth = 33.6%; gap = −6.6 pp | Derived | S001, S002 | Formula in `../calculations.py` |
-| C004 | Premium-receivable allowance = USD 4.1m at 2025-12-31 | Verified Fact | S001, S002 | Disclosed accounting estimate |
-| C005 | FY2025 operating cash outflow = USD 16.5m | Verified Fact | S001, S002 | `us-gaap:NetCashProvidedByUsedInOperatingActivities` |
-| C006 | FY2025 net loss = USD 165.5m | Verified Fact | S001, S002 | `us-gaap:NetIncomeLoss` |
-| C007 | OCF / net-loss magnitude = 0.10 | Derived | S001, S002 | Not a conventional cash-conversion ratio |
-| C008 | Partial historical net liquidity = USD 200.6m | Derived from disclosed balances | S001, S002 | Cash − line of credit − lease liabilities − accrued interest |
-| C009 | Premium receivable is reported net of allowance; allowance review considers outstanding amounts, collection period and creditworthiness | Company Claim | S001 | Accounting-policy statement; capability not independently verified |
-| C010 | 15% uncollectible sensitivity is an ASSUMPTION, not disclosed data | Analytical Hypothesis | S001, S002; runtime input | Shown only as a conditional sensitivity |
-| C011 | Working-capital day range is not quantifiable from the selected filing | Evidence gap | S001 | No comparable cost-of-sales/inventory/trade-payable set |
-| C012 | Lemonade, Inc. is listed on NYSE under ticker LMND and files 10-K | Verified Fact | S003 | SEC submissions metadata |
+| C001 | FY2025 revenue = USD 737.9m; FY2024 = USD 526.5m | Disclosed | Verified Fact | S001, S002 | `us-gaap:Revenues`; consolidated |
+| C002 | FY2025 premiums receivable = USD 402.3m; FY2024 = USD 301.2m | Disclosed | Verified Fact | S001, S002 | `us-gaap:PremiumsReceivableAtCarryingValue` |
+| C003 | Revenue growth = 40.2%; receivable growth = 33.6%; gap = −6.6 pp | Derived | Verified Fact | S001, S002 | Formula in `../calculations.py` |
+| C004 | Premium-receivable allowance = USD 4.1m at 2025-12-31 | Disclosed | Verified Fact | S001, S002 | Disclosed accounting estimate |
+| C005 | FY2025 operating cash outflow = USD 16.5m | Disclosed | Verified Fact | S001, S002 | `us-gaap:NetCashProvidedByUsedInOperatingActivities` |
+| C006 | FY2025 net loss = USD 165.5m | Disclosed | Verified Fact | S001, S002 | `us-gaap:NetIncomeLoss` |
+| C007 | OCF / net-loss magnitude = 0.10 | Derived | Verified Fact | S001, S002 | Not a conventional cash-conversion ratio |
+| C008 | Partial historical net liquidity = USD 200.6m | Derived | Verified Fact | S001, S002 | Cash − line of credit − lease liabilities − accrued interest |
+| C009 | Premium receivable is reported net of allowance; allowance review considers outstanding amounts, collection period and creditworthiness | Disclosed | Company Claim | S001 | Accounting-policy statement; capability not independently verified |
+| C010 | No uncollectible rate is supplied by default; an optional rate is an ASSUMPTION, not disclosed data | Assumption | Analytical Hypothesis | S001, S002; runtime input | Sensitivity is calculated only for a positive receivables deviation; never an EBITDA adjustment |
+| C011 | Working-capital day range is not quantifiable from the selected filing | Unknown | Evidence Gap Register | S001 | No comparable cost-of-sales/inventory/trade-payable set |
+| C012 | Lemonade, Inc. is listed on NYSE under ticker LMND and files 10-K | Disclosed | Verified Fact | S003 | SEC submissions metadata |
 
 ## Conflicts and limitations
 

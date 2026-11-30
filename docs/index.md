@@ -4,12 +4,12 @@ description: "Methodology hub for an evidence-driven agent skill covering commer
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.0"
+source_version: "1.1.1"
 ---
 
 # Business & Investment Intelligence — Documentation
 
-> **Status: published methodology pages.** All twelve pages below are complete, self-contained articles with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version`, so a claim can be checked against the framework release that implements it. All worked figures are hypothetical.
+> **Status: published methodology pages.** The set has ten core methodology articles and two support pages. All twelve are complete, with definitions, reasoning, worked examples, and explicit boundaries. Each records its `source_version`, so a claim can be checked against the framework release that implements it. Worked figures are hypothetical unless a page links to a public case study.
 
 ## What this knowledge base is for
 
@@ -56,7 +56,7 @@ The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Inte
 
 | Case | Status | Method demonstrated |
 |---|---|---|
-| [Public-Information-Based QoE Screening](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe) | Completed for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited | Six-part findings, receivables/revenue gap, indicative NWC range, historical net liquidity, unquantifiable branch |
+| [Public-Information-Based QoE Screening](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies/01-public-company-qoe) | Completed for SAP SE, Lemonade, Inc. and Vipshop Holdings Limited | Six-part findings, receivables/revenue gap, selected working capital days proxy, historical net liquidity, unquantifiable branch |
 | Pharmaceutical Commercialization | Planned | Channel governance, patient management, revenue realization |
 | Marketplace / SaaS Unit Economics | Planned | CAC/LTV, contribution margin, retention, revenue quality |
 

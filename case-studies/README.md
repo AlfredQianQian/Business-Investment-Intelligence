@@ -21,7 +21,7 @@ All cases here use the canonical [Evidence Standard](../docs/evidence-standard.m
 
 | # | Case | Status | Core method demonstrated |
 |---|---|---|---|
-| 01 | `01-public-company-qoe/` — Public-Information-Based QoE Screening | **Completed for three NYSE-listed companies**: SAP SE, Lemonade, Inc., Vipshop Holdings Limited | Six-part output standard, receivables/revenue gap, indicative NWC range, historical net liquidity, unquantifiable branch |
+| 01 | `01-public-company-qoe/` — Public-Information-Based QoE Screening | **Completed for three NYSE-listed companies**: SAP SE, Lemonade, Inc., Vipshop Holdings Limited | Six-part output standard, receivables/revenue gap, selected working capital days proxy, historical net liquidity, unquantifiable branch |
 | 02 | `02-pharmaceutical-commercialization/` — Pharmaceutical commercialization | Planned | Channel governance, patient management, commercialization efficiency |
 | 03 | `03-marketplace-saas-unit-economics/` — Marketplace / SaaS unit economics | Planned | CAC, LTV, contribution margin, retention, revenue quality |
 
@@ -50,6 +50,7 @@ Cases 02 and 03 begin with `case.md` and `source-register.md`; data and calculat
 - No real-company allegation of fraud or misstatement; a divergence is a risk signal requiring investigation.
 - No improvement or benchmark claim sourced from these cases until a recorded experiment exists.
 - All worked figures must be traceable to a source ID in `source-register.md`.
+- `../tests/test_case_calculations.py` recomputes every case and checks the printed figures against the values stated in `case.md`; GitHub Actions runs it on push and pull request.
 - Case status and source-check dates follow the canonical date semantics; a rewrite is not a re-check.
 
 ## Selection

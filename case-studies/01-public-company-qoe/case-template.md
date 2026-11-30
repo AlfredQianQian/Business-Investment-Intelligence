@@ -28,7 +28,7 @@ This case is a **screening based on public information**. Annual reports and exc
 - **Do not call this a full QoE due diligence**, a valuation, or an audit.
 - Receivables growth above revenue growth is a **risk signal that warrants investigation** — on its own it does **not** prove a revenue-quality problem.
 - Any sustainable-EBITDA bridge is **conditional on stated assumptions** and must be labelled as derived/assumed under the Evidence Standard.
-- An NWC benchmark derived from history is an **Indicative NWC Reference Range** — **not** a transaction peg.
+- A historical working-capital benchmark is a **Selected Working Capital Days Proxy**. Label it Partial AR/AP Proxy, Inventory-inclusive Proxy, or Full Operating NWC only when the evidence supports it. It is **not** a transaction peg.
 - A net-debt bridge is **historical**, built from disclosed balances — **not** a closing net-debt adjustment.
 - No figure, source, or conclusion may assert fraud or misstatement.
 
@@ -61,20 +61,20 @@ This case is a **screening based on public information**. Annual reports and exc
 | Line | Effect on EBITDA | Basis | Statement class |
 |---|---|---|---|
 | Reported EBITDA | starting point | [source ID, period] | Verified Fact |
-| [Adjustment 1 — e.g. disclosed non-recurring item] | [amount] | [note; formula] | Verified Fact / Derived |
+| [Adjustment 1 — e.g. disclosed non-recurring item] | [amount] | [note; formula] | Verified Fact |
 | [Adjustment 2 — assumed rate] | [amount] | **[assumption — basis stated]** | Analytical Hypothesis |
-| **Conditional sustainable EBITDA** | **[result]** | all lines traceable | Derived |
+| **Conditional sustainable EBITDA** | **[result]** | all lines traceable | Verified Fact or Analytical Hypothesis, by line |
 
-**Bridge caveat:** each adjustment is conditional. The 15% uncollectible style assumption must be presented as an assumption, never as disclosed data. If a rate cannot be defended from public evidence, the line is not quantified and a GAP entry is opened.
+**Bridge caveat:** each adjustment is conditional. An uncollectible rate is optional, must be supplied explicitly, and must be labelled as an assumption. Calculate an Illustrative Impairment Sensitivity only for a positive receivables deviation; never treat it as disclosed data or an EBITDA adjustment. If a rate cannot be defended from public evidence, the line is not quantified and a GAP entry is opened.
 
-## 3. Indicative NWC reference range
+## 3. Selected working capital days proxy
 
 | Component | Method | Result | Boundary |
 |---|---|---|---|
 | Receivable days | 12-month data where available; annual average otherwise | [value] | [annual data is a proxy — label as derived] |
 | Inventory days | [method] | [value] | [same] |
 | Payable days | [method] | [value] | [same] |
-| **Indicative NWC Reference Range** | [historical distribution] | **[range]** | **Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working Capital Days Proxy** | [historical distribution] | **[range]** | **Label the proxy scope. Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments, and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 
@@ -87,7 +87,7 @@ Explicit statement: *A real NWC peg, excluded items, seasonality adjustments, an
 | Finance leases | − | | | |
 | Shareholder loans | − | | | |
 | Accrued interest | − | | | |
-| **Historical net debt** | | | | Derived from disclosed balances |
+| **Historical net debt** | | | | Verified Fact |
 
 Debt-like items that cannot be confirmed from public data — guarantees, VAM/earn-out, pending litigation — are recorded in the gap register, not estimated.
 

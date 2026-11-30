@@ -27,9 +27,9 @@
 The 10-K discloses premiums receivable and an allowance, but not policyholder-level ageing, post-period collections, or the operating ledger behind cash conversion. Insurance economics also do not support the same DSO+DIO−DPO framework used for product/platform businesses. Therefore:
 
 - Premium-receivable growth below revenue growth is **not** proof of collection quality.
-- The disclosed USD 4.1m allowance is an **accounting estimate**, not a disclosed uncollectible rate.
-- The 15% uncollectible rate is an **ASSUMPTION supplied at runtime** for sensitivity only.
-- A full Indicative NWC Reference Range is **Not reasonably quantifiable based on available evidence**.
+- The disclosed USD 4.1m allowance is an **accounting estimate**, not a disclosed uncollectible rate. No impairment sensitivity is calculated for the negative deviation.
+- No uncollectible rate is supplied by default. Any rate passed at runtime is an **ASSUMPTION** and is not adopted as a finding.
+- A Selected Working Capital Days Proxy is **Not reasonably quantifiable based on available evidence**.
 - No fraud, misstatement or investment conclusion is asserted.
 
 ## Quick Reference
@@ -50,7 +50,7 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 - **Evidence:** S001 consolidated statements and Note 4 accounting policies; S002 `us-gaap:Revenues`, `us-gaap:PremiumsReceivableAtCarryingValue` and allowance tag; USD millions; consolidated; FY2024–FY2025.
 - **Analysis:** The receivable balance grew more slowly than revenue, which does not support the common adverse signal of receivables outrunning revenue. However, the absolute receivable balance is large relative to quarterly revenue and the allowance is an estimate; without ageing and subsequent receipts, no collection-quality verdict is supportable. (C002–C004, GAP-01, GAP-02)
 - **Risk Level:** **Medium** for evidence sufficiency; the direction of the ratio is not adverse, but the insurance-specific receivable and negative OCF require separate evidence.
-- **Financial Impact:** At the runtime **ASSUMPTION** of 15%, the mechanical sensitivity is USD **−2.98m**. This is not an adopted adjustment and the rate is not disclosed. If the assumption is rejected, the exact gap phrase applies: *Not reasonably quantifiable based on available evidence*. (C010)
+- **Financial Impact:** No impairment sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Impairment Sensitivity**, not an EBITDA adjustment. The disclosed allowance is not used as a loss rate. (C010)
 - **Recommendation:** Obtain policyholder-level ageing, subsequent collection history and the allowance roll-forward before any earnings-quality adjustment.
 
 ### Finding 2 — net loss versus operating cash flow
@@ -69,19 +69,19 @@ The 10-K discloses premiums receivable and an allowance, but not policyholder-le
 | Reported EBITDA | Not available | No reported EBITDA line selected as an input | Evidence gap |
 | Net loss | USD −165.5m | S001; S002 `us-gaap:NetIncomeLoss` | Verified Fact |
 | Operating cash outflow | USD −16.5m | S001; S002 | Verified Fact |
-| Premiums-receivable sensitivity | USD −2.98m | 15% **ASSUMPTION** on the negative deviation | Analytical Hypothesis — not adopted |
+| Premiums-receivable sensitivity | Not calculated | Negative deviation; no rate supplied | Evidence gap — not an adjustment |
 | Conditional sustainable EBITDA | **Not reasonably quantifiable based on available evidence** | Public filings cannot validate the uncollectible rate or collection timing | Evidence gap |
 
 **Bridge caveat:** the allowance of USD 4.1m is a disclosed estimate, not an inferred uncollectible rate. No sustainable EBITDA is claimed.
 
-## 3. Indicative NWC reference range
+## 3. Selected working capital days proxy
 
 | Component | Method | Result | Boundary |
 |---|---|---|---|
 | Receivable days | Average premiums receivable / revenue × 365 | Not quantifiable from the selected comparable-input set | Insurance receivable is not a direct analogue of trade receivables |
 | Inventory days | Not applicable | n/a | Insurance business |
 | Payable days | Not applicable | n/a | No comparable trade-payable balance selected |
-| **Indicative NWC Reference Range** | — | **Not reasonably quantifiable based on available evidence** | **Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working Capital Days Proxy** | — | **Not reasonably quantifiable based on available evidence** | **Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 
@@ -96,7 +96,7 @@ Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and
 | Accrued interest | − | 2.3 | S001, S002 | Verified Fact |
 | Shareholder loans | — | not confirmed | S001 | Evidence gap |
 | Long-term debt | — | not confirmed | S001 | Evidence gap |
-| **Partial historical net liquidity** | | **200.6** | Derived from disclosed balances | Derived |
+| **Partial historical net liquidity** | | **200.6** | Derived from disclosed balances | Verified Fact |
 
 Restricted cash of USD 11.8m is excluded. The bridge is historical and is not a closing net-debt adjustment.
 
@@ -106,7 +106,7 @@ Restricted cash of USD 11.8m is excluded. The bridge is historical and is not a 
 |---|---|---|---|---|---|
 | GAP-01 | Post-period premium collections | Final EBITDA adjustment | Not reasonably quantifiable based on available evidence | Obtain collection records | Open |
 | GAP-02 | Policyholder-level ageing | Receivables-quality verdict | Signal only, no verdict | Obtain aged schedule | Open |
-| GAP-03 | Comparable insurance-specific cost/payable inputs | NWC reference range | Not reasonably quantifiable based on available evidence | Obtain operating schedule | Open |
+| GAP-03 | Comparable insurance-specific cost/payable inputs | Working capital days proxy | Not reasonably quantifiable based on available evidence | Obtain operating schedule | Open |
 | GAP-04 | Long-term debt / shareholder loans | Complete bridge | Excluded from partial bridge | Obtain financing note detail | Open |
 
 ## 6. What would change this assessment
@@ -121,7 +121,7 @@ From `../`:
 
 ```bash
 python calculations.py --company "Lemonade, Inc." --data lemonade/financial-data.csv \
-  --period FY2025 --receivables-metric premiums_receivable --uncollectible-rate 0.15
+  --period FY2025 --receivables-metric premiums_receivable
 ```
 
 ## Sources

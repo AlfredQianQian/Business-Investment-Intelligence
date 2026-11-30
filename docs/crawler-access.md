@@ -28,6 +28,9 @@ A `robots.txt` placed under the project's `/docs` directory is served at the pro
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: Claude-SearchBot
 Allow: /
 
@@ -47,12 +50,15 @@ Sitemap: https://alfredqianqian.github.io/Business-Investment-Intelligence/sitem
 | Crawler | Role | Rule |
 |---|---|---|
 | `OAI-SearchBot` | ChatGPT Search discovery / indexing | Allow |
+| `ChatGPT-User` | User-triggered page fetch in ChatGPT or Custom GPTs | Allow |
 | `GPTBot` | OpenAI training-data collection | Disallow |
 | `Claude-SearchBot` | Claude search indexing | Allow |
 | `Claude-User` | Claude page fetch when answering a user query | Allow |
 | `ClaudeBot` | Anthropic training-data collection | Disallow |
 
-Search indexing and training-data collection are different functions and should not be treated as one category of "AI crawler".
+`OAI-SearchBot` controls whether content can appear in ChatGPT search results. `ChatGPT-User` handles fetches a user asks for during a conversation, including GPT Actions. OpenAI states that `ChatGPT-User` does not crawl automatically and that robots.txt rules may not apply to those user-initiated requests. Allowing it does not affect search indexing, which is governed by `OAI-SearchBot`. Anthropic draws the same line between `Claude-SearchBot` for search, `Claude-User` for user-directed fetches, and `ClaudeBot` for training-data collection.
+
+Sources: [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots) and [Anthropic crawler documentation](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler).
 
 ## Sitemap
 

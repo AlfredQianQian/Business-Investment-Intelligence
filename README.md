@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.0** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.0 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.0). This is a knowledge-base release: the core methodology is unchanged; the release adds citable documentation, benchmark design, and three public-information case studies.
+> **Current release: v1.1.1** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.1 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.1). This patch fixes the QoE sensitivity logic, tightens evidence classification and working-capital terminology, and adds automated case tests.
 >
 > **Citable knowledge base (in build-out):** the [`docs/`](docs/index.md) methodology pages, [`CITATION.cff`](CITATION.cff), and [`llms.txt`](llms.txt) are now in the repository. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -65,9 +65,15 @@ The [`docs/`](docs/index.md) directory is the public, citable form of the method
 
 ## Case studies
 
-The [`case-studies/`](case-studies/README.md) directory applies the methodology to real, publicly documented situations and is distinct from the [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): this directory shows *how the analysis runs*, the Casebook describes *what to analyse*.
+The [`case-studies/`](case-studies/README.md) directory applies the methodology to three real, publicly documented companies:
 
-Target selection is governed by [`case-studies/selection-criteria.md`](case-studies/selection-criteria.md). The first case is a completed **Public-Information-Based QoE Screening** set covering [SAP SE](case-studies/01-public-company-qoe/sap/case.md), [Lemonade, Inc.](case-studies/01-public-company-qoe/lemonade/case.md) and [Vipshop Holdings Limited](case-studies/01-public-company-qoe/vipshop/case.md) — deliberately not labelled full QoE due diligence, because public filings cannot supply general-ledger, customer-level ageing, post-period collection, or SPA evidence. Each company has a source register and a `financial-data.csv`; the shared `calculations.py` recomputes every derived figure from the CSV inputs and reports gaps instead of estimating them.
+1. [SAP SE](case-studies/01-public-company-qoe/sap/case.md) — IFRS / enterprise software
+2. [Lemonade, Inc.](case-studies/01-public-company-qoe/lemonade/case.md) — US GAAP / insurtech
+3. [Vipshop Holdings Limited](case-studies/01-public-company-qoe/vipshop/case.md) — US GAAP / platform commerce
+
+The case set demonstrates public-information-based Quality of Earnings Screening: revenue-quality indicators, cash conversion, selected working-capital days proxies, historical net liquidity, and explicit evidence gaps. Each case has a source register, machine-readable financial data in CSV, reproducible calculations, and stated analytical limits.
+
+These are screening exercises. They are not full QoE due diligence, audits, valuations, or investment recommendations. See [`case-studies/README.md`](case-studies/README.md) and the [selection criteria](case-studies/selection-criteria.md) for scope and target selection.
 
 For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries.
 
@@ -89,9 +95,13 @@ business-investment-intelligence/
 ├── CHANGELOG.md
 ├── requirements.txt                  # Python dependencies for the scripts
 ├── EVALUATION.md                     # Suggested evaluation tasks for agents
-├── docs/                             # Public methodology pages (v1.1, published)
+├── docs/                             # Public methodology pages (published)
 │   ├── index.md                      # Documentation hub, reading paths, scope boundary
-│   └── (10 methodology pages)        # Overview → workflow → evidence → FDD → QoE → NWC → valuation → limits
+│   ├── (10 core methodology pages)   # Overview → workflow → evidence → FDD → QoE → NWC → valuation → limits
+│   └── (2 support pages)             # Evidence Standard; crawler access and robots.txt placement
+├── case-studies/                     # Three public-information QoE screening cases
+│   ├── selection-criteria.md         # Mandatory gates and scoring factors
+│   └── 01-public-company-qoe/        # SAP, Lemonade and Vipshop data, registers and calculations
 ├── benchmarks/                       # Controlled comparison design; results not yet run
 │   ├── benchmark-methodology.md      # Experimental design and integrity rules
 │   ├── benchmark-tasks.md            # Ten controlled tasks B01–B10
@@ -112,9 +122,13 @@ business-investment-intelligence/
 │   ├── sample_charts.json            # Runnable chart specification (all five types)
 │   ├── sample_investment_memo.md     # Illustrative memo following the six-part standard
 │   └── sample_output/                # Generated DOCX + charts for reference
-└── scripts/
-    ├── build_research_report.py      # JSON → DOCX (with --blank template)
-    └── generate_charts.py            # JSON → PNG (5 chart types)
+├── scripts/
+│   ├── build_research_report.py      # JSON → DOCX (with --blank template)
+│   └── generate_charts.py            # JSON → PNG (5 chart types)
+├── tests/
+│   └── test_case_calculations.py     # Recomputes all three cases and checks figures
+└── .github/workflows/
+    └── case-calculations.yml         # Runs calculation tests on push and pull request
 ```
 
 ## Installation
@@ -135,7 +149,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.0 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.1 \
   --skill business-investment-due-diligence
 ```
 
@@ -244,7 +258,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.0"
+version: "1.1.1"
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```

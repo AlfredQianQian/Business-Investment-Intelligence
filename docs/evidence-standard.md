@@ -3,8 +3,8 @@ title: "Evidence Standard — Statement Classes, Gaps, and Date Semantics"
 description: "The canonical evidence standard shared by Business & Investment Intelligence and the AI-Native Business Casebook: three statement classes, an independent evidence-gap register, and unified date semantics."
 status: published
 published: "2026-11-30"
-version: "1.1"
-source_version: "1.1.0"
+version: "1.2"
+source_version: "1.1.1"
 ---
 
 # Evidence Standard — Statement Classes, Gaps, and Date Semantics
@@ -31,7 +31,21 @@ There are **three statement classes** — things a report asserts — and **one 
 
 Every assertion in a case or report belongs to exactly one of the three statement classes. Items that cannot be asserted are recorded in the evidence-gap register with the specific data needed to close them.
 
-## 2. The three statement classes
+## 2. Value type and statement class
+
+Use two labels for every input. Value Type says where a figure comes from and how it was produced. Statement Class says what kind of claim the report is making. `Derived` is a value type. It is never a statement class.
+
+| Value Type | Meaning | Statement Class |
+|---|---|---|
+| Disclosed | Taken from a filed or published source | Verified Fact |
+| Derived | Recomputable arithmetic from disclosed inputs | Verified Fact |
+| Derived | A proxy or interpretation that requires a judgement about scope | Analytical Hypothesis |
+| Assumption | Supplied by the analyst, not disclosed by the source | Analytical Hypothesis |
+| Unknown | Not obtained, not disclosed, or not verifiable | Evidence Gap Register |
+
+A growth rate calculated from two filed revenue figures has Value Type `Derived` and Statement Class `Verified Fact`. A working-capital days proxy that substitutes broad payables for trade payables has Value Type `Derived` and Statement Class `Analytical Hypothesis`. An impairment rate entered by the analyst has Value Type `Assumption` and Statement Class `Analytical Hypothesis`.
+
+## 3. The three statement classes
 
 ### Verified Fact
 
@@ -54,7 +68,7 @@ An inference drawn from public information — a causal interpretation, a risk j
 - **Treatment:** label as inference; state what would support or falsify it.
 - **Requirement:** every case includes a falsifiability check — *What Would Change My Assessment?* — so a judgement can be revised rather than defended.
 
-## 3. The evidence-gap register (Unknowns)
+## 4. The evidence-gap register (Unknowns)
 
 Unknowns are recorded **separately** from the statement classes, in a dedicated register. An entry contains:
 
@@ -74,7 +88,7 @@ Rules:
 - "Not reasonably quantifiable based on available evidence" is a valid output, not a failure.
 - Group-level figures are not attributed to a subsidiary; an undisclosed segment figure stays an Unknown.
 
-## 4. Date semantics — five distinct concepts
+## 5. Date semantics — five distinct concepts
 
 A rewrite is not a fact check. The following fields describe different events and must not be collapsed:
 
@@ -96,7 +110,7 @@ Two status fields describe the entity and the research, not the document:
 
 Where only part of the source set was re-checked, say which part, and update `sources_last_checked` only for that scope. Where a company has two entities with different outcomes, record both statuses explicitly rather than merging them.
 
-## 5. Cross-repository operating rules
+## 6. Cross-repository operating rules
 
 These apply in both the Casebook and BII case studies:
 
@@ -108,10 +122,10 @@ These apply in both the Casebook and BII case studies:
 6. **Provenance** — public and internal sources labelled separately; author working notes marked "not publicly distributed" document provenance but are not inspectable evidence.
 7. **No commercial relationship** — state it explicitly when one exists; label paid or sponsored sources as such.
 
-## 6. Relationship to the six-part output standard
+## 7. Relationship to the six-part output standard
 
 The Evidence Standard governs **how a claim is labelled**. The [six-part Evidence Output Standard](evidence-based-analysis.md) governs **how a material finding is written** — Finding / Evidence / Analysis / Risk Level / Financial Impact / Recommendation. They are complementary: a compliant finding uses the Evidence Standard to mark each of its inputs and the gap register to handle what it cannot quantify.
 
 ## Sources and version
 
-Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.1, aligned to BII methodology source v1.1.0.
+Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.1.

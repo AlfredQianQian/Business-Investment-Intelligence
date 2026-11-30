@@ -27,8 +27,8 @@
 The 20-F provides consolidated balances and notes but not customer-level ageing, post-period collections, merchant-level settlement detail or cut-off testing. Therefore:
 
 - Close alignment between revenue and receivable growth is **not** proof of high revenue quality.
-- The 15% uncollectible rate is an **ASSUMPTION supplied at runtime** for sensitivity only.
-- The Indicative NWC Reference Range is historical, **not** a transaction peg.
+- No uncollectible rate is supplied by default; impairment sensitivity is not calculated.
+- The Selected Working Capital Days Proxy is historical, **not** a transaction peg.
 - The net-liquidity bridge is historical, **not** a closing net-debt adjustment.
 - No fraud, misstatement or investment conclusion is asserted.
 
@@ -36,7 +36,7 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 
 - **Business model:** platform/discount retail; product revenue plus marketplace/other revenue.
 - **Key screening signal:** FY2025 revenue fell **2.3%** and net trade receivables fell **2.8%**, a **−0.5 pp** deviation; OCF / net profit = **1.03**.
-- **Working capital:** Indicative NWC Reference Range **−45.1d to −36.2d**.
+- **Working capital:** Selected Working Capital Days Proxy **−45.1d to −36.2d** (inventory-inclusive).
 - **Historical net liquidity:** **CNY 22,318.628m**, including short-term investments and excluding restricted cash.
 - **Last source check:** 2026-11-30.
 - **Canonical source:** [FY2025 20-F, accession 0001104659-26-044015](https://www.sec.gov/Archives/edgar/data/1529192/000110465926044015/vips-20251231x20f.htm).
@@ -49,7 +49,7 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 - **Evidence:** S001 consolidated income statement and balance sheet; S002 `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax` and `us-gaap:AccountsReceivableNetCurrent`; CNY millions; consolidated; FY2024–FY2025.
 - **Analysis:** The close alignment is consistent with receivables moving with sales, but it does not validate cut-off, customer concentration or collectability. Platform settlement timing can also compress receivable days. (C002, C003, GAP-01, GAP-02)
 - **Risk Level:** **Low** for the specific growth-gap signal; classification is based on the small deviation, not on a broader conclusion about revenue quality.
-- **Financial Impact:** At the runtime **ASSUMPTION** of 15%, the mechanical sensitivity is CNY **−0.72m**. This is a conditional sensitivity only, not an adopted adjustment. If the assumption is rejected, the exact gap phrase applies: *Not reasonably quantifiable based on available evidence*. (C010)
+- **Financial Impact:** No impairment sensitivity is calculated. The FY2025 deviation is negative, so there is no positive receivables excess to test under the revenue-growth proxy. A positive deviation with an explicitly supplied rate would produce an **Illustrative Impairment Sensitivity**, not an EBITDA adjustment. (C010)
 - **Recommendation:** Obtain post-period collections and merchant/customer-level ageing before considering any adjustment.
 
 ### Finding 2 — profit versus operating cash flow
@@ -69,19 +69,19 @@ The 20-F provides consolidated balances and notes but not customer-level ageing,
 | Operating profit | CNY 8,135.946m | S001, FY2025 income statement | Verified Fact |
 | Net profit | CNY 7,242.490m | S001; S002 `us-gaap:NetIncomeLoss` | Verified Fact |
 | OCF | CNY 7,454.245m | S001; S002 | Verified Fact |
-| Receivables-based sensitivity | CNY −0.72m | 15% **ASSUMPTION** on the negative deviation | Analytical Hypothesis — not adopted |
+| Receivables-based sensitivity | Not calculated | Negative deviation; no rate supplied | Evidence gap — not an adjustment |
 | Conditional sustainable EBITDA | **Not reasonably quantifiable based on available evidence** | Public filings cannot validate the uncollectible rate or post-period collections | Evidence gap |
 
 **Bridge caveat:** no EBITDA proxy is asserted. The sensitivity line is not an adjustment.
 
-## 3. Indicative NWC reference range
+## 3. Selected working capital days proxy
 
 | Component | Method | Result | Boundary |
 |---|---|---|---|
 | Receivable days | Average net trade receivables / revenue × 365 | FY2024 2.9d; FY2025 3.1d | Annual-balance proxy |
 | Inventory days | Average inventory / cost of revenue × 365 | FY2024 23.5d; FY2025 22.8d | Annual-balance proxy |
 | Payable days | Average accounts payable / cost of revenue × 365 | FY2024 71.4d; FY2025 62.1d | Annual-balance proxy |
-| **Indicative NWC Reference Range** | Two-year distribution of DSO + DIO − DPO | **−45.1d to −36.2d** | **Not a transaction peg. No SPA mechanism is available.** |
+| **Selected Working Capital Days Proxy** | Two-year distribution of DSO + DIO − DPO; Inventory-inclusive Proxy | **−45.1d to −36.2d** | **Not full operating NWC. Not a transaction peg. No SPA mechanism is available.** |
 
 Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and any closing settlement are governed by the transaction agreement, which is not part of public filings. This case does not compute one.*
 
@@ -96,7 +96,7 @@ Explicit statement: *A real NWC peg, excluded items, seasonality adjustments and
 | Long-term debt | — | not confirmed | S001 | Evidence gap |
 | Shareholder loans | — | not confirmed | S001 | Evidence gap |
 | Accrued interest | — | not confirmed | S001 | Evidence gap |
-| **Partial historical net liquidity** | | **22,318.628** | Derived from disclosed balances | Derived |
+| **Partial historical net liquidity** | | **22,318.628** | Derived from disclosed balances | Verified Fact |
 
 Restricted cash of CNY 1,132.729m is excluded. The bridge is historical and is not a closing net-debt adjustment.
 
@@ -121,7 +121,7 @@ From `../`:
 
 ```bash
 python calculations.py --company "Vipshop Holdings Limited" --data vipshop/financial-data.csv \
-  --period FY2025 --receivables-metric trade_receivables --uncollectible-rate 0.15
+  --period FY2025 --receivables-metric trade_receivables
 ```
 
 ## Sources

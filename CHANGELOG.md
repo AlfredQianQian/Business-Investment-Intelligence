@@ -9,6 +9,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - Feedback section in `README.md` directing users to open GitHub Issues with agent, task, what worked, what failed, and reproduction details.
 - `.github/ISSUE_TEMPLATE/skill-feedback.md` — structured template for feedback and bug reports.
 - Note in `README.md` that a Star and a CLI install help visibility, but a specific issue is more valuable than either.
+- `Related Research` section in `README.md` linking to the AI-Native Business Casebook, the companion evidence-led case collection.
 
 ## [1.0.0] - 2026-11-30
 

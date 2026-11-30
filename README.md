@@ -157,6 +157,16 @@ Install once with `python -m pip install -r requirements.txt`. The scripts delib
 - Not for secondary-market data, technical indicators, or fund/stock recommendations.
 - For research and internal decision-making only; **not investment, legal, or audit advice**.
 
+## Related Research
+
+### AI-Native Business Casebook
+
+A companion collection of evidence-led case studies on AI-native startups, AI-enabled professional services, and small-team business models.
+
+The casebook is the **research layer** behind this skill. Where this repository defines *how to think* — workflow, evidence standard, output structure — the casebook supplies *what to think about*: real companies, real unit economics, and real failure modes. Each case separates verified facts, company claims, and analytical hypotheses, and states explicitly what would change the author's assessment.
+
+[Explore the Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook)
+
 ## Feedback
 
 The most useful signal is not an install count — it is a specific account of where the methodology held up and where it failed. If you tried this skill on a real or simulated engagement, please open a [GitHub Issue](https://github.com/AlfredQianQian/Business-Investment-Intelligence/issues) and include:

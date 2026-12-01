@@ -1,6 +1,15 @@
 # External feedback log
 
-> Public, unsolicited professional comments on the project. These are **not** responses to the formal [`external-review/`](README.md) review pack and are **not** validation results. A comment is recorded here only when it contains substantive methodological content.
+> Public, unsolicited professional comments and substantive user feedback. These are **not** responses to the formal [`external-review/`](README.md) review pack and are **not** validation results. A comment is recorded here only when it contains methodological content.
+
+## Where to send feedback
+
+- **Open-ended feedback, questions, and examples of use:** [GitHub Discussions](https://github.com/AlfredQianQian/Business-Investment-Intelligence/discussions), once enabled. Intended categories and a welcome-post draft are in [`.github/DISCUSSIONS_SETUP.md`](../.github/DISCUSSIONS_SETUP.md).
+- **A specific, reproducible failure:** [GitHub Issues](https://github.com/AlfredQianQian/Business-Investment-Intelligence/issues) with the bug template — a wrong figure, a skipped module, a script error, or a broken instruction.
+
+This log is the curated record, not the collection point. Entries are added by the maintainer with source and date. Nothing here is reclassified as a formal reviewer response or a validation result.
+
+## Logged feedback
 
 ## FB-001 — Process checking and hinted-anchor evaluation
 

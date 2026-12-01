@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feedback, questions, and discussion
+    url: https://github.com/AlfredQianQian/Business-Investment-Intelligence/discussions
+    about: Share how you used the skill, ask a scoping question, or propose an improvement. Open-ended feedback and analysis walkthroughs belong here, not in Issues.
+  - name: Methodology documentation
+    url: https://alfredqianqian.github.io/Business-Investment-Intelligence/
+    about: Definitions, boundaries, and worked examples. Read this before filing a report — many questions are answered there.

@@ -15,3 +15,5 @@ The review target is the public-information QoE screening set:
 - [`calculation tests`](../tests/test_case_calculations.py)
 
 No reviewer response is pre-filled or implied.
+
+Substantive feedback from other channels is recorded separately in [`feedback-log.md`](feedback-log.md), with source and date. It is not treated as a reviewer response. That file also points to the public feedback entry points: GitHub Discussions for open feedback and questions, and GitHub Issues with the bug template for reproducible failures.

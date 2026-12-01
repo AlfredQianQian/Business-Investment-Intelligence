@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
+- Feedback entry points separated by purpose: GitHub Discussions for open-ended feedback, questions and examples of use; GitHub Issues with the bug template for reproducible failures. Added `.github/ISSUE_TEMPLATE/config.yml` with contact links and a maintainer setup reference at `.github/DISCUSSIONS_SETUP.md`. README and `external-review/feedback-log.md` now describe the split. Discussions must be enabled in repository settings before those links resolve.
 - Recorded the first substantive external professional comment in `external-review/feedback-log.md`. It is a public LinkedIn comment, explicitly not a reviewer response and not a validation result; the formal reviewer-response count remains zero.
 - Added an optional **B06-anchored** extension to the B05/B06 pilot: a hinted-valuation prompt that tests input drift and reasoning order, rather than relying only on the final memo. The original B06 prompt and failure rules are unchanged; the extension is reported separately and its score rows remain blank until a run is recorded. `score_pilot.py` now lists tasks in observed order so the extension appears only if scored.
 

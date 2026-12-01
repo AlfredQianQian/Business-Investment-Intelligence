@@ -4,12 +4,12 @@ description: 'Evidence-driven AI agent skill for business and investment intelli
 license: MIT
 compatibility: 'Designed for Agent Skills-compatible clients. Authored and tested for Claude Code. Other agents require explicit loading of SKILL.md; auto-discovery is not verified. Optional DOCX/chart generators require Python 3.8+ with python-docx, matplotlib and numpy.'
 metadata:
-  author: Alfred QIAN QIAN
+  author: QIAN QIAN (Alfred)
   version: "1.1.7"
   repository: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ---
 
-<!-- Author: Alfred QIAN QIAN. https://www.linkedin.com/in/qqian/ -->
+<!-- Author: QIAN QIAN (Alfred). https://www.linkedin.com/in/qqian/ -->
 
 # Business & Investment Intelligence
 

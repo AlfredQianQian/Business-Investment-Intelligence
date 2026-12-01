@@ -4,19 +4,25 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
-### Changed
-
-- Search and generative-engine discoverability: the documentation site now uses `docs/_includes/head-custom.html` to add robots, keywords, sitemap, `llms.txt` and SoftwareApplication JSON-LD metadata on top of the theme's existing canonical and Open Graph tags. `docs/_config.yml` records the author as QIAN QIAN with Alfred as alternate name, the current source version, and site keywords.
-- A site-root `llms.txt` is now served from the documentation site, matching the repository navigation index. `docs/index.md` links to it.
-- GitHub repository metadata now points `homepage` to the documentation site and uses a tighter description plus topics covering quality of earnings, llms.txt, GitHub Pages, and commercial due diligence.
-- Human-facing author lines now use `QIAN QIAN (Alfred)`. The formal name is QIAN QIAN; Alfred is the English name.
+## [1.1.8] - 2026-12-01
 
 ### Fixed
 
+- Chart generation in non-Claude clients: `generate_charts.py` now supports `--doctor`, resolves a relative JSON specification from the skill root when it is not in the current directory, and returns a non-zero exit code when any chart fails. This prevents an agent from reporting a partial chart run as successful.
+- Added CLI regression tests for the doctor command, path fallback and non-zero failure exit. CI now installs generator dependencies before running the full test suite.
 - `docs/crawler-access.md` no longer calls the deployed crawler rules intended or proposed. It now states that the domain-root `robots.txt` is deployed and the listed rules reflect the active policy.
 - README now uses `Methodology Scope` instead of `Scope of v1.0.x`, and describes `docs/` as a hub plus 10 core articles and 2 supporting pages.
 - The SAP regression test now asserts that no calculated `Illustrative Receivables Loss Sensitivity =` line appears when the receivables deviation is negative.
-- Recorded the Zenodo DOI issued for v1.1.7: `10.5281/zenodo.24681412`. `CITATION.cff`, `README.md`, `docs/index.md`, `llms.txt` and the Wiki now cite the version DOI. The all-versions concept DOI is `10.5281/zenodo.24681411`.
+- Recorded the Zenodo DOI issued for v1.1.7: `10.5281/zenodo.24681412`. The v1.1.8 DOI is pending. The all-versions concept DOI is `10.5281/zenodo.24681411`.
+
+### Changed
+
+- Compatibility documentation now states the local-generator boundary explicitly: `SKILL.md` is portable, but PNG/DOCX generation requires script files, a Python runtime and declared dependencies. Conversational ChatGPT cannot generate charts unless those conditions are met, and generated files must be attached for display.
+- Search and generative-engine discoverability: the documentation site uses `docs/_includes/head-custom.html` for robots, keywords, sitemap, `llms.txt` and SoftwareApplication JSON-LD metadata on top of the theme's canonical and Open Graph tags. `docs/_config.yml` records the author as QIAN QIAN with Alfred as alternate name, the current source version, and site keywords.
+- A site-root `llms.txt` is now served from the documentation site, matching the repository navigation index. `docs/index.md` links to it.
+- GitHub repository metadata now points `homepage` to the documentation site and uses a tighter description plus topics covering quality of earnings, llms.txt, GitHub Pages, and commercial due diligence.
+- Human-facing author lines now use `QIAN QIAN (Alfred)`. The formal name is QIAN QIAN; Alfred is the English name.
+- Version metadata aligned to v1.1.8 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, documentation `source_version` fields, site config and benchmark source notes. The v1.1.8 tag and Release are created from this commit.
 
 ## [1.1.7] - 2026-11-30
 

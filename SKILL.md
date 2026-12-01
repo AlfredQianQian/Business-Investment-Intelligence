@@ -2,10 +2,10 @@
 name: business-investment-due-diligence
 description: 'Evidence-driven AI agent skill for business and investment intelligence. Use when strategy, finance, investment, or consulting teams assess a company, target, or sector from financials, filings, or data-room material: industry intelligence, business-model assessment, financial due diligence, earnings quality (QoE), working-capital peg, net debt, off-balance-sheet liabilities, manipulation red flags, FCF forecast, valuation, and investment decision. Six-stage workflow with depth-based routing; every material conclusion follows Finding/Evidence/Analysis/Risk Level/Financial Impact/Recommendation. Inputs may be figures, management reports, or scattered notes; full PDF not required. Triggers: due diligence, FDD, investment memo, investability, industry research, company research, business analysis, financial analysis, QoE, valuation, deal structure, M&A, risk register. Outputs: Word report, investment memo, QoE table, charts. Not for market data or stock recommendations.'
 license: MIT
-compatibility: 'Designed for Agent Skills-compatible clients. Authored and tested for Claude Code. Other agents require explicit loading of SKILL.md; auto-discovery is not verified. Optional DOCX/chart generators require Python 3.8+ with python-docx, matplotlib and numpy.'
+compatibility: 'Designed for Agent Skills-compatible clients. Authored and tested for Claude Code. Other agents require explicit loading of SKILL.md; auto-discovery is not verified. Optional DOCX/chart generators require a local Python runtime, the script files, and python-docx/matplotlib/numpy. Conversational ChatGPT cannot generate charts unless it has both the script files and a Python execution environment; generated PNGs are local artifacts and must be attached for display.'
 metadata:
   author: QIAN QIAN (Alfred)
-  version: "1.1.7"
+  version: "1.1.8"
   repository: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ---
 
@@ -96,6 +96,16 @@ Read `references/04_data_discipline.md` first. Non-negotiables:
 
 ## Report and Chart Generation
 
+These generators are local Python scripts. They require the script files, a Python interpreter, and the dependencies in `requirements.txt`. A conversational client that can only read `SKILL.md` cannot run them. Chat clients that cannot display local files need the generated PNG/DOCX attached separately.
+
+Run a preflight check before chart work in an unfamiliar client:
+
+```bash
+python scripts/generate_charts.py --doctor
+```
+
+If the check passes:
+
 ```bash
 # Blank report template
 python scripts/build_research_report.py --blank -o research_template.docx
@@ -106,6 +116,8 @@ python scripts/build_research_report.py report.json -o research_report.docx
 # Generate charts (revenue_profit / expense_ratios / balance_sheet / waterfall / dcf_sensitivity)
 python scripts/generate_charts.py charts.json -o charts
 ```
+
+If the agent is not in the repository root, use absolute paths for the script and JSON specification. `generate_charts.py` also falls back to the skill root when a relative JSON path is not found in the current directory.
 
 Risk-item schema (level auto-colours red / amber / green):
 

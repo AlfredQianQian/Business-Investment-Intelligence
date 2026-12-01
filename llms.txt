@@ -62,15 +62,15 @@ Documentation status: ten core methodology articles plus two support pages are p
 ## Installation and usage
 
 - [README.md](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/README.md): Install via `npx skills add AlfredQianQian/Business-Investment-Intelligence`, manual clone, quick start, compatibility notes, and citation.
-- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.7 --skill business-investment-due-diligence`.
+- Install a fixed release: `npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.8 --skill business-investment-due-diligence`.
 - The skill is authored and tested as a Claude Code Agent Skill. Other agents require explicit loading of `SKILL.md`; auto-discovery is not verified. ChatGPT conversational use must not be described as automatic skill discovery.
 
 ## Evidence, examples, and citation
 
 - [Evaluation tasks and recorded run](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md): Ten suggested prompts plus an author-performed tooling smoke test. Not an independent or cross-model evaluation of analytical quality.
 - [Reproducible illustrative case](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples): Hypothetical company brief, report specification, chart specification, and generated DOCX/PNG outputs. All figures are hypothetical.
-- [Machine-readable citation metadata](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff): CFF 1.2.0; use GitHub's "Cite this repository" entry. Version v1.1.7 is archived at DOI 10.5281/zenodo.24681412; the all-versions concept DOI is 10.5281/zenodo.24681411.
-- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.7.
+- [Machine-readable citation metadata](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff): CFF 1.2.0; use GitHub's "Cite this repository" entry. Version v1.1.7 is archived at DOI 10.5281/zenodo.24681412; the v1.1.8 DOI is pending. The all-versions concept DOI is 10.5281/zenodo.24681411.
+- [Changelog and releases](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CHANGELOG.md): Version history; current release v1.1.8.
 - [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook): Separate startup-stage research project on AI-native ventures, one-person companies, and small teams. It is not the applied-case layer of this listed-company skill.
 
 ## Boundaries for anyone using this material

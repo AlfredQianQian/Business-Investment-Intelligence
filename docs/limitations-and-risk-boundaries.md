@@ -4,7 +4,7 @@ description: "What this methodology and skill do not do: scope exclusions, scree
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.7"
+source_version: "1.1.8"
 ---
 
 # Limitations and Risk Boundaries
@@ -49,12 +49,14 @@ There is no baseline-versus-skill benchmark, no cross-model comparison, and no i
 | Environment | Status |
 |---|---|
 | Claude Code | Tested — Skills CLI install and manual clone verified |
-| OpenAI Codex | Not independently tested — load `SKILL.md` explicitly |
+| OpenAI Codex | Install path verified; in-agent execution not independently tested — load `SKILL.md` explicitly |
 | Cursor | Not independently tested — load `SKILL.md` explicitly |
 | Other skills-compatible agents | Not independently tested — load `SKILL.md` explicitly |
-| ChatGPT (conversational) | Requires the skill content to be supplied in the conversation; **not** automatic discovery |
+| ChatGPT (conversational) | Requires the skill content and script files to be supplied in the conversation; **not** automatic discovery. Chart/DOCX generation requires a Python runtime with the declared dependencies, and generated files must be attached for display |
 
 Public availability of a GitHub repository does not make its contents discoverable to a conversational model. ChatGPT as a conversational product and Codex as a skills-capable coding agent are distinct and must not be conflated. The skill is now listed on [skills.sh](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence) under its skill-name URL; earlier checks against the repository-name URL returned 404. Listing means discoverability only — it is not an install count, a quality endorsement, or evidence of conversational-model citation. Directory rankings depend on anonymous CLI install data.
+
+The analytical instructions in `SKILL.md` are portable across agents. The two generators are not: they are local Python programs that need script files, a Python interpreter, `python-docx`, `matplotlib` and `numpy`. A client that cannot execute Python cannot create PNG or DOCX outputs. A client that cannot display local files needs the generated artifact attached. `python scripts/generate_charts.py --doctor` reports the runtime and dependency state before chart work.
 
 ## Citation and permanence
 
@@ -66,6 +68,6 @@ Treat an output as a structured argument with visible evidence, not as a conclus
 
 ## Sources and version
 
-Canonical implementation: `README.md` § What this skill is — and is not, § Boundaries, § Compatibility; `EVALUATION.md` scoring notes and recorded runs; `references/06_industry_playbook.md` §3; `references/04_data_discipline.md` §1–3. Methodology source version: v1.1.7.
+Canonical implementation: `README.md` § What this skill is — and is not, § Boundaries, § Compatibility; `EVALUATION.md` scoring notes and recorded runs; `references/06_industry_playbook.md` §3; `references/04_data_discipline.md` §1–3. Methodology source version: v1.1.8.
 
 Companion pages: [Documentation home](index.md) · [Evidence-Based Analysis](evidence-based-analysis.md) · [Quality of Earnings](quality-of-earnings.md)

@@ -23,7 +23,12 @@ Author: QIAN QIAN (Alfred)
 import argparse
 import json
 import os
+import platform
 import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_ROOT = SCRIPT_DIR.parent
 
 try:
     import matplotlib
@@ -31,23 +36,23 @@ try:
     import matplotlib.pyplot as plt
     from matplotlib import font_manager
     import numpy as np
+    _IMPORT_ERROR = None
 except ImportError as _exc:
-    raise SystemExit(
-        f"[Missing dependency] {_exc}\n"
-        "Install the required packages first:\n"
-        "  pip install -r requirements.txt\n"
-        "This script intentionally does not modify the Python environment by itself."
-    )
+    _IMPORT_ERROR = _exc
+    plt = None
+    font_manager = None
+    np = None
 
-# Prefer a CJK-capable font when available; otherwise fall back to the default
-for cand in ['Microsoft YaHei', 'SimHei', 'PingFang SC', 'Arial Unicode MS']:
-    try:
-        if any(cand.lower() in f.name.lower() for f in font_manager.fontManager.ttflist):
-            plt.rcParams['font.sans-serif'] = [cand]
-            break
-    except Exception:
-        continue
-plt.rcParams['axes.unicode_minus'] = False
+# Prefer a CJK-capable font when available; otherwise fall back to the default.
+if _IMPORT_ERROR is None:
+    for cand in ['Microsoft YaHei', 'SimHei', 'PingFang SC', 'Arial Unicode MS']:
+        try:
+            if any(cand.lower() in f.name.lower() for f in font_manager.fontManager.ttflist):
+                plt.rcParams['font.sans-serif'] = [cand]
+                break
+        except Exception:
+            continue
+    plt.rcParams['axes.unicode_minus'] = False
 
 C_BLUE = '#1F4E79'
 C_ORANGE = '#E08A1E'
@@ -231,13 +236,63 @@ DISPATCH = {
 }
 
 
+def resolve_input_path(raw):
+    """Resolve a spec path from the current directory or the skill root."""
+    path = Path(raw).expanduser()
+    if path.is_absolute() or path.exists():
+        return path
+    fallback = SKILL_ROOT / path
+    if fallback.exists():
+        return fallback
+    raise FileNotFoundError(
+        f"Chart specification not found. Tried: {path} and {fallback}. "
+        "Use an absolute path or run from the repository root."
+    )
+
+
+def doctor():
+    """Print environment facts so an agent can diagnose cross-client failures."""
+    print(f"Python: {sys.version.split()[0]}")
+    print(f"Executable: {sys.executable}")
+    print(f"Platform: {platform.platform()}")
+    print(f"Skill root: {SKILL_ROOT}")
+    if _IMPORT_ERROR:
+        print(f"Dependency status: FAILED ({_IMPORT_ERROR})")
+        print("Fix: python -m pip install -r requirements.txt")
+        return 1
+    print(f"matplotlib: {matplotlib.__version__}")
+    print(f"numpy: {np.__version__}")
+    fonts = [c for c in ['Microsoft YaHei', 'SimHei', 'PingFang SC', 'Arial Unicode MS']
+             if any(c.lower() in f.name.lower() for f in font_manager.fontManager.ttflist)]
+    print("CJK fonts: " + (", ".join(fonts) if fonts else "none; Latin labels only"))
+    print("Usage: python scripts/generate_charts.py charts.json -o charts")
+    print("Charts are local PNG artifacts. Attach or upload them if the chat client does not display local files.")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description='Generate industry and financial research charts (PNG)')
-    ap.add_argument('json', help='Path to the chart-specification JSON file')
+    ap.add_argument('json', nargs='?', help='Path to the chart-specification JSON file')
     ap.add_argument('-o', '--output', default='charts', help='Output directory')
+    ap.add_argument('--doctor', action='store_true',
+                    help='Print Python/dependency/path diagnostics and exit')
     args = ap.parse_args()
 
-    with open(args.json, 'r', encoding='utf-8') as f:
+    if args.doctor:
+        return doctor()
+
+    if _IMPORT_ERROR:
+        raise SystemExit(
+            f"[Missing dependency] {_IMPORT_ERROR}\n"
+            "Install the required packages first:\n"
+            "  python -m pip install -r requirements.txt\n"
+            "This script intentionally does not modify the Python environment by itself."
+        )
+    if not args.json:
+        ap.error("a chart specification JSON path is required unless --doctor is used")
+
+    spec_path = resolve_input_path(args.json)
+    with spec_path.open('r', encoding='utf-8') as f:
         spec = json.load(f)
 
     out_dir = args.output
@@ -280,7 +335,9 @@ def main():
     print(f'\nGenerated {len(written)} charts in: {os.path.abspath(out_dir)}')
     if failed:
         print(f'Failed {len(failed)}: ' + '; '.join(f'#{i}({t}):{m}' for i, t, m in failed))
+        return 1
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

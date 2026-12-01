@@ -4,7 +4,7 @@ description: "Methodology hub for an evidence-driven agent skill covering commer
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.7"
+source_version: "1.1.8"
 ---
 
 # Business & Investment Intelligence — Documentation

@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.1.7** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.7 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.7). Archived in Zenodo with DOI [10.5281/zenodo.24681412](https://doi.org/10.5281/zenodo.24681412).
+> **Current release: v1.1.8** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.1.8 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.1.8). Version v1.1.7 is archived in Zenodo with DOI [10.5281/zenodo.24681412](https://doi.org/10.5281/zenodo.24681412); the v1.1.8 DOI is pending.
 >
 > **Published knowledge base:** the public documentation site is live at <https://alfredqianqian.github.io/Business-Investment-Intelligence/>, with twelve methodology and supporting pages, a generated sitemap, machine-readable citation metadata, and an AI navigation index. Domain-root crawler rules are deployed at <https://alfredqianqian.github.io/robots.txt>. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -164,7 +164,7 @@ npx skills add AlfredQianQian/Business-Investment-Intelligence \
   --skill business-investment-due-diligence --agent claude-code --yes
 
 # Pin a specific release via its GitHub tag (reproducible installs)
-npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.7 \
+npx skills add AlfredQianQian/Business-Investment-Intelligence@v1.1.8 \
   --skill business-investment-due-diligence
 ```
 
@@ -196,13 +196,24 @@ Restart the session after installing. The skill triggers on "due diligence / FDD
 | OpenAI Codex | Install path verified — Skills CLI accepts `--agent codex`, resolves the skill to `.agents/skills/`, and copies the complete 74-file package. In-agent execution not independently tested |
 | Cursor | Install path verified — Skills CLI accepts `--agent cursor`, resolves the skill to `.agents/skills/`, and copies the complete 74-file package. In-agent execution not independently tested |
 | Other skills-compatible agents | CLI-supported but not tested for this skill — the CLI exposes a wider agent list; load `SKILL.md` explicitly if the agent does not read `.agents/skills/` |
-| ChatGPT (conversational) | Requires the skill content to be supplied in the conversation; **not** automatic discovery |
+| ChatGPT (conversational) | Requires the skill content and script files to be supplied in the conversation; **not** automatic discovery. Local PNG/DOCX generation requires a Python execution environment, and generated files must be attached for display |
 
 Install-path verification confirms the CLI can place the complete skill package in the agent's skills directory. It does not confirm that the agent loads the skill at the right moment or that generated output meets the evidence standard. Those require a task-level test in the target agent.
 
 The Skills CLI resolves both Codex and Cursor to `.agents/skills/` (the cross-agent convention), not to agent-specific directories such as `~/.codex/` or `~/.cursor/`. Verify that your agent reads `.agents/skills/` before relying on automatic discovery.
 
 ChatGPT and Codex are different products: the former is a conversational assistant, the latter a skills-capable coding agent. Conversational ChatGPT use must not be described as automatic skill discovery.
+
+**Chart-generation troubleshooting.** Run `python scripts/generate_charts.py --doctor` first. Common failures:
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `can't open file 'scripts/generate_charts.py'` | Script files were not provided, or the working directory is wrong | Provide the repository scripts or use an absolute script path |
+| `[Missing dependency]` | `matplotlib` or `numpy` is absent in that runtime | `python -m pip install -r requirements.txt` in an isolated environment |
+| `Chart specification not found` | JSON path is relative to another directory | Use an absolute path or run from the repository root; the script also retries the skill root |
+| PNGs exist but chat shows no image | The client does not render local files | Attach or upload the PNG output explicitly |
+
+The chart script now returns a non-zero exit code when any chart fails, so an agent cannot report success after a partial run.
 
 ## Quick start
 
@@ -279,7 +290,7 @@ If you use this methodology or the skill in research, analysis, or teaching, cit
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
-version: "1.1.7"
+version: "1.1.8"
 doi: 10.5281/zenodo.24681412
 date-released: 2026-11-30
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence

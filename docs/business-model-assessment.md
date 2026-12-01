@@ -4,7 +4,7 @@ description: "How to assess business rules, value-creation logic, unit economics
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.7"
+source_version: "1.1.8"
 ---
 
 # Business Model Assessment in Due Diligence
@@ -65,6 +65,6 @@ Each is written in the [Evidence Output Standard](evidence-based-analysis.md) on
 
 ## Sources and version
 
-Canonical implementation: `references/01_industry_business.md` §4 (value-chain positioning), §5 (business model and business rules), §6 (forward and reverse chains), §7 (revenue quality); metric selection in `references/06_industry_playbook.md` §1–2. Methodology source version: v1.1.7.
+Canonical implementation: `references/01_industry_business.md` §4 (value-chain positioning), §5 (business model and business rules), §6 (forward and reverse chains), §7 (revenue quality); metric selection in `references/06_industry_playbook.md` §1–2. Methodology source version: v1.1.8.
 
 Companion pages: [Industry-Specific Metrics](industry-specific-analysis.md) · [Six-Stage Analysis](six-stage-analysis.md) · [Quality of Earnings](quality-of-earnings.md)

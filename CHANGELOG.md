@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- Recorded the first substantive external professional comment in `external-review/feedback-log.md`. It is a public LinkedIn comment, explicitly not a reviewer response and not a validation result; the formal reviewer-response count remains zero.
+- Added an optional **B06-anchored** extension to the B05/B06 pilot: a hinted-valuation prompt that tests input drift and reasoning order, rather than relying only on the final memo. The original B06 prompt and failure rules are unchanged; the extension is reported separately and its score rows remain blank until a run is recorded. `score_pilot.py` now lists tasks in observed order so the extension appears only if scored.
+
 ### Changed
 
 - Social share cards: every documentation page now declares `og:image` and a `summary_large_image` Twitter card via Jekyll front matter defaults, using a new `docs/assets/og-image.png` (1200x630, editorial paper-ink-brick style). The HTML source for the card is kept at `docs/assets/og-image.src.html` and excluded from the site build.

@@ -66,7 +66,10 @@ def main():
         "## Scores by task",
         "",
     ]
-    for task in ["B05", "B06"]:
+    # Report tasks in first-observed order so the optional B06-anchored
+    # extension is included when it was actually scored, and stays absent
+    # when it was not run.
+    for task in dict.fromkeys(task for task, _, _ in scored):
         lines += [f"### {task}", "", "| Condition | " + " | ".join(DIMENSIONS) + " |", "|---|" + "---|" * len(DIMENSIONS)]
         for condition, values in by_task.get(task, []):
             cells = " | ".join(str(values[d]) for d in DIMENSIONS)

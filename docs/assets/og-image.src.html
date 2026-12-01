@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>og-image</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #F1EFE9;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #16212B;
+    position: relative;
+  }
+
+  /* masthead */
+  .masthead {
+    position: absolute;
+    top: 64px; left: 72px; right: 72px;
+  }
+  .kicker {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-size: 15px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #A83B2C;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 42px; height: 3px;
+    background: #A83B2C;
+    margin-right: 14px;
+    vertical-align: middle;
+  }
+  .title {
+    font-size: 67px;
+    line-height: 1.12;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .title .amp { font-style: italic; color: #A83B2C; }
+  .title b { font-weight: 700; }
+
+  .subtitle {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 300;
+    font-size: 21px;
+    color: #3E4B57;
+    margin-top: 22px;
+    letter-spacing: 0.2px;
+  }
+
+  /* double rule under masthead */
+  .rule {
+    position: absolute;
+    top: 388px; left: 72px; right: 72px;
+    border-top: 2px solid #16212B;
+  }
+  .rule2 {
+    position: absolute;
+    top: 393px; left: 72px; right: 72px;
+    border-top: 1px solid #AFB5B9;
+  }
+
+  /* footer band */
+  .footer {
+    position: absolute;
+    bottom: 54px; left: 72px; right: 72px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .col-left { flex: 1; }
+  .col-right { text-align: right; }
+
+  .fact {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    color: #3E4B57;
+    line-height: 1.9;
+  }
+  .fact b { color: #16212B; font-weight: 600; }
+  .fact .accent { color: #A83B2C; font-weight: 600; }
+
+  .site {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-size: 16px;
+    color: #16212B;
+    letter-spacing: 1px;
+  }
+  .site b { font-weight: 600; }
+  .doi {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #7C858E;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="kicker">Open-Source Agent Skill &middot; v1.1.8</div>
+    <div class="title">Business <span class="amp">&amp;</span> Investment<br><b>Intelligence</b></div>
+    <div class="subtitle">Evidence-driven due diligence, quality of earnings, and valuation — for AI agents and analysts.</div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="rule2"></div>
+
+  <div class="footer">
+    <div class="col-left">
+      <div class="fact">
+        12 methodology pages &middot; 3 reproducible public-filing cases<br>
+        <b>Claude Code</b> tested &middot; installs via <span class="accent">npx skills add</span> &middot; archived on Zenodo
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="site">alfredqianqian.github.io / <b>Business-Investment-Intelligence</b></div>
+      <div class="doi">DOI 10.5281/zenodo.24707188</div>
+    </div>
+  </div>
+
+</body>
+</html>

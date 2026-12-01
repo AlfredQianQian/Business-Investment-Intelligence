@@ -17,6 +17,16 @@ theme: jekyll-theme-minimal
 baseurl: "/Business-Investment-Intelligence"
 url: "https://alfredqianqian.github.io"
 
+# Social share cards: every page outputs og:image and a large Twitter card
+twitter:
+  card: summary_large_image
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-image.png
+
 plugins:
   - jekyll-sitemap
 
@@ -24,3 +34,4 @@ plugins:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - assets/og-image.src.html

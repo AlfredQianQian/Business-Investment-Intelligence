@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Social share cards: every documentation page now declares `og:image` and a `summary_large_image` Twitter card via Jekyll front matter defaults, using a new `docs/assets/og-image.png` (1200x630, editorial paper-ink-brick style). The HTML source for the card is kept at `docs/assets/og-image.src.html` and excluded from the site build.
+- The SoftwareApplication JSON-LD `sameAs` list now includes the v1.1.8 version DOI `10.5281/zenodo.24707188` and the concept DOI `10.5281/zenodo.24681411`, alongside the retained v1.1.7 archive DOI.
+
 ## [1.1.8] - 2026-12-01
 
 ### Fixed

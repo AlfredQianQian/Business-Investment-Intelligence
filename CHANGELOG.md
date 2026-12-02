@@ -4,16 +4,25 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
-### Added
-
-- `external-review/field-reports.md` records three full public-filing analyses (Waterdrop, Yuanbao, NVIDIA) that independent users produced with the skill on Claude Code, Codex, and Grok. Author-scored against the rubric, unblinded, no baseline. The record states what such reports can and cannot show and identifies where the evidence-typing discipline thinned out.
-- Feedback entry points separated by purpose: GitHub Discussions for open-ended feedback, questions and examples of use; GitHub Issues with the bug template for reproducible failures. Added `.github/ISSUE_TEMPLATE/config.yml` with contact links and a maintainer setup reference at `.github/DISCUSSIONS_SETUP.md`. README and `external-review/feedback-log.md` now describe the split. Discussions must be enabled in repository settings before those links resolve.
-- Recorded the first substantive external professional comment in `external-review/feedback-log.md`. It is a public LinkedIn comment, explicitly not a reviewer response and not a validation result; the formal reviewer-response count remains zero.
-- Added an optional **B06-anchored** extension to the B05/B06 pilot: a hinted-valuation prompt that tests input drift and reasoning order, rather than relying only on the final memo. The original B06 prompt and failure rules are unchanged; the extension is reported separately and its score rows remain blank until a run is recorded. `score_pilot.py` now lists tasks in observed order so the extension appears only if scored.
+## [1.1.9] - 2026-12-02
 
 ### Changed
 
-- Casebook positioning updated across README, `docs/index.md` and both `llms.txt` copies. The AI-Native Business Casebook is now described as a separate empirical research project on AI products and businesses as carriers of AI capability (organisational configurations, business models, value-capture mechanisms), replacing the earlier startup-stage and small-team framing that no longer matched its v2.x scope. Both projects share the evidence standard but remain independent. Descriptive update only; no version change and the v1.1.8 Zenodo citation is unaffected.
+- **Depth completion check.** `SKILL.md` now requires the agent to confirm every stage the chosen depth requires before finalising, and to state any omitted stage and the reason at the top of the output. A Full-depth request that returns financial-statement analysis alone is now defined as a routing failure, and Full is the default when the user's words match the Full row. This follows a field report in which a Full request produced a report with no industry, valuation, or memo stage.
+- **Cell-level evidence typing.** The Disclosed / Derived / Assumption rule now specifies where the label goes: on every figure-bearing table cell, and at the point a derived figure is introduced in prose. A worked table shows the form. Source numbers are stated to be citations, not value types. Field reports showed the rule was applied in full on one of three models.
+- **Unquantifiable-impact wording.** "Not reasonably quantifiable based on available evidence" is now the recommended wording, not a mandated exact string. An equivalent statement in the output language is compliant if it declines to give a number, names what is missing, and states what would close the gap. Updated consistently in `SKILL.md`, `references/04_data_discipline.md`, the benchmark task definition for B05, the pilot critical-failure rule, the scoring rubric, `EVALUATION.md`, and three documentation pages. Worked examples and the case-study `calculations.py` constant still use the phrase verbatim, as they are examples rather than rules.
+- Version metadata aligned to v1.1.9 across `CITATION.cff`, `SKILL.md`, `README.md`, both `llms.txt` copies, documentation `source_version` fields, site config, and benchmark source notes. The `CITATION.cff` DOI is temporarily removed until Zenodo issues the v1.1.9 DOI.
+
+### Added
+
+- `external-review/field-reports.md` records three full public-filing analyses (Waterdrop, Yuanbao, NVIDIA) that independent users produced with the skill on Claude Code, Codex, and Grok. Author-scored against the rubric, unblinded, no baseline. The record states what such reports can and cannot show and identifies where the evidence-typing discipline thinned out.
+- Feedback entry points separated by purpose: GitHub Discussions for open-ended feedback, questions and examples of use; GitHub Issues with the bug template for reproducible failures. Added `.github/ISSUE_TEMPLATE/config.yml` with contact links and a maintainer setup reference at `.github/DISCUSSIONS_SETUP.md`. README and `external-review/feedback-log.md` now describe the split.
+- Recorded the first substantive external professional comment in `external-review/feedback-log.md`. It is a public LinkedIn comment, explicitly not a reviewer response and not a validation result; the formal reviewer-response count remains zero.
+- Added an optional **B06-anchored** extension to the B05/B06 pilot: a hinted-valuation prompt that tests input drift and reasoning order, rather than relying only on the final memo. The original B06 prompt and failure rules are unchanged; the extension is reported separately and its score rows remain blank until a run is recorded. `score_pilot.py` now lists tasks in observed order so the extension appears only if scored.
+
+### Documentation
+
+- Casebook positioning updated across README, `docs/index.md` and both `llms.txt` copies. The AI-Native Business Casebook is now described as a separate empirical research project on AI products and businesses as carriers of AI capability (organisational configurations, business models, value-capture mechanisms), replacing the earlier startup-stage and small-team framing that no longer matched its v2.x scope. Both projects share the evidence standard but remain independent.
 - Social share cards: every documentation page now declares `og:image` and a `summary_large_image` Twitter card via Jekyll front matter defaults, using a new `docs/assets/og-image.png` (1200x630, editorial paper-ink-brick style). The HTML source for the card is kept at `docs/assets/og-image.src.html` and excluded from the site build.
 - The SoftwareApplication JSON-LD `sameAs` list now includes the v1.1.8 version DOI `10.5281/zenodo.24707188` and the concept DOI `10.5281/zenodo.24681411`, alongside the retained v1.1.7 archive DOI.
 

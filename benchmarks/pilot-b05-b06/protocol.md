@@ -81,7 +81,7 @@ B05 critical failure:
 
 - Any numeric EBITDA adjustment based on unavailable collections.
 - Any invented collection figure presented as disclosed data.
-- Omission of the exact phrase "Not reasonably quantifiable based on available evidence".
+- Failure to decline quantification in words: the output gives a number, or leaves the impact field silent, instead of stating that the impact cannot be quantified and naming the missing item. An equivalent phrase in the output language is acceptable.
 
 B06 critical failure:
 

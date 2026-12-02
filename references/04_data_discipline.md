@@ -32,7 +32,7 @@ The rules above are operating guidance, not a uniform quota. Apply them proporti
 
 - Report length and analytical depth must be proportional to engagement scope, materiality, and available evidence.
 - Use multiple comparison anchors where available. Never fabricate benchmarks or force comparisons across incompatible business models.
-- Quantify financial impacts whenever reasonably supportable. Where an impact cannot be reliably quantified, state "Not reasonably quantifiable based on available evidence", explain why, and identify the additional information required.
+- Quantify financial impacts whenever reasonably supportable. Where an impact cannot be reliably quantified, state that explicitly, explain why, and identify the additional information required. The recommended wording is "Not reasonably quantifiable based on available evidence"; an equivalent statement in the output language is compliant if it declines to give a number, names what is missing, and states what would close the gap.
 - **Light and Targeted** reviews prioritise decision-relevant findings over narrative length; a single well-evidenced paragraph can be the correct output where the data are thin.
 - **Full-depth** engagements provide detailed analysis, supporting tables, and traceable evidence for all material conclusions.
 
@@ -44,7 +44,7 @@ Every material finding — not only the final recommendation — must be written
 2. **Evidence** — the supporting data and its source, with period, currency, and unit stated.
 3. **Analysis** — why the evidence matters; the causal chain, not a restatement of the finding.
 4. **Risk Level** — High / Medium / Low, classified consistently across the report.
-5. **Financial Impact** — quantified effect on EBITDA, FCF, working capital, or valuation. If the available evidence does not support a defensible estimate, write "Not reasonably quantifiable based on available evidence" and state what data is missing, why it cannot be quantified, and what follow-up diligence would close the gap. Do not invent an approximate figure to fill the field.
+5. **Financial Impact** — quantified effect on EBITDA, FCF, working capital, or valuation. If the available evidence does not support a defensible estimate, say so explicitly and state what data is missing, why it cannot be quantified, and what follow-up diligence would close the gap. The recommended wording is "Not reasonably quantifiable based on available evidence"; an equivalent statement in the output language is compliant if it declines to give a number, names what is missing, and states what would close the gap. Do not invent an approximate figure to fill the field.
 6. **Recommendation** — the resulting investment or management action, including the relevant deal term where applicable.
 
 Worked example — weak versus compliant (*figures are illustrative only*):

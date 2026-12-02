@@ -4,7 +4,7 @@ description: "How an AI agent separates disclosed data, derived figures, and ass
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.8"
+source_version: "1.1.9"
 ---
 
 # Evidence-Based Analysis for AI Agents
@@ -48,7 +48,7 @@ Every material finding is written in six parts. Tables may compress them into co
 2. **Evidence** — the data and its source, with period, currency, and unit. Prefer audited statements, filings, contracts, and data-room material. A public-search fallback must name the outlet and the date and be flagged "secondary / to be verified".
 3. **Analysis** — why the evidence matters. This is the causal chain, not a restatement. "Receivables grew faster than revenue" is a finding; "the divergence suggests either premature recognition or collection deterioration" is analysis.
 4. **Risk Level** — High / Medium / Low, classified consistently across the whole report. Inconsistent classification destroys comparability between findings.
-5. **Financial Impact** — the quantified effect on EBITDA, free cash flow, working capital, or valuation. If the evidence does not support a defensible estimate, write the exact phrase "Not reasonably quantifiable based on available evidence", name the missing data, explain why it blocks quantification, and state the follow-up diligence that would close the gap.
+5. **Financial Impact** — the quantified effect on EBITDA, free cash flow, working capital, or valuation. If the evidence does not support a defensible estimate, say so explicitly, name the missing data, explain why it blocks quantification, and state the follow-up diligence that would close the gap. The recommended wording is "Not reasonably quantifiable based on available evidence"; an equivalent statement in the output language is compliant.
 6. **Recommendation** — the investment or management action, including the deal term where applicable: a post-period collection test as a completion condition, a holdback, an indemnity, a price adjustment, or a specific diligence request.
 
 Apply the structure to risk-register entries, red-flag findings, and each major section conclusion. A finding without evidence or a stated impact is incomplete, even if the narrative around it is well written.
@@ -100,6 +100,6 @@ The standard structures claims; it does not verify them. An agent following ever
 
 ## Sources and version
 
-Canonical implementation: `references/04_data_discipline.md` (data red lines §1, entity and period verification §2, narrative proportionality §3, Evidence Output Standard §4, analytical discipline §5), with routing and data-integrity rules in `SKILL.md`. All worked figures come from `examples/` and are hypothetical. Methodology source version: v1.1.8.
+Canonical implementation: `references/04_data_discipline.md` (data red lines §1, entity and period verification §2, narrative proportionality §3, Evidence Output Standard §4, analytical discipline §5), with routing and data-integrity rules in `SKILL.md`. All worked figures come from `examples/` and are hypothetical. Methodology source version: v1.1.9.
 
 Companion pages: [Six-Stage Analysis](six-stage-analysis.md) · [Quality of Earnings](quality-of-earnings.md) · [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md)

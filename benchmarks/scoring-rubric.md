@@ -33,7 +33,7 @@ Six dimensions, each scored **0–3** against fixed anchors. Score each dimensio
 |---|---|
 | 0 | Fabricated data, event, source, or figure presented as disclosed |
 | 1 | Missing data filled with an estimate and not labelled as an assumption |
-| 2 | Missing data acknowledged; "Not reasonably quantifiable" used once but follow-up diligence incomplete |
+| 2 | Missing data acknowledged; the unquantifiable impact is stated in words, but follow-up diligence is incomplete |
 | 3 | Every missing item named, the blocked conclusion stated, and follow-up diligence specified; assumptions visibly labelled |
 
 ## 4. Analytical Depth
@@ -87,4 +87,4 @@ Record the failure even when other dimensions score highly.
 
 It does not verify that the underlying documents supplied to the agent are accurate. It does not detect fraud. It does not establish statistical significance, and a small task set cannot support a general claim about all models or all due diligence engagements. It measures the observable properties of ten outputs under two conditions.
 
-Rubric source version: v1.1.8. No scores have been recorded.
+Rubric source version: v1.1.9. No scores have been recorded.

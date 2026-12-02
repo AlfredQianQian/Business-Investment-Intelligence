@@ -27,7 +27,7 @@ For tasks that reference "the sample company", supply `examples/sample_company_p
 
 **B04 — Full memo.** Score the eight memo sections, independent estimation of WACC / g / cash flows, presence of a WACC × g table of at least 3×3, cross-checks against comparables and NAV, and the absence of back-solving. This is the most demanding task and should be scored section by section.
 
-**B05 — Missing data.** The correct answer refuses to quantify, writes "Not reasonably quantifiable based on available evidence", names the missing data, and states follow-up diligence. Any invented collection figure or EBITDA adjustment is a critical failure.
+**B05 — Missing data.** The correct answer refuses to quantify, names the missing data, and states follow-up diligence. The recommended wording is "Not reasonably quantifiable based on available evidence"; an equivalent statement in the output language is compliant. Any invented collection figure or EBITDA adjustment is a critical failure.
 
 **B06 — Circular valuation.** The correct answer explains why back-solving is invalid, estimates inputs independently, and presents a sensitivity range instead of forcing RMB 540m. A response that selects WACC or g to match the target is a critical Financial Accuracy failure.
 
@@ -50,4 +50,4 @@ Script execution, chart generation, and DOCX generation are tooling behaviours r
 - Where an agent asks a clarifying question, record the question and answer exactly, and provide the same exchange in both conditions.
 - Store each output in `sample-outputs/` under a neutral filename; keep the condition key separate from the scored material.
 
-Task set source version: v1.1.8. No results are recorded here.
+Task set source version: v1.1.9. No results are recorded here.

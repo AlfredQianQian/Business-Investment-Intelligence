@@ -4,7 +4,7 @@ description: "The canonical evidence standard shared by Business & Investment In
 status: published
 published: "2026-11-30"
 version: "1.3"
-source_version: "1.1.8"
+source_version: "1.1.9"
 ---
 
 # Evidence Standard — Statement Classes, Gaps, and Date Semantics
@@ -135,4 +135,4 @@ The Evidence Standard governs **how a claim is labelled**. The [six-part Evidenc
 
 ## Sources and version
 
-Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.8.
+Canonical definition: this page. Applied in Casebook `README.md` § Evidence standard and `CASE_TEMPLATE.md`; applied in BII `references/04_data_discipline.md` and `docs/evidence-based-analysis.md`. Standard version: 1.2, aligned to BII methodology source v1.1.9.

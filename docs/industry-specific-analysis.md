@@ -4,7 +4,7 @@ description: "How to select metric sets by business model — SaaS, manufacturin
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.8"
+source_version: "1.1.9"
 ---
 
 # Industry-Specific Metrics in Business Analysis
@@ -69,6 +69,6 @@ When a peer set mixes models or a target spans them: do not average ratios; comp
 
 ## Sources and version
 
-Canonical implementation: `references/06_industry_playbook.md` §1–5; `references/01_industry_business.md` §4a (data inputs and quantified industry conclusions). Methodology source version: v1.1.8.
+Canonical implementation: `references/06_industry_playbook.md` §1–5; `references/01_industry_business.md` §4a (data inputs and quantified industry conclusions). Methodology source version: v1.1.9.
 
 Companion pages: [Business Model Assessment](business-model-assessment.md) · [Six-Stage Analysis](six-stage-analysis.md) · [Limitations & Risk Boundaries](limitations-and-risk-boundaries.md)

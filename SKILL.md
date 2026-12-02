@@ -5,7 +5,7 @@ license: MIT
 compatibility: 'Designed for Agent Skills-compatible clients. Authored and tested for Claude Code. Other agents require explicit loading of SKILL.md; auto-discovery is not verified. Optional DOCX/chart generators require a local Python runtime, the script files, and python-docx/matplotlib/numpy. Conversational ChatGPT cannot generate charts unless it has both the script files and a Python execution environment; generated PNGs are local artifacts and must be attached for display.'
 metadata:
   author: QIAN QIAN (Alfred)
-  version: "1.1.8"
+  version: "1.1.9"
   repository: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ---
 
@@ -43,6 +43,15 @@ The six-stage workflow is a menu, not a mandatory full run. Select the depth fro
 
 State the chosen depth explicitly before starting. Do not run modules the user did not ask for, and do not silently skip a module that the chosen depth requires.
 
+**Depth completion check (run before finalising).** List the stages the chosen depth requires and confirm each one is present in the output. If a stage is missing, either run it or state at the top of the output which stage was omitted and why — for example, data not available for valuation. A Full-depth request that returns only financial-statement analysis without a stated omission is a routing failure, not a proportionate answer. When the user's words match the Full row above (investment due diligence, acquisition question, investment memo, deep research report), Full is the default depth even if the user does not name it.
+
+| Depth | Required stages | Confirm present |
+|---|---|---|
+| Light | 1, 2, 3 | ☐ Industry ☐ Business model |
+| Medium | 1, 4, 5 | ☐ Financial DD ☐ Deep dive (valuation only if asked) |
+| Full | 1, 2, 3, 4, 5, 6 | ☐ Industry ☐ Business model ☐ Financial DD ☐ Deep dive & valuation ☐ Investment memo |
+| Targeted | 1, relevant module, 6 if a decision is asked | ☐ Named module ☐ Decision (if requested) |
+
 **When data is insufficient**: name the missing item, state what conclusion it blocks, and stop rather than filling the gap with assumptions. If a reasonable proxy is used, label it as a derived figure, state the basis, and downgrade confidence accordingly. Where evidence conflicts, present both sources, prefer the higher-tier one, and record the divergence explicitly.
 
 ## The Six-Stage Workflow
@@ -62,7 +71,7 @@ Every material finding — not only the final recommendation — must follow thi
 2. **Evidence** — the data and its source, with period, currency, and unit.
 3. **Analysis** — why the evidence matters; the causal chain, not a restatement.
 4. **Risk Level** — High / Medium / Low, classified consistently.
-5. **Financial Impact** — quantified effect on EBITDA, FCF, NWC, or valuation. If evidence does not support a defensible estimate, write "Not reasonably quantifiable based on available evidence", name the missing data, and state the follow-up diligence needed.
+5. **Financial Impact** — quantified effect on EBITDA, FCF, NWC, or valuation. If evidence does not support a defensible estimate, say so explicitly, name the missing data, and state the follow-up diligence needed. The recommended wording is "Not reasonably quantifiable based on available evidence"; an equivalent statement in the output language is compliant, provided it does three things: declines to give a number, names what is missing, and states what would close the gap. Do not invent an approximate figure to fill the field.
 6. **Recommendation** — the investment or management action, including the relevant deal term.
 
 Example: do not merely state "receivables grew faster than revenue". Give both growth rates, the gap in percentage points, the post-period collection result, whether revenue quality needs adjustment, and the resulting price or SPA protection. See `references/04_data_discipline.md` §4 for a full worked example.
@@ -72,7 +81,15 @@ Example: do not merely state "receivables grew faster than revenue". Give both g
 Read `references/04_data_discipline.md` first. Non-negotiables:
 
 - Never fabricate figures, metrics, or sources. Missing data is "not disclosed / to be verified".
-- Distinguish **disclosed data**, **derived figures**, and **assumptions**; label each explicitly.
+- Distinguish **disclosed data**, **derived figures**, and **assumptions**; label each explicitly. The label belongs on the number, not on the paragraph. In a table, every cell that holds a figure carries a value-type tag; in prose, a derived figure is tagged at the point it is introduced, as in "receivable days rose to 247 (derived: AR ÷ TTM revenue × 365)". A source number such as [4] is a citation, not a value type; a reader must be able to tell a filed figure from a computed one without opening the source list.
+
+  | Item | Value | Value type | Source / basis |
+  |---|---|---|---|
+  | Trade receivables, 30 Jun 2026 | RMB 3,440m | Disclosed | 6-K, consolidated |
+  | Receivable days, TTM basis | 247 | Derived | AR ÷ TTM revenue × 365 |
+  | Uncollectible rate for sensitivity | 10% | Assumption | Analyst-supplied; not disclosed |
+  | Receivables ageing | — | Not disclosed | Request from IR; blocks any EBITDA adjustment |
+
 - State period, currency, and unit for every figure; align windows before cross-market comparison.
 - Prefer audited statements, filings, contracts, and data-room material. Public-search fallbacks must name the outlet and date and be flagged "secondary / to be verified".
 - No conclusion without a traceable source. No contradiction between data and narrative.

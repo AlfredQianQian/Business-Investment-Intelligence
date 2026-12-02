@@ -54,7 +54,7 @@ Scores are 0–3 per `scoring-rubric.md`. These are judgements on the finished d
 
 **Claude Code / WDH scores highest on decision usefulness.** The recommendation is specific: entry price, position sizing, three scale-in conditions (two of three required), five exit triggers, and private-transaction terms including representations, warranties, and information rights. The QoE bridge and net-cash bridge are complete. Two weaknesses cost it evidence points: the H1 operating cash flow is a balance-sheet derivation with a stated ±RMB 100m error band but is then used in ratio form, and the evidence labels are applied in tables but not consistently in prose, where derived and disclosed figures sit side by side unmarked.
 
-**Codex / YB is the thinnest report.** It is a financial-statement analysis, not a full diligence engagement. There is no valuation at all, no QoE bridge, and the industry layer is absent. Evidence discipline is present but carried by source numbering rather than value-type labels, so a reader cannot tell a disclosed figure from a derived one without re-reading the source list. Within its narrower scope the analysis is sound: the operating-profit walk is clean, the receivables warning is correctly framed as a screening signal rather than proof, and the risk table ties each risk to a next-filing verification step. Whether the narrow scope reflects the skill's routing on that model or the user's request cannot be determined from the artefact.
+**Codex / YB is the thinnest report.** It is a financial-statement analysis, not a full diligence engagement. There is no valuation at all, no QoE bridge, and the industry layer is absent. Evidence discipline is present but carried by source numbering rather than value-type labels, so a reader cannot tell a disclosed figure from a derived one without re-reading the source list. Within its narrower scope the analysis is sound: the operating-profit walk is clean, the receivables warning is correctly framed as a screening signal rather than proof, and the risk table ties each risk to a next-filing verification step. The user has since confirmed that a Full engagement was requested, so the narrow scope was a routing failure on that model.
 
 ## What the three reports show about the skill
 
@@ -68,8 +68,8 @@ Scores are 0–3 per `scoring-rubric.md`. These are judgements on the finished d
 **Disciplines that thinned out**
 
 - Cell-level value-type labels (Disclosed / Derived / Assumption) were fully applied on one report (Grok), applied in tables only on another (Claude Code), and replaced by source numbering on the third (Codex). The three-axis evidence standard in `docs/evidence-standard.md` is the skill's most distinctive rule and the least reliably reproduced.
-- Full six-stage routing ran on two of three. The Codex report skipped industry, valuation, and the investment-memo stage. Whether this is model behaviour or user instruction is unknown.
-- The exact phrase "Not reasonably quantifiable based on available evidence" appeared in none of the three. All three expressed the concept in their own words. The skill mandates the phrase; the models paraphrase it.
+- Full six-stage routing ran on two of three. The Codex report skipped industry, valuation, and the investment-memo stage. The user confirmed a Full engagement was requested, so this was a routing failure.
+- The exact phrase "Not reasonably quantifiable based on available evidence" appeared in none of the three. All three expressed the concept in their own words. Under v1.1.8 the skill mandated the phrase; v1.1.9 made it the recommended wording instead.
 
 ## Boundaries of this record
 
@@ -83,7 +83,9 @@ What can be said: three independent practitioners produced full public-filing an
 
 ## Implications for the skill
 
-1. **Evidence typing needs stronger enforcement in `SKILL.md`.** The models paraphrase the concept but drop the label discipline. A worked example in the output standard showing a table with every cell typed may transfer better than the current instruction.
-2. **The mandated phrase is not being reused verbatim.** Either accept paraphrase as compliance or make the phrase a hard requirement in the output template. Currently it is neither.
-3. **The Codex scope collapse needs one clarifying question answered:** was a full engagement requested? If yes, routing on that model needs attention. If no, the report is correctly proportionate.
-4. **The pilot is still the next step.** Field reports show disciplines survive; only a controlled run can show they help.
+All three implications below were addressed in v1.1.9, which was released after these reports were read. The field reports themselves pre-date that release and were produced on v1.1.8 or earlier.
+
+1. **Evidence typing needs stronger enforcement in `SKILL.md`.** The models paraphrase the concept but drop the label discipline. *Addressed:* `SKILL.md` now specifies that the label belongs on every figure-bearing table cell and at the point a derived figure is introduced in prose, with a worked table.
+2. **The mandated phrase is not being reused verbatim.** *Addressed:* the phrase is now the recommended wording rather than a hard requirement; an equivalent statement in the output language is compliant if it declines a number, names the gap, and states the follow-up.
+3. **The Codex scope collapse.** The user confirmed that a Full engagement was requested, so the report's narrow scope was a routing failure on that model, not a proportionate answer. *Addressed:* `SKILL.md` now requires a depth completion check before finalising and defines a Full request answered with financial-statement analysis alone as a routing failure.
+4. **The pilot is still the next step.** Field reports show disciplines survive; only a controlled run can show they help. Whether the v1.1.9 changes actually improved routing and evidence typing on these three models is untested.

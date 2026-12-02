@@ -4,7 +4,7 @@ description: "What this methodology and skill do not do: scope exclusions, scree
 status: published
 published: "2026-11-30"
 version: "1.1"
-source_version: "1.1.8"
+source_version: "1.1.9"
 ---
 
 # Limitations and Risk Boundaries
@@ -34,7 +34,7 @@ A breach means **investigate further**, not reject. A company may legitimately e
 
 No conclusion is stated without a traceable source. Missing data is written "not disclosed / to be verified", never filled with an invented figure. Disclosed data, derived figures, and assumptions are labelled separately. Where sources conflict, both are presented, the higher-tier source is preferred, and the divergence is recorded.
 
-When the evidence does not support a quantified impact, the correct output is "Not reasonably quantifiable based on available evidence", followed by the missing item and the follow-up diligence. This is a valid result, not a failure of the analysis. The method structures claims and exposes gaps; it does not verify the supplied documents and is not fraud detection.
+When the evidence does not support a quantified impact, the correct output is an explicit statement that the impact cannot be quantified (recommended wording: "Not reasonably quantifiable based on available evidence"), followed by the missing item and the follow-up diligence. This is a valid result, not a failure of the analysis. The method structures claims and exposes gaps; it does not verify the supplied documents and is not fraud detection.
 
 ## Current state of verification
 
@@ -68,6 +68,6 @@ Treat an output as a structured argument with visible evidence, not as a conclus
 
 ## Sources and version
 
-Canonical implementation: `README.md` § What this skill is — and is not, § Boundaries, § Compatibility; `EVALUATION.md` scoring notes and recorded runs; `references/06_industry_playbook.md` §3; `references/04_data_discipline.md` §1–3. Methodology source version: v1.1.8.
+Canonical implementation: `README.md` § What this skill is — and is not, § Boundaries, § Compatibility; `EVALUATION.md` scoring notes and recorded runs; `references/06_industry_playbook.md` §3; `references/04_data_discipline.md` §1–3. Methodology source version: v1.1.9.
 
 Companion pages: [Documentation home](index.md) · [Evidence-Based Analysis](evidence-based-analysis.md) · [Quality of Earnings](quality-of-earnings.md)

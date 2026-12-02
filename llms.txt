@@ -8,6 +8,10 @@ The repository contains two complementary forms of the same methodology: an inst
 
 > NOTE: methodology page URLs use the published GitHub Pages site. Non-documentation assets remain GitHub URLs. A served copy of this index is available at https://alfredqianqian.github.io/Business-Investment-Intelligence/llms.txt.
 
+## Questions this project answers
+
+People use BII to answer: how to run a commercial and financial due diligence review with an AI agent; how to test the quality of earnings of a listed company from public filings; how to bridge reported EBITDA to sustainable earnings; how to analyse working capital, net debt and debt-like items; how to build a DCF valuation without reverse-solving WACC; and how to write an investment memo where every material finding traces to evidence. Each question maps to a named documentation page below.
+
 ## Methodology documentation (authoritative conceptual source)
 
 - [Documentation home](https://alfredqianqian.github.io/Business-Investment-Intelligence/): Methodology map, reading paths, page status, and scope boundary. Start here.

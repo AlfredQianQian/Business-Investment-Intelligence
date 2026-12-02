@@ -6,7 +6,7 @@
 >
 > **Published knowledge base:** the public documentation site is live at <https://alfredqianqian.github.io/Business-Investment-Intelligence/>, with twelve methodology and supporting pages, a generated sitemap, machine-readable citation metadata, and an AI navigation index. Domain-root crawler rules are deployed at <https://alfredqianqian.github.io/robots.txt>. See [Documentation](#documentation) and [Citation](#citation).
 
-### Open-Source AI Agent Skill for Business Analysis, Industry Research, Investment Analysis, and Financial Due Diligence
+## Open-source AI agent skill for financial due diligence, quality of earnings (QoE), and valuation
 
 **Evidence-driven workflows for competitive analysis, business model assessment, revenue quality, cash flow, risk analysis, and valuation — turning professional frameworks into traceable, decision-ready insights.**
 
@@ -22,6 +22,8 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 **Designed for:** Investment professionals, corporate strategy teams, M&A analysts, consultants, and business researchers.
 
 **Created by:** QIAN QIAN (Alfred) — [LinkedIn](https://www.linkedin.com/in/qqian/)
+
+**Questions people use it to answer:** how to run a commercial and financial due diligence review with an AI agent; how to test the quality of earnings of a listed company from public filings; how to bridge reported EBITDA to sustainable earnings; how to analyse working capital, net debt and debt-like items; how to build a DCF valuation without reverse-solving WACC; and how to structure an investment memo where every material finding traces to evidence.
 
 > **Methodology Scope:** the brand describes the long-term direction; the current release covers industry research, business-model assessment, business & financial due diligence, and framework-level valuation and investment-memo support. Runnable sample inputs and generated outputs are in `examples/`; suggested test prompts and a recorded run are in `EVALUATION.md`.
 

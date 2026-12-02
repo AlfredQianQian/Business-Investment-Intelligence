@@ -40,7 +40,7 @@ Documentation status: ten core methodology articles plus two support pages are p
 ## Validation in progress (protocols only)
 
 - [B05/B06 pilot](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/benchmarks/pilot-b05-b06): controlled baseline-versus-treatment protocol for missing-data refusal and circular-valuation refusal, plus an optional B06-anchored extension that tests a hinted valuation anchor and reasoning order. The score sheet is blank; no result has been recorded.
-- [External case review](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/external-review): reviewer brief, structured form, and outreach template for finance professionals. No reviewer response has been recorded. A public professional comment is logged separately in `feedback-log.md` as non-reviewer feedback; it is not a validation result.
+- [External case review](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/external-review): reviewer brief, structured form, and outreach template for finance professionals. No reviewer response has been recorded. A public professional comment is logged separately in `feedback-log.md` as non-reviewer feedback. Three full analyses that independent users produced with the skill on Claude Code, Codex, and Grok are recorded in `field-reports.md`; they are usage artefacts, not benchmark results.
 
 ## Applied case studies (public filings only)
 

@@ -9,6 +9,8 @@
 
 This log is the curated record, not the collection point. Entries are added by the maintainer with source and date. Nothing here is reclassified as a formal reviewer response or a validation result.
 
+Completed analyses produced by independent users are recorded separately in [`field-reports.md`](field-reports.md). A field report is a usage artefact: it shows that the skill ran on a real engagement, not that the output was better than it would have been without the skill.
+
 ## Logged feedback
 
 ## FB-001 — Process checking and hinted-anchor evaluation

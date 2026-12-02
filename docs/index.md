@@ -65,6 +65,7 @@ Target selection uses [`case-studies/selection-criteria.md`](https://github.com/
 ## Validation in progress
 
 - [External case review](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/external-review) asks finance professionals to check calculations, accounting mappings, and evidence boundaries. No reviewer response has been recorded. A public professional comment is logged separately in `external-review/feedback-log.md`; it is not a reviewer response.
+- [Field reports](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/external-review/field-reports.md) record three full public-filing analyses that independent users produced with the skill on Claude Code, Codex, and Grok. They show the skill's disciplines surviving on real engagements; they are not a benchmark and carry no baseline.
 - [B05/B06 pilot](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/benchmarks/pilot-b05-b06) defines the first controlled baseline-versus-treatment run for missing-data refusal and circular-valuation refusal, plus an optional B06-anchored extension that tests a hinted valuation anchor and reasoning order. No run or score has been recorded.
 
 These are prepared protocols. They are not completed tests.

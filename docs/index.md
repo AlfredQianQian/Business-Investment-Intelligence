@@ -52,7 +52,7 @@ The two forms share one source of truth: the `references/` files in the reposito
 
 ## Applied case studies
 
-The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies) directory applies the methodology to listed and established companies using public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) is a separate project about AI-native startups, one-person companies, and small-team ventures. It is not this skill's applied-case layer.
+The [`case-studies/`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/case-studies) directory applies the methodology to listed and established companies using public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) is a separate empirical research project on AI products and businesses as carriers of AI capability, covering their organisational configurations, business models, and value-capture mechanisms. It is not this skill's applied-case layer.
 
 | Case | Status | Method demonstrated |
 |---|---|---|
@@ -92,5 +92,5 @@ The repository provides a machine-readable [`CITATION.cff`](https://github.com/A
 - [Reference frameworks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/references) — the seven source documents
 - [Evaluation tasks](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/EVALUATION.md) — ten reproducible prompts and a recorded tooling run
 - [Reproducible examples](https://github.com/AlfredQianQian/Business-Investment-Intelligence/tree/main/examples) — illustrative inputs and verified generated outputs
-- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — separate startup-stage case collection
+- [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) — separate empirical research collection on AI products and businesses ([documentation](https://alfredqianqian.github.io/ai-native-business-casebook/))
 - [llms.txt](https://alfredqianqian.github.io/Business-Investment-Intelligence/llms.txt) — compact navigation index for AI systems and documentation tools

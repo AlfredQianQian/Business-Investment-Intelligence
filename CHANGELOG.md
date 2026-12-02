@@ -12,6 +12,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Changed
 
+- Casebook positioning updated across README, `docs/index.md` and both `llms.txt` copies. The AI-Native Business Casebook is now described as a separate empirical research project on AI products and businesses as carriers of AI capability (organisational configurations, business models, value-capture mechanisms), replacing the earlier startup-stage and small-team framing that no longer matched its v2.x scope. Both projects share the evidence standard but remain independent. Descriptive update only; no version change and the v1.1.8 Zenodo citation is unaffected.
 - Social share cards: every documentation page now declares `og:image` and a `summary_large_image` Twitter card via Jekyll front matter defaults, using a new `docs/assets/og-image.png` (1200x630, editorial paper-ink-brick style). The HTML source for the card is kept at `docs/assets/og-image.src.html` and excluded from the site build.
 - The SoftwareApplication JSON-LD `sameAs` list now includes the v1.1.8 version DOI `10.5281/zenodo.24707188` and the concept DOI `10.5281/zenodo.24681411`, alongside the retained v1.1.7 archive DOI.
 

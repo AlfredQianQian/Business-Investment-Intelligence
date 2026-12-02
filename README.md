@@ -79,7 +79,7 @@ The case set demonstrates public-information-based Quality of Earnings Screening
 
 These are screening exercises. They are not full QoE due diligence, audits, valuations, or investment recommendations. See [`case-studies/README.md`](case-studies/README.md) and the [selection criteria](case-studies/selection-criteria.md) for scope and target selection.
 
-Scope split: this directory covers listed and established companies analysed from public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) covers AI-native startups, one-person companies, and small-team ventures. It is a separate research project for startup-stage analysis, not the applied-case layer of this skill.
+Scope split: this directory applies BII to listed and established companies using public filings. The [AI-Native Business Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) is a separate empirical research project examining AI products and businesses as carriers of AI capabilities, including their organisational configurations, business models, and value-capture mechanisms. Both projects share an evidence standard but address different research questions. The Casebook is an independent research resource, not an applied-case layer of this skill.
 
 For AI systems and documentation tools, [`llms.txt`](llms.txt) provides a compact navigation index with canonical links to the methodology pages, the skill entry point, reference frameworks, evaluation material, and scope boundaries. The same file is published at <https://alfredqianqian.github.io/Business-Investment-Intelligence/llms.txt> for site crawlers; `docs/llms.txt` is a copy of the repository-root file and must be refreshed when the root file changes.
 
@@ -273,15 +273,15 @@ The full boundary statement — including verification status and agent compatib
 
 ## Companion research with a different scope
 
-### AI-Native Business Casebook: startup-stage cases
+### AI-Native Business Casebook: empirical research on AI products and businesses
 
-The Casebook is a separate project about AI-native startups, AI-enabled professional services, and small-team business models. It is not an application example repository for this skill.
+The Casebook is a separate evidence-led research collection on AI products and businesses: the carriers that deliver AI capability to a paying customer, whether a venture, a unit inside a listed company, or a cross-company arrangement. It is not an application example repository for this skill.
 
-This repository analyses established businesses, listed companies, and investment or M&A targets where filings or data-room evidence exist. Its central question is *how an established business performs and creates financial value*. The Casebook studies emerging AI-native ventures, one-person companies, and small-team experiments; its central question is *how a new business model works and whether it can scale*. Both follow the same [Evidence Standard](docs/evidence-standard.md), with evidence requirements adapted to each information environment.
+This repository analyses established businesses, listed companies, and investment or M&A targets where filings or data-room evidence exist. Its central question is *how an established business performs and creates financial value*. The Casebook studies how AI products and businesses position AI within value chains, organise human–AI work, and seek to capture economic value; its central question is *how the carrier of AI capability delivers and captures value*. Both follow the same [Evidence Standard](docs/evidence-standard.md), with evidence requirements adapted to each information environment.
 
 Each Casebook case states what would change the author's assessment. Findings may inform each other, but neither project is a module of the other.
 
-[Explore the Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook)
+[Explore the Casebook](https://github.com/AlfredQianQian/ai-native-business-casebook) · [Casebook documentation](https://alfredqianqian.github.io/ai-native-business-casebook/)
 
 ## Citation
 

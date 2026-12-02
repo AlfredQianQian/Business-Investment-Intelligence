@@ -85,7 +85,7 @@ Risk thresholds in `references/03_financial_deep_dive.md` and `references/06_ind
 
 ## How to cite
 
-The repository provides a machine-readable [`CITATION.cff`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff). Cite the software release for the analytical capability, and cite an individual documentation page for a specific methodological claim; every page in `docs/` currently carries `status: published`. Version v1.1.9 is the current release; its Zenodo archive is being created and the version DOI will be recorded here once issued. The v1.1.8 archive is [10.5281/zenodo.24707188](https://doi.org/10.5281/zenodo.24707188) and v1.1.7 remains at [10.5281/zenodo.24681412](https://doi.org/10.5281/zenodo.24681412). The concept DOI [10.5281/zenodo.24681411](https://doi.org/10.5281/zenodo.24681411) resolves to the latest archived version.
+The repository provides a machine-readable [`CITATION.cff`](https://github.com/AlfredQianQian/Business-Investment-Intelligence/blob/main/CITATION.cff). Cite the software release for the analytical capability, and cite an individual documentation page for a specific methodological claim; every page in `docs/` currently carries `status: published`. Version v1.1.9 is the current release, archived in Zenodo as [10.5281/zenodo.24739474](https://doi.org/10.5281/zenodo.24739474). The v1.1.8 archive is [10.5281/zenodo.24707188](https://doi.org/10.5281/zenodo.24707188) and v1.1.7 remains at [10.5281/zenodo.24681412](https://doi.org/10.5281/zenodo.24681412). The concept DOI [10.5281/zenodo.24681411](https://doi.org/10.5281/zenodo.24681411) resolves to the latest archived version.
 
 ## Related assets
 

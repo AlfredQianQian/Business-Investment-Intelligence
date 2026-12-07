@@ -9,7 +9,7 @@ metadata:
   repository: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ---
 
-<!-- Author: QIAN QIAN (Alfred). https://www.linkedin.com/in/qqian/ -->
+<!-- Author: QIAN QIAN (Alfred). https://www.linkedin.com/in/qian-qian-alfred/ -->
 
 # Business & Investment Intelligence
 

@@ -1,4 +1,4 @@
-<!-- Author: QIAN QIAN (Alfred). https://www.linkedin.com/in/qqian/ -->
+<!-- Author: QIAN QIAN (Alfred). https://www.linkedin.com/in/qian-qian-alfred/ -->
 
 # Investment Memo Template
 

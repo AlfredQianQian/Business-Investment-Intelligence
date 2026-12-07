@@ -21,7 +21,7 @@ Rather than generating generic SWOT analyses or summarising financial ratios, th
 
 **Designed for:** Investment professionals, corporate strategy teams, M&A analysts, consultants, and business researchers.
 
-**Created by:** QIAN QIAN (Alfred) — [LinkedIn](https://www.linkedin.com/in/qqian/)
+**Created by:** QIAN QIAN (Alfred) — [LinkedIn](https://www.linkedin.com/in/qian-qian-alfred/)
 
 **Questions people use it to answer:** how to run a commercial and financial due diligence review with an AI agent; how to test the quality of earnings of a listed company from public filings; how to bridge reported EBITDA to sustainable earnings; how to analyse working capital, net debt and debt-like items; how to build a DCF valuation without reverse-solving WACC; and how to structure an investment memo where every material finding traces to evidence.
 

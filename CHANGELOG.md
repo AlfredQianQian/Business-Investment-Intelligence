@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Author LinkedIn URL updated to <https://www.linkedin.com/in/qian-qian-alfred/> in `README.md`, `SKILL.md`, `references/07_investment_memo_template.md`, and the documentation site JSON-LD (`docs/_includes/head-custom.html`), so the author entity resolves to the current public profile.
+
 ## [1.1.9] - 2026-12-02
 
 ### Changed
@@ -302,6 +306,6 @@ First public release. The project brand describes the long-term direction; this 
 
 ### Notes
 
-- Author: QIAN QIAN (Alfred) — https://www.linkedin.com/in/qqian/
+- Author: QIAN QIAN (Alfred) — https://www.linkedin.com/in/qian-qian-alfred/
 - Out of scope: secondary-market data, technical indicators, and fund or stock recommendations.
 - For research and internal decision-making only; not investment, legal, or audit advice.

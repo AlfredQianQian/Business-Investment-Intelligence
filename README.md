@@ -2,7 +2,7 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/skills.sh-listed-1f2d3d?logo=terminal)](https://www.skills.sh/alfredqianqian/business-investment-intelligence/business-investment-due-diligence)
 
-> **Current release: v1.2.0** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.2.0 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.2.0). The v1.2.0 Zenodo archive is pending; the all-versions concept DOI is [10.5281/zenodo.24681411](https://doi.org/10.5281/zenodo.24681411). The v1.1.9 archive remains at [10.5281/zenodo.24739474](https://doi.org/10.5281/zenodo.24739474).
+> **Current release: v1.2.0** — see [CHANGELOG.md](CHANGELOG.md) and the [v1.2.0 Release](https://github.com/AlfredQianQian/Business-Investment-Intelligence/releases/tag/v1.2.0). The v1.2.0 archive is [10.5281/zenodo.25231296](https://doi.org/10.5281/zenodo.25231296). The v1.1.9 archive remains at [10.5281/zenodo.24739474](https://doi.org/10.5281/zenodo.24739474).
 >
 > **Published knowledge base:** the public documentation site is live at <https://alfredqianqian.github.io/Business-Investment-Intelligence/>, with twelve methodology and supporting pages, a generated sitemap, machine-readable citation metadata, and an AI navigation index. Domain-root crawler rules are deployed at <https://alfredqianqian.github.io/robots.txt>. See [Documentation](#documentation) and [Citation](#citation).
 
@@ -285,20 +285,20 @@ Each Casebook case states what would change the author's assessment. Findings ma
 
 ## Citation
 
-If you use this methodology or the skill in research, analysis, or teaching, cite the released version. GitHub generates APA and BibTeX formats from [`CITATION.cff`](CITATION.cff) via the **Cite this repository** entry. The v1.1.9 archive is Zenodo record [10.5281/zenodo.24739474](https://doi.org/10.5281/zenodo.24739474); the v1.2.0 archive is pending a new Zenodo DOI (the version DOI will be added here once the GitHub release is archived).
+If you use this methodology or the skill in research, analysis, or teaching, cite the released version. GitHub generates APA and BibTeX formats from [`CITATION.cff`](CITATION.cff) via the **Cite this repository** entry. The v1.2.0 archive is Zenodo record [10.5281/zenodo.25231296](https://doi.org/10.5281/zenodo.25231296); the v1.1.9 archive remains at [10.5281/zenodo.24739474](https://doi.org/10.5281/zenodo.24739474).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24707188.svg)](https://doi.org/10.5281/zenodo.24707188)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25231296.svg)](https://doi.org/10.5281/zenodo.25231296)
 
 ```yaml
 # Excerpt from CITATION.cff (CFF 1.2.0)
 title: "Business & Investment Intelligence"
 version: "1.2.0"
-doi: 10.5281/zenodo.24739474
+doi: 10.5281/zenodo.25231296
 date-released: 2026-12-15
 url: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ```
 
-The DOI shown in the excerpt above is the v1.1.9 archive and is retained in `CITATION.cff` as a placeholder until the v1.2.0 Zenodo DOI is issued. The v1.1.8 archive is [10.5281/zenodo.24707188](https://doi.org/10.5281/zenodo.24707188). Zenodo also provides a concept DOI, [10.5281/zenodo.24681411](https://doi.org/10.5281/zenodo.24681411), which always resolves to the latest archived version.
+The DOI shown in the excerpt above is the v1.2.0 archive. The v1.1.9 archive is [10.5281/zenodo.24739474](https://doi.org/10.5281/zenodo.24739474) and the v1.1.8 archive is [10.5281/zenodo.24707188](https://doi.org/10.5281/zenodo.24707188). Zenodo also provides a concept DOI, [10.5281/zenodo.24681411](https://doi.org/10.5281/zenodo.24681411), which always resolves to the latest archived version.
 
 ## v1.1 — Citation-Ready Intelligence Framework
 

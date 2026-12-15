@@ -14,6 +14,8 @@ Identify the **business model first**, then select the corresponding metric set.
 | **Internet platform / marketplace** | Take rate, GMV, retention / repeat rate, CAC, contribution margin per order, unit economics, network effects, regulatory exposure | Is growth bought through subsidies? Is take rate sustainable? Are network effects real or asserted? |
 | **Insurance brokerage** | Premium volume, commission rate, renewal / persistence rate, channel cost, lapse ratio, regulatory capital | Is commission revenue recurring or one-off? Are renewals stable? Is channel cost rising faster than premium? |
 | **General / asset-heavy** | ROIC, asset turnover, leverage, interest coverage, maintenance vs. growth capex, collateral headroom | Is return driven by operations or leverage? What is the true maintenance capex requirement? |
+| **Brand retail / IP consumer** | SSSG (same-store sales growth), store-level four-wall margin, DIO and inventory ageing by SKU/season, single-brand / single-IP / top-5-SKU concentration, overseas vs. domestic gross-margin gap, franchise vs. direct-sales mix | Is growth store-driven or SSSG-driven? Is one IP or SKU line carrying the portfolio? Is raw-material or finished-goods ageing hiding a write-down? Is the overseas margin premium structural or temporary? |
+| **Consumer / AI hardware** | BOM gross margin, channel inventory (sell-in vs. sell-through), return / repair rate, hardware + subscription recurring revenue, unit-level <br/>LTV/CAC, semiconductor lead-time exposure, tariff and supply-chain geography | Is reported margin inflated by channel fill? Is the return rate disclosed and stable? Does the hardware unlock a recurring-revenue stream, or is it a one-off sale? |
 
 ## 2. How to Use This File
 

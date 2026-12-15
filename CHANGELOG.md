@@ -4,6 +4,21 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Changed
+
+- **Chart i18n and precision.** `generate_charts.py` now supports bilingual labels (zh/en), custom unit strings, and per-chart precision via config keys `lang`, `unit`, and `precision`. Revenue/profit, expense-ratio, balance-sheet, waterfall, and DCF-sensitivity charts output Chinese labels when `lang: "zh"`. Value labels on bar tops and waterfall steps follow the declared precision; waterfall no longer forces `:,.0f`. Upper and right spines are removed. Default DPI raised from 130 to 200.
+- **Industry playbook expanded.** Two new model types added to `references/06_industry_playbook.md`: **Brand Retail / IP Consumer** (SSSG, store-level margin, DIO by SKU/season, single-IP/SKU concentration, overseas vs. domestic gross-margin gap, franchise/direct-sales mix) and **Consumer / AI Hardware** (BOM gross margin, channel sell-in vs. sell-through, return/repair rate, hardware+subscription recurring revenue, unit LTV/CAC, semiconductor lead-time exposure).
+- **Interim-to-Annual Red Line** hardened in `references/04_data_discipline.md`. Half-year/quarterly turnover-day calculations must state divisor (182.5/91.25/365 days vs. TTM). Charts mixing FY and H1 bars must annotate that the windows differ and the trend line is not comparable without adjustment.
+- **No-Script Fallback** added to `SKILL.md`. When the skill runs in a conversational client without local Python scripts (RED Skill, mobile chat), it downgrades to Markdown triple-line tables, Mermaid.js structural diagrams, and a paste-to-Excel TSV data block instead of failing with a path error.
+- **Output Language Rule** added to `SKILL.md`. Headings, table headers, chart labels, and narrative must follow the user's language; no mixed Chinese/English labels in the same chart unless bilingual output is explicitly requested.
+- Version metadata aligned to v1.2.0 across `CITATION.cff`, `SKILL.md`, `README.md`, `llms.txt`, and `CHANGELOG.md`. Documentation `source_version` fields, docs/llms.txt, Wiki Home.md, and external skill copies to follow in a documentation-specific commit or the release tag.
+
+### Added
+
+- Zh-labelled chart rendering verified on all five chart types with a Chinese test spec (Microsoft YaHei / SimHei CJK fonts, dpi=200, no top/right spines, bar-top labels with precision=2).
+
 ### Changed
 
 - Author LinkedIn URL updated to <https://www.linkedin.com/in/qian-qian-alfred/> in `README.md`, `SKILL.md`, `references/07_investment_memo_template.md`, and the documentation site JSON-LD (`docs/_includes/head-custom.html`), so the author entity resolves to the current public profile.

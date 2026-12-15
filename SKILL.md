@@ -5,7 +5,7 @@ license: MIT
 compatibility: 'Designed for Agent Skills-compatible clients. Authored and tested for Claude Code. Other agents require explicit loading of SKILL.md; auto-discovery is not verified. Optional DOCX/chart generators require a local Python runtime, the script files, and python-docx/matplotlib/numpy. Conversational ChatGPT cannot generate charts unless it has both the script files and a Python execution environment; generated PNGs are local artifacts and must be attached for display.'
 metadata:
   author: QIAN QIAN (Alfred)
-  version: "1.1.9"
+  version: "1.2.0"
   repository: https://github.com/AlfredQianQian/Business-Investment-Intelligence
 ---
 
@@ -29,6 +29,10 @@ Every material conclusion must be traceable to evidence, analytical reasoning, a
 ## Positioning
 
 Analysis at the **business-entity level**, for corporate strategy, finance, corporate-development, investment, and consulting teams. Out of scope: secondary-market data, technical indicators, and fund or stock recommendations.
+
+## Output Language Rule
+
+All headings, table headers, chart labels, and narrative text must follow the user's language. When the user's prompt is Chinese, output Chinese; when English, output English. Do not mix Chinese and English labels in the same chart, table, or section heading unless the user specifically requests bilingual output. `generate_charts.py` handles this through its `lang` parameter (`zh` / `en`); always pass the correct `lang` in every chart JSON spec.
 
 ## Depth-Based Routing (read this first)
 
@@ -110,6 +114,15 @@ Read `references/04_data_discipline.md` first. Non-negotiables:
 - **Cash-flow forecast with only scenario ranges**: provide an explicit year-by-year table (year / revenue / EBITDA / OCF / capex / FCF).
 - **Three-statement drill-down reduced to headings**: each section needs penetrating narrative plus ratio conclusions.
 - **Document-length measurement distortion**: `Document.paragraphs` excludes table-cell text; accumulate table text, and count Chinese characters by character rather than with `split()`.
+
+## No-Script Fallback (Conversational Clients)
+
+When running in a client that does not have access to the local Python scripts (e.g., a RED Skill chat, a mobile chat interface, or a pure browser-based agent), do NOT fail with a path error. Instead, downgrade the output automatically:
+
+1. **Tables**: output standard Markdown triple-line tables (piped format, with alignment colons). Each table must include a unit row directly below the header.
+2. **Charts**: replace PNG charts with Mermaid.js diagrams where the visual relationship is structural (causal-chain diagrams, waterfall logic, cash-flow decomposition). For trend and bar charts that cannot be rendered, output the underlying data in a copy-paste-ready Markdown table block and a plain-text note: *"Chart not available in this environment — see data table below."*
+3. **Data**: append a self-contained `### Paste-to-Excel Data Block` section with tab-separated values (TSV inside a code fence) so the user can paste directly into Excel/Sheets.
+4. **Report**: when `build_research_report.py` is unavailable, deliver the full report as well-structured Markdown, with a note that a .docx version can be generated when connected to a Python-capable client.
 
 ## Report and Chart Generation
 

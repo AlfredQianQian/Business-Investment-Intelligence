@@ -16,7 +16,9 @@ Usage:
 
 Dependencies: matplotlib and numpy. Install with `pip install -r requirements.txt`.
 The script does not install anything by itself; a missing dependency raises a clear error.
-Latin text uses the default sans-serif font.
+Labels default to Chinese when a CJK font is available (Microsoft YaHei / SimHei / PingFang SC);
+set `"lang": "en"` in the chart config to force English.  Use `"unit"` and `"precision"` in the
+chart config to control axis labels and value formatting.  Bars display value labels on top.
 
 Author: QIAN QIAN (Alfred)
 """
@@ -60,6 +62,52 @@ C_GREEN = '#38761D'
 C_RED = '#C00000'
 C_GREY = '#9AA0A6'
 
+# Chinese (default) and English label sets.  The chart config field `lang` selects the set;
+# `lang: "en"` forces English; any other value or absent defaults to Chinese when a CJK font is
+# available, otherwise falls back to English.
+_LABELS = {
+    "revenue":   {"zh": "营收",          "en": "Revenue"},
+    "cost":      {"zh": "营业成本",      "en": "Cost"},
+    "net_margin":{"zh": "净利率 (%)",    "en": "Net margin (%)"},
+    "amount":    {"zh": "金额",          "en": "Amount"},
+    "assets":    {"zh": "资产总计",      "en": "Total assets"},
+    "liabilities":{"zh": "负债总计",     "en": "Total liabilities"},
+    "gearing":   {"zh": "资产负债率 (%)","en": "Gearing (%)"},
+    "exp_ratio": {"zh": "费用率 (%)",    "en": "Expense ratio (%)"},
+    "wacc":      {"zh": "加权平均资本成本","en": "WACC"},
+    "tgr":       {"zh": "永续增长率 g",  "en": "Terminal growth g"},
+    "dcf_title": {"zh": "DCF 企业价值敏感性", "en": "DCF enterprise-value sensitivity"},
+}
+
+def _label(key, cfg):
+    """Return the localised label for *key*, respecting cfg['lang'] and font availability."""
+    want_en = cfg.get('lang', '') == 'en'
+    # If no CJK font is installed, force English regardless of lang setting.
+    has_cjk = any(c in str(plt.rcParams.get('font.sans-serif', '')) for c in
+                  ['Microsoft YaHei', 'SimHei', 'PingFang SC', 'Arial Unicode MS'])
+    lang = 'en' if (want_en or not has_cjk) else 'zh'
+    pair = _LABELS.get(key, {})
+    return pair.get(lang, key)
+
+def _unit_label(cfg, fallback_key='amount'):
+    """Build axis label: base label + optional unit suffix in parentheses."""
+    base = _label(fallback_key, cfg)
+    unit = cfg.get('unit', '')
+    return f"{base} ({unit})" if unit else base
+
+def _style_ax(ax):
+    """Remove top and right spines for a cleaner look."""
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+
+def _bar_labels(ax, bars, precision=0):
+    """Add value labels on top of each bar, formatted to *precision* decimal places."""
+    fmt = f"{{:,.{precision}f}}"
+    for bar in bars:
+        h = bar.get_height()
+        if h != 0:
+            ax.text(bar.get_x() + bar.get_width() / 2., h,
+                    fmt.format(h), ha='center', va='bottom', fontsize=8)
 
 def _slug(title, idx):
     s = ''.join(ch for ch in title if ch.isalnum() or ch in '-_')
@@ -82,20 +130,23 @@ def chart_revenue_profit(cfg, ax):
     rev = _field(cfg, 'revenue')
     cost = _field(cfg, 'cost')
     nm = cfg.get('net_margin', cfg.get('margin'))
+    prec = cfg.get('precision', 0)
     x = range(len(periods))
     w = 0.38
-    ax.bar([i - w/2 for i in x], rev, width=w, label='Revenue', color=C_BLUE)
-    ax.bar([i + w/2 for i in x], cost, width=w, label='Cost', color=C_ORANGE)
+    b1 = ax.bar([i - w/2 for i in x], rev, width=w, label=_label('revenue', cfg), color=C_BLUE)
+    b2 = ax.bar([i + w/2 for i in x], cost, width=w, label=_label('cost', cfg), color=C_ORANGE)
+    _bar_labels(ax, b1, prec)
+    _bar_labels(ax, b2, prec)
     ax.set_xticks(list(x))
     ax.set_xticklabels(periods)
-    ax.set_ylabel('Amount')
+    ax.set_ylabel(_unit_label(cfg, 'amount'))
+    _style_ax(ax)
     if nm:
         ax2 = ax.twinx()
-        ax2.plot(list(x), nm, color=C_GREEN, marker='o', label='Net margin (%)')
-        ax2.set_ylabel('Net margin (%)')
+        ax2.plot(list(x), nm, color=C_GREEN, marker='o', label=_label('net_margin', cfg))
+        ax2.set_ylabel(_label('net_margin', cfg))
         ax2.grid(False)
-    # One combined legend in the upper left. A separate upper-right legend on
-    # the twin axis overlaps the tallest bar (typically the latest year).
+        ax2.spines['top'].set_visible(False)
     handles, labels = ax.get_legend_handles_labels()
     if nm:
         h2, l2 = ax2.get_legend_handles_labels()
@@ -113,7 +164,8 @@ def chart_expense_ratios(cfg, ax):
         ax.plot(list(x), vals, marker='o', label=name, color=colors[i % len(colors)])
     ax.set_xticks(list(x))
     ax.set_xticklabels(periods)
-    ax.set_ylabel('Expense ratio (%)')
+    ax.set_ylabel(_label('exp_ratio', cfg))
+    _style_ax(ax)
     ax.legend()
 
 
@@ -122,19 +174,23 @@ def chart_balance_sheet(cfg, ax):
     assets = _field(cfg, 'assets')
     liab = _field(cfg, 'liabilities')
     lev = cfg.get('leverage', cfg.get('ratio'))
+    prec = cfg.get('precision', 0)
     x = range(len(periods))
     w = 0.38
-    ax.bar([i - w/2 for i in x], assets, width=w, label='Total assets', color=C_BLUE)
-    ax.bar([i + w/2 for i in x], liab, width=w, label='Total liabilities', color=C_ORANGE)
+    b1 = ax.bar([i - w/2 for i in x], assets, width=w, label=_label('assets', cfg), color=C_BLUE)
+    b2 = ax.bar([i + w/2 for i in x], liab, width=w, label=_label('liabilities', cfg), color=C_ORANGE)
+    _bar_labels(ax, b1, prec)
+    _bar_labels(ax, b2, prec)
     ax.set_xticks(list(x))
     ax.set_xticklabels(periods)
-    ax.set_ylabel('Amount')
+    ax.set_ylabel(_unit_label(cfg, 'amount'))
+    _style_ax(ax)
     if lev:
         ax2 = ax.twinx()
-        ax2.plot(list(x), lev, color=C_RED, marker='s', label='Gearing (%)')
-        ax2.set_ylabel('Gearing (%)')
+        ax2.plot(list(x), lev, color=C_RED, marker='s', label=_label('gearing', cfg))
+        ax2.set_ylabel(_label('gearing', cfg))
         ax2.grid(False)
-    # Same combined-legend treatment as revenue_profit: avoid covering tall bars.
+        ax2.spines['top'].set_visible(False)
     handles, labels = ax.get_legend_handles_labels()
     if lev:
         h2, l2 = ax2.get_legend_handles_labels()
@@ -172,11 +228,14 @@ def chart_waterfall(cfg, ax):
             ax.plot([i + 0.3, i + 1 - 0.3], [running, running],
                     color=C_GREY, linestyle='--', linewidth=0.8)
         # Value label (still shown when all values are zero/negative)
-        ax.text(i, top + (top - bottom) * 0.02 + 0.5, f"{val:,.0f}",
+        prec = cfg.get('precision', 0)
+        fmt = f"{{:,.{prec}f}}"
+        ax.text(i, top + (top - bottom) * 0.02 + 0.5, fmt.format(val),
                 ha='center', va='bottom', fontsize=8)
     ax.set_xticks(list(xs))
     ax.set_xticklabels([s['label'] for s in steps], rotation=20, ha='right')
-    ax.set_ylabel(cfg.get('unit', 'Amount'))
+    ax.set_ylabel(_unit_label(cfg, 'amount'))
+    _style_ax(ax)
     if all_nonpos:
         ax.text(0.5, 0.5, 'Note: all steps are non-positive; the waterfall may not be visible',
                 transform=ax.transAxes, ha='center', va='center',
@@ -209,8 +268,8 @@ def chart_dcf_sensitivity(cfg, ax):
     ax.set_xticklabels([f"{v*100:.1f}%" for v in g])
     ax.set_yticks(range(len(wacc)))
     ax.set_yticklabels([f"{v*100:.1f}%" for v in wacc])
-    ax.set_xlabel('Terminal growth g')
-    ax.set_ylabel('WACC')
+    ax.set_xlabel(_label('tgr', cfg))
+    ax.set_ylabel(_label('wacc', cfg))
     for i in range(len(wacc)):
         for j in range(len(g)):
             txt = f"{ev[i, j]:.1f}"
@@ -224,7 +283,8 @@ def chart_dcf_sensitivity(cfg, ax):
             ax.text(j, i, txt, ha='center', va='center', fontsize=11,
                     color=('#FFFFFF' if shade > 0.60 else '#222222'),
                     fontweight='bold')
-    ax.set_title(f"{cfg.get('title', 'DCF enterprise-value sensitivity')} (EV, {unit})")
+    dft = _label('dcf_title', cfg)
+    ax.set_title(f"{cfg.get('title', dft)} (EV, {unit})")
 
 
 DISPATCH = {
@@ -312,7 +372,7 @@ def main():
         cfg = chart.get('cfg', chart)
         title = chart.get('title', cfg.get('title', ctype))
         try:
-            fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=130)
+            fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=200)
             DISPATCH[ctype](cfg, ax)
             existing = ax.get_title()
             ax.set_title(existing if existing else title,

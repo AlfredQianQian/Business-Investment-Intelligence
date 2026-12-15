@@ -13,6 +13,7 @@
 
 - First verify entity identity: company name, unified social credit code / listing code, subsidiary-to-parent relationship; avoid mixing same-name companies or SPVs.
 - Period comparability: never compare a half-year report directly with a full-year report; annualise or label explicitly; align cross-market statements on calendar quarters or TTM.
+- **Interim-to-Annual Red Line**: When a half-year (H1/H2) or quarterly report is mixed with full-year (FY) data in the same analysis, every turnover-day calculation (DIO/DSO/DPO) MUST state the divisor used — either `182.5` (half-year), `91.25` (quarter), or `365` (annualised to TTM). Charts that display FY and H1 bars side by side MUST include a clear annotation that the windows differ and the trend line is not comparable without adjustment. Do NOT silently connect FY and H1 bars with a trend line.
 
 ## 3. Narrative Writing Standards
 
